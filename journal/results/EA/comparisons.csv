@@ -1,0 +1,25 @@
+a,b,metric,a_value,b_value,delta,ci_lo,ci_hi,p
+R3 cap_0.75 global,none tier_b_only,sys_exec,0.5734,0.58,-0.0066,-0.0123,-0.0008,0.018
+R3 cap_0.75 global,none tier_b_only,wrong_exec,0.4161,0.4082,0.0079,0.0023,0.0135,0.004
+R3 cap_0.75 global,none tier_b_only,escalated,0.7344,1.0,-0.2656,-0.2862,-0.2481,0.0
+R2 cap_0.75 global,none tier_b_only,sys_exec,0.5599,0.58,-0.0201,-0.0281,-0.0131,0.0
+R2 cap_0.75 global,none tier_b_only,wrong_exec,0.4285,0.4082,0.0204,0.0133,0.0281,0.0
+R2 cap_0.75 global,none tier_b_only,escalated,0.7269,1.0,-0.2731,-0.293,-0.2542,0.0
+R3 cap_0.50 global,none tier_b_only,sys_exec,0.5269,0.58,-0.0531,-0.0646,-0.0425,0.0
+R3 cap_0.50 global,none tier_b_only,wrong_exec,0.4653,0.4082,0.0571,0.0462,0.0688,0.0
+R3 cap_0.50 global,none tier_b_only,escalated,0.486,1.0,-0.514,-0.5328,-0.4952,0.0
+R3 system_5.0 global,none tier_b_only,sys_exec,0.5799,0.58,-0.0001,-0.0019,0.0018,0.924
+R3 system_5.0 global,none tier_b_only,wrong_exec,0.4084,0.4082,0.0003,-0.0016,0.002,0.798
+R3 system_5.0 global,none tier_b_only,escalated,0.9189,1.0,-0.0811,-0.0923,-0.0715,0.0
+R2 system_5.0 global,none tier_b_only,sys_exec,0.58,0.58,-0.0001,-0.0002,0.0,0.746
+R2 system_5.0 global,none tier_b_only,wrong_exec,0.4083,0.4082,0.0001,0.0,0.0002,0.746
+R2 system_5.0 global,none tier_b_only,escalated,0.9985,1.0,-0.0015,-0.0027,-0.0005,0.0
+R3 system_5.0 risk,none tier_b_only,sys_exec,0.5804,0.58,0.0004,-0.0021,0.0031,0.768
+R3 system_5.0 risk,none tier_b_only,wrong_exec,0.408,0.4082,-0.0002,-0.003,0.0022,0.878
+R3 system_5.0 risk,none tier_b_only,escalated,0.9217,1.0,-0.0783,-0.0922,-0.0662,0.0
+none tier_b_only,none tier_a_only,sys_exec,0.58,0.4035,0.1765,0.1584,0.1952,0.0
+none tier_b_only,none tier_a_only,wrong_exec,0.4082,0.5814,-0.1732,-0.1916,-0.1547,0.0
+none tier_b_only,none tier_a_only,escalated,1.0,0.0,1.0,1.0,1.0,0.0
+R3 cap_0.75 global,R2 cap_0.75 global,sys_exec,0.5734,0.5599,0.0135,0.0077,0.0197,0.0
+R3 cap_0.75 global,R2 cap_0.75 global,wrong_exec,0.4161,0.4285,-0.0124,-0.0185,-0.0065,0.0
+R3 cap_0.75 global,R2 cap_0.75 global,escalated,0.7344,0.7269,0.0076,-0.0042,0.0189,0.214

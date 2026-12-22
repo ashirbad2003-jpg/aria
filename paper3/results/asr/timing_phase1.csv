@@ -1,0 +1,5 @@
+date,manifest,model,compute_type,beam,n_clips,load_s,mean_s_per_clip,p50_s,p95_s,audio_s_total,real_time_factor,on_ac,ac_power_mode,seed
+2026-09-25T22:51:09,slurp.jsonl,base.en,int8,5,20,1.35,0.645,0.642,0.668,50.0,0.258,True,best_performance,42
+2026-09-25T22:51:47,slurp.jsonl,small.en,int8,5,20,1.15,1.738,1.72,1.877,50.0,0.696,True,best_performance,42
+2026-09-25T22:52:01,timers.jsonl,base.en,int8,5,20,1.23,0.572,0.571,0.596,78.4,0.146,True,best_performance,42
+2026-09-25T22:52:37,timers.jsonl,small.en,int8,5,20,1.17,1.669,1.665,1.717,78.4,0.425,True,best_performance,42

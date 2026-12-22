@@ -1,0 +1,55 @@
+{
+  "written": "2026-09-25T23:27:00",
+  "configs": [
+    {
+      "workers": 1,
+      "threads_per_worker": 12,
+      "n_clips": 200,
+      "n_ok": 200,
+      "wall_s": 367.6,
+      "clips_per_hour": 1959,
+      "wall_s_per_clip": 1.838,
+      "mean_decode_s_per_clip_per_worker": 1.838,
+      "on_ac": true,
+      "ac_power_mode": "best_performance",
+      "model": "small.en",
+      "compute_type": "int8",
+      "beam": 5,
+      "seed": 42
+    },
+    {
+      "workers": 2,
+      "threads_per_worker": 6,
+      "n_clips": 200,
+      "n_ok": 200,
+      "wall_s": 283.0,
+      "clips_per_hour": 2544,
+      "wall_s_per_clip": 1.415,
+      "mean_decode_s_per_clip_per_worker": 2.828,
+      "on_ac": true,
+      "ac_power_mode": "best_performance",
+      "model": "small.en",
+      "compute_type": "int8",
+      "beam": 5,
+      "seed": 42
+    },
+    {
+      "workers": 3,
+      "threads_per_worker": 4,
+      "n_clips": 200,
+      "n_ok": 200,
+      "wall_s": 255.8,
+      "clips_per_hour": 2815,
+      "wall_s_per_clip": 1.279,
+      "mean_decode_s_per_clip_per_worker": 3.821,
+      "on_ac": true,
+      "ac_power_mode": "best_performance",
+      "model": "small.en",
+      "compute_type": "int8",
+      "beam": 5,
+      "seed": 42
+    }
+  ],
+  "identical_transcripts": 166,
+  "n": 200
+}

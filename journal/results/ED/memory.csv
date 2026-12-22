@@ -1,0 +1,7 @@
+what,gb,total_gb,note
+"system RAM in use, nothing loaded",7.843,15.629,
+Whisper large-v3 int8 loaded: process RSS growth,1.609,,
+Whisper large-v3 int8: peak process RSS while transcribing 5 clips,2.157,,
+aria-ft-7b (Q4_K_M) size reported by Ollama /api/ps,4.722,,"{""size_vram"": 0}"
+Ollama processes RSS growth after loading aria-ft-7b,4.676,,
+"system RAM in use, Whisper large-v3 + aria-ft-7b loaded",14.345,15.629,

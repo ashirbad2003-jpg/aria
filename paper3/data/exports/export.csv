@@ -1,0 +1,12 @@
+employee_id,name,department,role,location,join_date,salary,performance_score,attendance_pct,leaves_taken,status
+E035,Anjali Pillai,Sales,Sales Executive,Bengaluru,2025-03-18,406000,4.5,90.5,4,Active
+E036,Anjali Kumar,Sales,Sales Executive,Noida,2014-06-07,950000,4.1,85.6,17,Active
+E037,Yash Saxena,Sales,Sales Manager,Noida,2025-03-08,2567000,4.8,95.4,13,Active
+E038,Ananya Rao,Sales,Account Manager,Noida,2020-11-28,2506000,3.2,94.9,3,Active
+E039,Imran Saxena,Sales,Sales Executive,Noida,2021-06-10,860000,3.1,92.2,12,Active
+E040,Meera Singh,Sales,Sales Executive,Mumbai,2022-07-22,941000,3.4,78.6,8,Active
+E041,Sneha Bansal,Sales,Sales Manager,Pune,2023-07-12,1398000,3.6,99.2,3,Active
+E042,Imran Tiwari,Sales,Account Manager,Bengaluru,2014-12-14,1588000,3.8,95.3,21,Active
+E043,Ashish Bose,Sales,Account Manager,Pune,2019-07-03,2188000,4.0,92.3,3,Active
+E044,Ashish Tiwari,Sales,Sales Manager,Hyderabad,2024-07-11,1984000,4.2,89.9,6,Active
+E045,Varun Menon,Sales,Sales Manager,Pune,2016-10-19,2197000,3.5,95.9,9,Active

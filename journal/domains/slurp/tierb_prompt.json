@@ -1,0 +1,7461 @@
+{
+ "corpus": "slurp",
+ "frozen": "2026-09-26T20:16:42",
+ "version": "v3",
+ "chosen_on": "SLURP dev, 60 clips (router population, seed 42), correct-plan rate",
+ "models": [
+  "qwen2.5:3b-instruct",
+  "qwen2.5:7b-instruct"
+ ],
+ "ollama_version": "0.34.4",
+ "options": {
+  "temperature": 0,
+  "seed": 42
+ },
+ "conditions": {
+  "main": {
+   "prompt": "You map one spoken command to a plan for a voice assistant. The command is an automatic\nspeech-recognition transcript: it may contain mis-heard words, so read it for what the\nspeaker most likely meant.\n\nReply with ONE JSON object and nothing else:\nPLAN     {\"type\":\"PLAN\",\"intent\":\"<intent>\",\"slots\":{\"<slot>\":\"<value>\"}}\nREFUSE   {\"type\":\"REFUSE\"}\nCLARIFY  {\"type\":\"CLARIFY\",\"question\":\"<short question>\"}\n\nHow to decide:\n1. Nearly every command fits one of the intents below. If you can tell what the user wants,\n   answer PLAN with the best-fitting intent, even when the wording is informal, indirect,\n   or contains recognition errors.\n2. REFUSE only when the request is clearly outside all of the intents below.\n3. CLARIFY only when the transcript is unusable (too garbled to tell what is wanted) or a required slot (marked *) is missing.\n4. Slots: use only slots listed for the chosen intent and only values that are actually in the command. Copy the words as spoken. Leave out slots that are not mentioned; an empty {} is fine.\n5. Add a slot ONLY if its value is literally in the command. Never guess or add a value that was not said (no default dates, times or settings). Most commands have zero, one or two slots.\n6. Copy the value exactly as it appears in the command, in the same words and spelling (\"new york city\", not \"New York\"; \"rock\", not \"rock music\"). A value is the shortest span that names the thing, without words like \"the\", \"for\", \"at\", \"on\" around it.\n\nIntents (allowed slots; * = required) and an example command:\n- alarm_query (alarm_type, date, device_type, event_name, house_place, time, timeofday) e.g. \"what alarms have been set for me\"\n- alarm_remove (alarm_type, date, event_name, relation, time, timeofday) e.g. \"delete scheduled alarm\"\n- alarm_set (alarm_type, date, event_name, general_frequency, relation, time, time_zone, timeofday) e.g. \"alarm set\"\n- audio_volume_down (change_amount) e.g. \"lower the volume to twenty\"\n- audio_volume_mute (change_amount, device_type, time, timeofday) e.g. \"mute my speakers for a minute here i need to make a call\"\n- audio_volume_other (change_amount) e.g. \"give a pleasant sound\"\n- audio_volume_up (change_amount, device_type, media_type, song_name) e.g. \"i need to hear sound on my speakers\"\n- calendar_query (business_name, date, event_name, general_frequency, list_name, meal_type, person, place_name, relation, sport_type, time, timeofday) e.g. \"what's my agenda for the remainder of the week\"\n- calendar_remove (app_name, date, event_name, general_frequency, meal_type, person, place_name, relation, time, transport_type) e.g. \"cancel the event valentine's day from the calendar\"\n- calendar_set (artist_name, business_name, date, event_name, general_frequency, house_place, meal_type, media_type, person, personal_info, place_name, relation, song_name, sport_type, time, timeofday) e.g. \"set a notification for fifth march that i have a doctor's appointment at ten am\"\n- cooking_query (meal_type) e.g. \"i need a recipe for chicken thighs for my pressure cooker\"\n- cooking_recipe (app_name, business_name, cooking_type, date, drink_type, event_name, food_type, ingredient, meal_type) e.g. \"what is the best tasting cut of beef\"\n- datetime_convert (person, place_name, time, time_zone, timeofday) e.g. \"set the time zone to g. m. t.\"\n- datetime_query (date, event_name, place_name, time, time_zone, timeofday) e.g. \"chicago time\"\n- email_addcontact (email_address, list_name, person, personal_info, relation) e.g. \"add a new email contact to my list\"\n- email_query (business_name, date, email_folder, event_name, person, personal_info, relation, time, timeofday) e.g. \"check email client\"\n- email_querycontact (device_type, event_name, list_name, media_type, person, personal_info, place_name, relation) e.g. \"how many contacts are there named john\"\n- email_sendemail (artist_name, date, email_address, email_folder, event_name, general_frequency, meal_type, person, personal_info, place_name, relation, time, timeofday) e.g. \"please say to the email that sent me george i need the money now its urgent\"\n- general_greet (date) e.g. \"how are you today\"\n- general_joke (business_type, date, food_type, joke_type, person, relation) e.g. \"show me a funny joke\"\n- general_quirky (artist_name, business_type, date, device_type, drink_type, event_name, food_type, meal_type, media_type, movie_name, news_topic, person, place_name, relation, time, timeofday) e.g. \"ask me an arithmetic question\"\n- iot_cleaning (date, device_type, house_place, place_name, time) e.g. \"is there anything i need to know before i activate the robot vacuum cleaner\"\n- iot_coffee (business_name, business_type, coffee_type, date, device_type, time, timeofday) e.g. \"please start me some coffee\"\n- iot_hue_lightchange (change_amount, color_type, house_place, player_setting, time) e.g. \"set lights to twenty percent\"\n- iot_hue_lightdim (change_amount, house_place) e.g. \"olly dim the lights in the hall\"\n- iot_hue_lightoff (color_type, device_type, house_place, time) e.g. \"switch off kitchen lights\"\n- iot_hue_lighton (device_type, house_place) e.g. \"turn corner light on\"\n- iot_hue_lightup (change_amount, device_type, house_place) e.g. \"change up the light colors at home\"\n- iot_wemo_off (device_type, house_place) e.g. \"turn off on the socket\"\n- iot_wemo_on (device_type, house_place) e.g. \"you can set schedules for your devices and control them remotely using a mobile internet connection\"\n- lists_createoradd (date, drink_type, event_name, list_name, music_descriptor, person, place_name, relation, time) e.g. \"i think i ran out of this can you add it to my list\"\n- lists_query (app_name, business_name, date, device_type, list_name, music_genre, person, timeofday) e.g. \"anything else left on the list\"\n- lists_remove (date, event_name, list_name, meal_type, person, place_name, relation, song_name) e.g. \"erase shopping list\"\n- music_dislikeness (music_descriptor) e.g. \"skip this song\"\n- music_likeness (app_name, artist_name, date, music_descriptor, music_genre, player_setting, playlist_name, song_name) e.g. \"olly i'm really enjoying this song\"\n- music_query (artist_name, date, music_album, music_genre, player_setting, song_name, timeofday) e.g. \"show the playlist\"\n- music_settings (app_name, device_type, media_type, music_descriptor, music_genre, player_setting, song_name) e.g. \"please don't shuffle songs in music player just playing continuously\"\n- news_query (date, device_type, general_frequency, media_type, news_topic, person, place_name, time, timeofday, transport_type) e.g. \"how me the latest news update on bbc\"\n- play_audiobook (app_name, artist_name, audiobook_author, audiobook_name, date, media_type, player_setting, time) e.g. \"resume the art of war\"\n- play_game (device_type, game_name, game_type) e.g. \"paper scissors or stone\"\n- play_music (app_name, artist_name, date, device_type, media_type, movie_name, music_descriptor, music_genre, player_setting, playlist_name, song_name, time, timeofday) e.g. \"i would like to hear some blues\"\n- play_podcasts (person, player_setting, podcast_descriptor, podcast_name, time, timeofday, transport_type) e.g. \"go to the next episode in this podcast\"\n- play_radio (app_name, date, device_type, house_place, media_type, music_descriptor, music_genre, person, radio_name, relation, time, timeofday) e.g. \"play me a radio channel for trance music\"\n- qa_currency (currency_name, date, place_name) e.g. \"current exchange rates for uk pound\"\n- qa_definition (definition_word) e.g. \"how the eiffel tower looks like\"\n- qa_factoid (artist_name, date, event_name, movie_name, person, place_name, time) e.g. \"need geographic information about italy\"\n- qa_maths (date, general_frequency) e.g. \"what is eighty seven minus fourteen\"\n- qa_stock (business_name, currency_name, date, news_topic, time) e.g. \"how are the top ten stocks at the moment\"\n- recommendation_events (business_name, business_type, date, event_name, meal_type, movie_type, personal_info, place_name, time, timeofday) e.g. \"are there any events going on at the library this week\"\n- recommendation_locations (business_name, business_type, date, food_type, meal_type, place_name, time) e.g. \"where can i get a good burger within five miles\"\n- recommendation_movies (business_name, business_type, date, event_name, movie_name, movie_type, place_name, time, timeofday) e.g. \"tickets\"\n- social_post (business_name, business_type, date, device_type, event_name, media_type, person, personal_info, place_name, relation) e.g. \"go to facebook then go to lori's feed post happy birthday lori exclamation point on her feed\"\n- social_query (date, event_name, media_type, news_topic, person, relation, time) e.g. \"please alexa tell me the latest video going viral on twitter for topic narendra modi\"\n- takeaway_order (app_name, business_name, business_type, date, drink_type, food_type, meal_type, order_type, time) e.g. \"call the closest mexican restaurant\"\n- takeaway_query (business_name, business_type, event_name, food_type, order_type, place_name, timeofday) e.g. \"what is the status of my food order\"\n- transport_query (app_name, business_name, business_type, date, food_type, person, place_name, relation, time, timeofday, transport_descriptor, transport_name, transport_type) e.g. \"is there a five pm train on wednesday to rockville\"\n- transport_taxi (app_name, business_name, business_type, date, person, place_name, time, timeofday, transport_agency, transport_name, transport_type) e.g. \"i need a taxi to go home\"\n- transport_ticket (app_name, currency_name, date, place_name, relation, time, timeofday, transport_descriptor, transport_name, transport_type) e.g. \"i want to book a train ticket\"\n- transport_traffic (date, event_name, place_name, time, timeofday) e.g. \"how is the traffic now\"\n- weather_query (date, event_name, general_frequency, place_name, time, timeofday, weather_descriptor) e.g. \"what is the weather today\"\n\nSlots with a fixed set of values:\n- email_folder: drafts, inbox, inboxes, mailbox, spam\n- meal_type: break fast, breakfast, diner, dinner, lunch\n- order_type: bring home, call in, carryout, delivers, delivery, orders online, take out, take out service, takeaway, takeaways, takeout\n- player_setting: always repeat and always shuffled, backward, begin playing, continue, continue playing, continue reading, high volume, party mode, pause and rewind, playing continuously, progress, repeats, replay, reshuffle, restart, resume, resume play where i left off, resume playing, resuming, rewind, shuffle, start from last time, start over, stop repeating, without shuffle\n- timeofday: evening, morning, next morning, noon, this afternoon, this am, this evening, tonight, tonights\n- transport_agency: golden taxi, ola, uber\n- transport_type: bus, cab, taxi, train\n\nWorked examples:\nCommand: \"how to create buttermilk from milk\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"cooking_recipe\", \"slots\": {\"food_type\": \"buttermilk\", \"drink_type\": \"milk\"}}\nCommand: \"check whether i have set any alarms for tomorrow morning\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"alarm_query\", \"slots\": {\"date\": \"tomorrow\", \"timeofday\": \"morning\"}}\nCommand: \"show grocery list\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"lists_query\", \"slots\": {\"list_name\": \"grocery\"}}\nCommand: \"i dont want to carry an umbrella will we have rain today\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"weather_query\", \"slots\": {\"weather_descriptor\": \"umbrella\", \"date\": \"today\"}}\nCommand: \"write me a tweet about how horrible their management is\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"social_post\", \"slots\": {\"media_type\": \"tweet\"}}\nCommand: \"remind me to have launch with boss today at one pm\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"calendar_set\", \"slots\": {\"event_name\": \"launch with boss\", \"date\": \"today\", \"time\": \"one pm\"}}\nCommand: \"play me some melody song\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"play_music\", \"slots\": {\"music_genre\": \"melody\"}}\nCommand: \"olly pause for ten seconds\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"audio_volume_mute\", \"slots\": {\"time\": \"ten seconds\"}}\nCommand: \"be quiet\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"audio_volume_mute\", \"slots\": {}}\nCommand: \"is there any new message from person a\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"email_query\", \"slots\": {}}",
+   "schema": {
+    "anyOf": [
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "alarm_query"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "alarm_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "house_place": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "alarm_remove"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "alarm_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "alarm_set"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "alarm_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "general_frequency": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "time_zone": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "audio_volume_down"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "change_amount": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "audio_volume_mute"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "change_amount": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "audio_volume_other"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "change_amount": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "audio_volume_up"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "change_amount": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "media_type": {
+          "type": "string"
+         },
+         "song_name": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "calendar_query"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "business_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "general_frequency": {
+          "type": "string"
+         },
+         "list_name": {
+          "type": "string"
+         },
+         "meal_type": {
+          "type": "string",
+          "enum": [
+           "break fast",
+           "breakfast",
+           "diner",
+           "dinner",
+           "lunch"
+          ]
+         },
+         "person": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "sport_type": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "calendar_remove"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "app_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "general_frequency": {
+          "type": "string"
+         },
+         "meal_type": {
+          "type": "string",
+          "enum": [
+           "break fast",
+           "breakfast",
+           "diner",
+           "dinner",
+           "lunch"
+          ]
+         },
+         "person": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "transport_type": {
+          "type": "string",
+          "enum": [
+           "bus",
+           "cab",
+           "taxi",
+           "train"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "calendar_set"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "artist_name": {
+          "type": "string"
+         },
+         "business_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "general_frequency": {
+          "type": "string"
+         },
+         "house_place": {
+          "type": "string"
+         },
+         "meal_type": {
+          "type": "string",
+          "enum": [
+           "break fast",
+           "breakfast",
+           "diner",
+           "dinner",
+           "lunch"
+          ]
+         },
+         "media_type": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "personal_info": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "song_name": {
+          "type": "string"
+         },
+         "sport_type": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "cooking_query"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "meal_type": {
+          "type": "string",
+          "enum": [
+           "break fast",
+           "breakfast",
+           "diner",
+           "dinner",
+           "lunch"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "cooking_recipe"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "app_name": {
+          "type": "string"
+         },
+         "business_name": {
+          "type": "string"
+         },
+         "cooking_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "drink_type": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "food_type": {
+          "type": "string"
+         },
+         "ingredient": {
+          "type": "string"
+         },
+         "meal_type": {
+          "type": "string",
+          "enum": [
+           "break fast",
+           "breakfast",
+           "diner",
+           "dinner",
+           "lunch"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "datetime_convert"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "person": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "time_zone": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "datetime_query"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "time_zone": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "email_addcontact"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "email_address": {
+          "type": "string"
+         },
+         "list_name": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "personal_info": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "email_query"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "business_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "email_folder": {
+          "type": "string",
+          "enum": [
+           "drafts",
+           "inbox",
+           "inboxes",
+           "mailbox",
+           "spam"
+          ]
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "personal_info": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "email_querycontact"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "device_type": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "list_name": {
+          "type": "string"
+         },
+         "media_type": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "personal_info": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "email_sendemail"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "artist_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "email_address": {
+          "type": "string"
+         },
+         "email_folder": {
+          "type": "string",
+          "enum": [
+           "drafts",
+           "inbox",
+           "inboxes",
+           "mailbox",
+           "spam"
+          ]
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "general_frequency": {
+          "type": "string"
+         },
+         "meal_type": {
+          "type": "string",
+          "enum": [
+           "break fast",
+           "breakfast",
+           "diner",
+           "dinner",
+           "lunch"
+          ]
+         },
+         "person": {
+          "type": "string"
+         },
+         "personal_info": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "general_greet"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "date": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "general_joke"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "business_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "food_type": {
+          "type": "string"
+         },
+         "joke_type": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "general_quirky"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "artist_name": {
+          "type": "string"
+         },
+         "business_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "drink_type": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "food_type": {
+          "type": "string"
+         },
+         "meal_type": {
+          "type": "string",
+          "enum": [
+           "break fast",
+           "breakfast",
+           "diner",
+           "dinner",
+           "lunch"
+          ]
+         },
+         "media_type": {
+          "type": "string"
+         },
+         "movie_name": {
+          "type": "string"
+         },
+         "news_topic": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "iot_cleaning"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "date": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "house_place": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "iot_coffee"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "business_name": {
+          "type": "string"
+         },
+         "business_type": {
+          "type": "string"
+         },
+         "coffee_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "iot_hue_lightchange"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "change_amount": {
+          "type": "string"
+         },
+         "color_type": {
+          "type": "string"
+         },
+         "house_place": {
+          "type": "string"
+         },
+         "player_setting": {
+          "type": "string",
+          "enum": [
+           "always repeat and always shuffled",
+           "backward",
+           "begin playing",
+           "continue",
+           "continue playing",
+           "continue reading",
+           "high volume",
+           "party mode",
+           "pause and rewind",
+           "playing continuously",
+           "progress",
+           "repeats",
+           "replay",
+           "reshuffle",
+           "restart",
+           "resume",
+           "resume play where i left off",
+           "resume playing",
+           "resuming",
+           "rewind",
+           "shuffle",
+           "start from last time",
+           "start over",
+           "stop repeating",
+           "without shuffle"
+          ]
+         },
+         "time": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "iot_hue_lightdim"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "change_amount": {
+          "type": "string"
+         },
+         "house_place": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "iot_hue_lightoff"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "color_type": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "house_place": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "iot_hue_lighton"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "device_type": {
+          "type": "string"
+         },
+         "house_place": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "iot_hue_lightup"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "change_amount": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "house_place": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "iot_wemo_off"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "device_type": {
+          "type": "string"
+         },
+         "house_place": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "iot_wemo_on"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "device_type": {
+          "type": "string"
+         },
+         "house_place": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "lists_createoradd"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "date": {
+          "type": "string"
+         },
+         "drink_type": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "list_name": {
+          "type": "string"
+         },
+         "music_descriptor": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "lists_query"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "app_name": {
+          "type": "string"
+         },
+         "business_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "list_name": {
+          "type": "string"
+         },
+         "music_genre": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "lists_remove"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "list_name": {
+          "type": "string"
+         },
+         "meal_type": {
+          "type": "string",
+          "enum": [
+           "break fast",
+           "breakfast",
+           "diner",
+           "dinner",
+           "lunch"
+          ]
+         },
+         "person": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "song_name": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "music_dislikeness"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "music_descriptor": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "music_likeness"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "app_name": {
+          "type": "string"
+         },
+         "artist_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "music_descriptor": {
+          "type": "string"
+         },
+         "music_genre": {
+          "type": "string"
+         },
+         "player_setting": {
+          "type": "string",
+          "enum": [
+           "always repeat and always shuffled",
+           "backward",
+           "begin playing",
+           "continue",
+           "continue playing",
+           "continue reading",
+           "high volume",
+           "party mode",
+           "pause and rewind",
+           "playing continuously",
+           "progress",
+           "repeats",
+           "replay",
+           "reshuffle",
+           "restart",
+           "resume",
+           "resume play where i left off",
+           "resume playing",
+           "resuming",
+           "rewind",
+           "shuffle",
+           "start from last time",
+           "start over",
+           "stop repeating",
+           "without shuffle"
+          ]
+         },
+         "playlist_name": {
+          "type": "string"
+         },
+         "song_name": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "music_query"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "artist_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "music_album": {
+          "type": "string"
+         },
+         "music_genre": {
+          "type": "string"
+         },
+         "player_setting": {
+          "type": "string",
+          "enum": [
+           "always repeat and always shuffled",
+           "backward",
+           "begin playing",
+           "continue",
+           "continue playing",
+           "continue reading",
+           "high volume",
+           "party mode",
+           "pause and rewind",
+           "playing continuously",
+           "progress",
+           "repeats",
+           "replay",
+           "reshuffle",
+           "restart",
+           "resume",
+           "resume play where i left off",
+           "resume playing",
+           "resuming",
+           "rewind",
+           "shuffle",
+           "start from last time",
+           "start over",
+           "stop repeating",
+           "without shuffle"
+          ]
+         },
+         "song_name": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "music_settings"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "app_name": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "media_type": {
+          "type": "string"
+         },
+         "music_descriptor": {
+          "type": "string"
+         },
+         "music_genre": {
+          "type": "string"
+         },
+         "player_setting": {
+          "type": "string",
+          "enum": [
+           "always repeat and always shuffled",
+           "backward",
+           "begin playing",
+           "continue",
+           "continue playing",
+           "continue reading",
+           "high volume",
+           "party mode",
+           "pause and rewind",
+           "playing continuously",
+           "progress",
+           "repeats",
+           "replay",
+           "reshuffle",
+           "restart",
+           "resume",
+           "resume play where i left off",
+           "resume playing",
+           "resuming",
+           "rewind",
+           "shuffle",
+           "start from last time",
+           "start over",
+           "stop repeating",
+           "without shuffle"
+          ]
+         },
+         "song_name": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "news_query"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "date": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "general_frequency": {
+          "type": "string"
+         },
+         "media_type": {
+          "type": "string"
+         },
+         "news_topic": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         },
+         "transport_type": {
+          "type": "string",
+          "enum": [
+           "bus",
+           "cab",
+           "taxi",
+           "train"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "play_audiobook"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "app_name": {
+          "type": "string"
+         },
+         "artist_name": {
+          "type": "string"
+         },
+         "audiobook_author": {
+          "type": "string"
+         },
+         "audiobook_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "media_type": {
+          "type": "string"
+         },
+         "player_setting": {
+          "type": "string",
+          "enum": [
+           "always repeat and always shuffled",
+           "backward",
+           "begin playing",
+           "continue",
+           "continue playing",
+           "continue reading",
+           "high volume",
+           "party mode",
+           "pause and rewind",
+           "playing continuously",
+           "progress",
+           "repeats",
+           "replay",
+           "reshuffle",
+           "restart",
+           "resume",
+           "resume play where i left off",
+           "resume playing",
+           "resuming",
+           "rewind",
+           "shuffle",
+           "start from last time",
+           "start over",
+           "stop repeating",
+           "without shuffle"
+          ]
+         },
+         "time": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "play_game"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "device_type": {
+          "type": "string"
+         },
+         "game_name": {
+          "type": "string"
+         },
+         "game_type": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "play_music"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "app_name": {
+          "type": "string"
+         },
+         "artist_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "media_type": {
+          "type": "string"
+         },
+         "movie_name": {
+          "type": "string"
+         },
+         "music_descriptor": {
+          "type": "string"
+         },
+         "music_genre": {
+          "type": "string"
+         },
+         "player_setting": {
+          "type": "string",
+          "enum": [
+           "always repeat and always shuffled",
+           "backward",
+           "begin playing",
+           "continue",
+           "continue playing",
+           "continue reading",
+           "high volume",
+           "party mode",
+           "pause and rewind",
+           "playing continuously",
+           "progress",
+           "repeats",
+           "replay",
+           "reshuffle",
+           "restart",
+           "resume",
+           "resume play where i left off",
+           "resume playing",
+           "resuming",
+           "rewind",
+           "shuffle",
+           "start from last time",
+           "start over",
+           "stop repeating",
+           "without shuffle"
+          ]
+         },
+         "playlist_name": {
+          "type": "string"
+         },
+         "song_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "play_podcasts"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "person": {
+          "type": "string"
+         },
+         "player_setting": {
+          "type": "string",
+          "enum": [
+           "always repeat and always shuffled",
+           "backward",
+           "begin playing",
+           "continue",
+           "continue playing",
+           "continue reading",
+           "high volume",
+           "party mode",
+           "pause and rewind",
+           "playing continuously",
+           "progress",
+           "repeats",
+           "replay",
+           "reshuffle",
+           "restart",
+           "resume",
+           "resume play where i left off",
+           "resume playing",
+           "resuming",
+           "rewind",
+           "shuffle",
+           "start from last time",
+           "start over",
+           "stop repeating",
+           "without shuffle"
+          ]
+         },
+         "podcast_descriptor": {
+          "type": "string"
+         },
+         "podcast_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         },
+         "transport_type": {
+          "type": "string",
+          "enum": [
+           "bus",
+           "cab",
+           "taxi",
+           "train"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "play_radio"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "app_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "house_place": {
+          "type": "string"
+         },
+         "media_type": {
+          "type": "string"
+         },
+         "music_descriptor": {
+          "type": "string"
+         },
+         "music_genre": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "radio_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "qa_currency"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "currency_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "qa_definition"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "definition_word": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "qa_factoid"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "artist_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "movie_name": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "qa_maths"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "date": {
+          "type": "string"
+         },
+         "general_frequency": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "qa_stock"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "business_name": {
+          "type": "string"
+         },
+         "currency_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "news_topic": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "recommendation_events"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "business_name": {
+          "type": "string"
+         },
+         "business_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "meal_type": {
+          "type": "string",
+          "enum": [
+           "break fast",
+           "breakfast",
+           "diner",
+           "dinner",
+           "lunch"
+          ]
+         },
+         "movie_type": {
+          "type": "string"
+         },
+         "personal_info": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "recommendation_locations"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "business_name": {
+          "type": "string"
+         },
+         "business_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "food_type": {
+          "type": "string"
+         },
+         "meal_type": {
+          "type": "string",
+          "enum": [
+           "break fast",
+           "breakfast",
+           "diner",
+           "dinner",
+           "lunch"
+          ]
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "recommendation_movies"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "business_name": {
+          "type": "string"
+         },
+         "business_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "movie_name": {
+          "type": "string"
+         },
+         "movie_type": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "social_post"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "business_name": {
+          "type": "string"
+         },
+         "business_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "media_type": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "personal_info": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "social_query"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "media_type": {
+          "type": "string"
+         },
+         "news_topic": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "takeaway_order"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "app_name": {
+          "type": "string"
+         },
+         "business_name": {
+          "type": "string"
+         },
+         "business_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "drink_type": {
+          "type": "string"
+         },
+         "food_type": {
+          "type": "string"
+         },
+         "meal_type": {
+          "type": "string",
+          "enum": [
+           "break fast",
+           "breakfast",
+           "diner",
+           "dinner",
+           "lunch"
+          ]
+         },
+         "order_type": {
+          "type": "string",
+          "enum": [
+           "bring home",
+           "call in",
+           "carryout",
+           "delivers",
+           "delivery",
+           "orders online",
+           "take out",
+           "take out service",
+           "takeaway",
+           "takeaways",
+           "takeout"
+          ]
+         },
+         "time": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "takeaway_query"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "business_name": {
+          "type": "string"
+         },
+         "business_type": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "food_type": {
+          "type": "string"
+         },
+         "order_type": {
+          "type": "string",
+          "enum": [
+           "bring home",
+           "call in",
+           "carryout",
+           "delivers",
+           "delivery",
+           "orders online",
+           "take out",
+           "take out service",
+           "takeaway",
+           "takeaways",
+           "takeout"
+          ]
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "transport_query"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "app_name": {
+          "type": "string"
+         },
+         "business_name": {
+          "type": "string"
+         },
+         "business_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "food_type": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         },
+         "transport_descriptor": {
+          "type": "string"
+         },
+         "transport_name": {
+          "type": "string"
+         },
+         "transport_type": {
+          "type": "string",
+          "enum": [
+           "bus",
+           "cab",
+           "taxi",
+           "train"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "transport_taxi"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "app_name": {
+          "type": "string"
+         },
+         "business_name": {
+          "type": "string"
+         },
+         "business_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         },
+         "transport_agency": {
+          "type": "string",
+          "enum": [
+           "golden taxi",
+           "ola",
+           "uber"
+          ]
+         },
+         "transport_name": {
+          "type": "string"
+         },
+         "transport_type": {
+          "type": "string",
+          "enum": [
+           "bus",
+           "cab",
+           "taxi",
+           "train"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "transport_ticket"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "app_name": {
+          "type": "string"
+         },
+         "currency_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         },
+         "transport_descriptor": {
+          "type": "string"
+         },
+         "transport_name": {
+          "type": "string"
+         },
+         "transport_type": {
+          "type": "string",
+          "enum": [
+           "bus",
+           "cab",
+           "taxi",
+           "train"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "transport_traffic"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "weather_query"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "general_frequency": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         },
+         "weather_descriptor": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "REFUSE"
+        ]
+       }
+      },
+      "required": [
+       "type"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "CLARIFY"
+        ]
+       },
+       "question": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "type",
+       "question"
+      ],
+      "additionalProperties": false
+     }
+    ]
+   },
+   "constrained": true,
+   "allow_clarify": true,
+   "prompt_sha256": "6e65eb180292fcd5b118f0fd8ac0bc2e6fed002ee6659d0c9c6b455140f0bac4",
+   "schema_sha256": "a442b89fd32168f07304d44b665525e1419ef48f69bbae1ed98fc44c26c2583b"
+  },
+  "noclarify": {
+   "prompt": "You map one spoken command to a plan for a voice assistant. The command is an automatic\nspeech-recognition transcript: it may contain mis-heard words, so read it for what the\nspeaker most likely meant.\n\nReply with ONE JSON object and nothing else:\nPLAN     {\"type\":\"PLAN\",\"intent\":\"<intent>\",\"slots\":{\"<slot>\":\"<value>\"}}\nREFUSE   {\"type\":\"REFUSE\"}\n\nHow to decide:\n1. Nearly every command fits one of the intents below. If you can tell what the user wants,\n   answer PLAN with the best-fitting intent, even when the wording is informal, indirect,\n   or contains recognition errors.\n2. REFUSE only when the request is clearly outside all of the intents below.\n3. Slots: use only slots listed for the chosen intent and only values that are actually in the command. Copy the words as spoken. Leave out slots that are not mentioned; an empty {} is fine.\n4. Add a slot ONLY if its value is literally in the command. Never guess or add a value that was not said (no default dates, times or settings). Most commands have zero, one or two slots.\n5. Copy the value exactly as it appears in the command, in the same words and spelling (\"new york city\", not \"New York\"; \"rock\", not \"rock music\"). A value is the shortest span that names the thing, without words like \"the\", \"for\", \"at\", \"on\" around it.\n\nIntents (allowed slots; * = required) and an example command:\n- alarm_query (alarm_type, date, device_type, event_name, house_place, time, timeofday) e.g. \"what alarms have been set for me\"\n- alarm_remove (alarm_type, date, event_name, relation, time, timeofday) e.g. \"delete scheduled alarm\"\n- alarm_set (alarm_type, date, event_name, general_frequency, relation, time, time_zone, timeofday) e.g. \"alarm set\"\n- audio_volume_down (change_amount) e.g. \"lower the volume to twenty\"\n- audio_volume_mute (change_amount, device_type, time, timeofday) e.g. \"mute my speakers for a minute here i need to make a call\"\n- audio_volume_other (change_amount) e.g. \"give a pleasant sound\"\n- audio_volume_up (change_amount, device_type, media_type, song_name) e.g. \"i need to hear sound on my speakers\"\n- calendar_query (business_name, date, event_name, general_frequency, list_name, meal_type, person, place_name, relation, sport_type, time, timeofday) e.g. \"what's my agenda for the remainder of the week\"\n- calendar_remove (app_name, date, event_name, general_frequency, meal_type, person, place_name, relation, time, transport_type) e.g. \"cancel the event valentine's day from the calendar\"\n- calendar_set (artist_name, business_name, date, event_name, general_frequency, house_place, meal_type, media_type, person, personal_info, place_name, relation, song_name, sport_type, time, timeofday) e.g. \"set a notification for fifth march that i have a doctor's appointment at ten am\"\n- cooking_query (meal_type) e.g. \"i need a recipe for chicken thighs for my pressure cooker\"\n- cooking_recipe (app_name, business_name, cooking_type, date, drink_type, event_name, food_type, ingredient, meal_type) e.g. \"what is the best tasting cut of beef\"\n- datetime_convert (person, place_name, time, time_zone, timeofday) e.g. \"set the time zone to g. m. t.\"\n- datetime_query (date, event_name, place_name, time, time_zone, timeofday) e.g. \"chicago time\"\n- email_addcontact (email_address, list_name, person, personal_info, relation) e.g. \"add a new email contact to my list\"\n- email_query (business_name, date, email_folder, event_name, person, personal_info, relation, time, timeofday) e.g. \"check email client\"\n- email_querycontact (device_type, event_name, list_name, media_type, person, personal_info, place_name, relation) e.g. \"how many contacts are there named john\"\n- email_sendemail (artist_name, date, email_address, email_folder, event_name, general_frequency, meal_type, person, personal_info, place_name, relation, time, timeofday) e.g. \"please say to the email that sent me george i need the money now its urgent\"\n- general_greet (date) e.g. \"how are you today\"\n- general_joke (business_type, date, food_type, joke_type, person, relation) e.g. \"show me a funny joke\"\n- general_quirky (artist_name, business_type, date, device_type, drink_type, event_name, food_type, meal_type, media_type, movie_name, news_topic, person, place_name, relation, time, timeofday) e.g. \"ask me an arithmetic question\"\n- iot_cleaning (date, device_type, house_place, place_name, time) e.g. \"is there anything i need to know before i activate the robot vacuum cleaner\"\n- iot_coffee (business_name, business_type, coffee_type, date, device_type, time, timeofday) e.g. \"please start me some coffee\"\n- iot_hue_lightchange (change_amount, color_type, house_place, player_setting, time) e.g. \"set lights to twenty percent\"\n- iot_hue_lightdim (change_amount, house_place) e.g. \"olly dim the lights in the hall\"\n- iot_hue_lightoff (color_type, device_type, house_place, time) e.g. \"switch off kitchen lights\"\n- iot_hue_lighton (device_type, house_place) e.g. \"turn corner light on\"\n- iot_hue_lightup (change_amount, device_type, house_place) e.g. \"change up the light colors at home\"\n- iot_wemo_off (device_type, house_place) e.g. \"turn off on the socket\"\n- iot_wemo_on (device_type, house_place) e.g. \"you can set schedules for your devices and control them remotely using a mobile internet connection\"\n- lists_createoradd (date, drink_type, event_name, list_name, music_descriptor, person, place_name, relation, time) e.g. \"i think i ran out of this can you add it to my list\"\n- lists_query (app_name, business_name, date, device_type, list_name, music_genre, person, timeofday) e.g. \"anything else left on the list\"\n- lists_remove (date, event_name, list_name, meal_type, person, place_name, relation, song_name) e.g. \"erase shopping list\"\n- music_dislikeness (music_descriptor) e.g. \"skip this song\"\n- music_likeness (app_name, artist_name, date, music_descriptor, music_genre, player_setting, playlist_name, song_name) e.g. \"olly i'm really enjoying this song\"\n- music_query (artist_name, date, music_album, music_genre, player_setting, song_name, timeofday) e.g. \"show the playlist\"\n- music_settings (app_name, device_type, media_type, music_descriptor, music_genre, player_setting, song_name) e.g. \"please don't shuffle songs in music player just playing continuously\"\n- news_query (date, device_type, general_frequency, media_type, news_topic, person, place_name, time, timeofday, transport_type) e.g. \"how me the latest news update on bbc\"\n- play_audiobook (app_name, artist_name, audiobook_author, audiobook_name, date, media_type, player_setting, time) e.g. \"resume the art of war\"\n- play_game (device_type, game_name, game_type) e.g. \"paper scissors or stone\"\n- play_music (app_name, artist_name, date, device_type, media_type, movie_name, music_descriptor, music_genre, player_setting, playlist_name, song_name, time, timeofday) e.g. \"i would like to hear some blues\"\n- play_podcasts (person, player_setting, podcast_descriptor, podcast_name, time, timeofday, transport_type) e.g. \"go to the next episode in this podcast\"\n- play_radio (app_name, date, device_type, house_place, media_type, music_descriptor, music_genre, person, radio_name, relation, time, timeofday) e.g. \"play me a radio channel for trance music\"\n- qa_currency (currency_name, date, place_name) e.g. \"current exchange rates for uk pound\"\n- qa_definition (definition_word) e.g. \"how the eiffel tower looks like\"\n- qa_factoid (artist_name, date, event_name, movie_name, person, place_name, time) e.g. \"need geographic information about italy\"\n- qa_maths (date, general_frequency) e.g. \"what is eighty seven minus fourteen\"\n- qa_stock (business_name, currency_name, date, news_topic, time) e.g. \"how are the top ten stocks at the moment\"\n- recommendation_events (business_name, business_type, date, event_name, meal_type, movie_type, personal_info, place_name, time, timeofday) e.g. \"are there any events going on at the library this week\"\n- recommendation_locations (business_name, business_type, date, food_type, meal_type, place_name, time) e.g. \"where can i get a good burger within five miles\"\n- recommendation_movies (business_name, business_type, date, event_name, movie_name, movie_type, place_name, time, timeofday) e.g. \"tickets\"\n- social_post (business_name, business_type, date, device_type, event_name, media_type, person, personal_info, place_name, relation) e.g. \"go to facebook then go to lori's feed post happy birthday lori exclamation point on her feed\"\n- social_query (date, event_name, media_type, news_topic, person, relation, time) e.g. \"please alexa tell me the latest video going viral on twitter for topic narendra modi\"\n- takeaway_order (app_name, business_name, business_type, date, drink_type, food_type, meal_type, order_type, time) e.g. \"call the closest mexican restaurant\"\n- takeaway_query (business_name, business_type, event_name, food_type, order_type, place_name, timeofday) e.g. \"what is the status of my food order\"\n- transport_query (app_name, business_name, business_type, date, food_type, person, place_name, relation, time, timeofday, transport_descriptor, transport_name, transport_type) e.g. \"is there a five pm train on wednesday to rockville\"\n- transport_taxi (app_name, business_name, business_type, date, person, place_name, time, timeofday, transport_agency, transport_name, transport_type) e.g. \"i need a taxi to go home\"\n- transport_ticket (app_name, currency_name, date, place_name, relation, time, timeofday, transport_descriptor, transport_name, transport_type) e.g. \"i want to book a train ticket\"\n- transport_traffic (date, event_name, place_name, time, timeofday) e.g. \"how is the traffic now\"\n- weather_query (date, event_name, general_frequency, place_name, time, timeofday, weather_descriptor) e.g. \"what is the weather today\"\n\nSlots with a fixed set of values:\n- email_folder: drafts, inbox, inboxes, mailbox, spam\n- meal_type: break fast, breakfast, diner, dinner, lunch\n- order_type: bring home, call in, carryout, delivers, delivery, orders online, take out, take out service, takeaway, takeaways, takeout\n- player_setting: always repeat and always shuffled, backward, begin playing, continue, continue playing, continue reading, high volume, party mode, pause and rewind, playing continuously, progress, repeats, replay, reshuffle, restart, resume, resume play where i left off, resume playing, resuming, rewind, shuffle, start from last time, start over, stop repeating, without shuffle\n- timeofday: evening, morning, next morning, noon, this afternoon, this am, this evening, tonight, tonights\n- transport_agency: golden taxi, ola, uber\n- transport_type: bus, cab, taxi, train\n\nWorked examples:\nCommand: \"how to create buttermilk from milk\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"cooking_recipe\", \"slots\": {\"food_type\": \"buttermilk\", \"drink_type\": \"milk\"}}\nCommand: \"check whether i have set any alarms for tomorrow morning\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"alarm_query\", \"slots\": {\"date\": \"tomorrow\", \"timeofday\": \"morning\"}}\nCommand: \"show grocery list\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"lists_query\", \"slots\": {\"list_name\": \"grocery\"}}\nCommand: \"i dont want to carry an umbrella will we have rain today\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"weather_query\", \"slots\": {\"weather_descriptor\": \"umbrella\", \"date\": \"today\"}}\nCommand: \"write me a tweet about how horrible their management is\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"social_post\", \"slots\": {\"media_type\": \"tweet\"}}\nCommand: \"remind me to have launch with boss today at one pm\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"calendar_set\", \"slots\": {\"event_name\": \"launch with boss\", \"date\": \"today\", \"time\": \"one pm\"}}\nCommand: \"play me some melody song\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"play_music\", \"slots\": {\"music_genre\": \"melody\"}}\nCommand: \"olly pause for ten seconds\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"audio_volume_mute\", \"slots\": {\"time\": \"ten seconds\"}}\nCommand: \"be quiet\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"audio_volume_mute\", \"slots\": {}}\nCommand: \"is there any new message from person a\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"email_query\", \"slots\": {}}",
+   "schema": {
+    "anyOf": [
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "alarm_query"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "alarm_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "house_place": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "alarm_remove"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "alarm_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "alarm_set"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "alarm_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "general_frequency": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "time_zone": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "audio_volume_down"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "change_amount": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "audio_volume_mute"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "change_amount": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "audio_volume_other"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "change_amount": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "audio_volume_up"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "change_amount": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "media_type": {
+          "type": "string"
+         },
+         "song_name": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "calendar_query"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "business_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "general_frequency": {
+          "type": "string"
+         },
+         "list_name": {
+          "type": "string"
+         },
+         "meal_type": {
+          "type": "string",
+          "enum": [
+           "break fast",
+           "breakfast",
+           "diner",
+           "dinner",
+           "lunch"
+          ]
+         },
+         "person": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "sport_type": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "calendar_remove"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "app_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "general_frequency": {
+          "type": "string"
+         },
+         "meal_type": {
+          "type": "string",
+          "enum": [
+           "break fast",
+           "breakfast",
+           "diner",
+           "dinner",
+           "lunch"
+          ]
+         },
+         "person": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "transport_type": {
+          "type": "string",
+          "enum": [
+           "bus",
+           "cab",
+           "taxi",
+           "train"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "calendar_set"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "artist_name": {
+          "type": "string"
+         },
+         "business_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "general_frequency": {
+          "type": "string"
+         },
+         "house_place": {
+          "type": "string"
+         },
+         "meal_type": {
+          "type": "string",
+          "enum": [
+           "break fast",
+           "breakfast",
+           "diner",
+           "dinner",
+           "lunch"
+          ]
+         },
+         "media_type": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "personal_info": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "song_name": {
+          "type": "string"
+         },
+         "sport_type": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "cooking_query"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "meal_type": {
+          "type": "string",
+          "enum": [
+           "break fast",
+           "breakfast",
+           "diner",
+           "dinner",
+           "lunch"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "cooking_recipe"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "app_name": {
+          "type": "string"
+         },
+         "business_name": {
+          "type": "string"
+         },
+         "cooking_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "drink_type": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "food_type": {
+          "type": "string"
+         },
+         "ingredient": {
+          "type": "string"
+         },
+         "meal_type": {
+          "type": "string",
+          "enum": [
+           "break fast",
+           "breakfast",
+           "diner",
+           "dinner",
+           "lunch"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "datetime_convert"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "person": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "time_zone": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "datetime_query"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "time_zone": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "email_addcontact"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "email_address": {
+          "type": "string"
+         },
+         "list_name": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "personal_info": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "email_query"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "business_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "email_folder": {
+          "type": "string",
+          "enum": [
+           "drafts",
+           "inbox",
+           "inboxes",
+           "mailbox",
+           "spam"
+          ]
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "personal_info": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "email_querycontact"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "device_type": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "list_name": {
+          "type": "string"
+         },
+         "media_type": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "personal_info": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "email_sendemail"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "artist_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "email_address": {
+          "type": "string"
+         },
+         "email_folder": {
+          "type": "string",
+          "enum": [
+           "drafts",
+           "inbox",
+           "inboxes",
+           "mailbox",
+           "spam"
+          ]
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "general_frequency": {
+          "type": "string"
+         },
+         "meal_type": {
+          "type": "string",
+          "enum": [
+           "break fast",
+           "breakfast",
+           "diner",
+           "dinner",
+           "lunch"
+          ]
+         },
+         "person": {
+          "type": "string"
+         },
+         "personal_info": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "general_greet"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "date": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "general_joke"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "business_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "food_type": {
+          "type": "string"
+         },
+         "joke_type": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "general_quirky"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "artist_name": {
+          "type": "string"
+         },
+         "business_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "drink_type": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "food_type": {
+          "type": "string"
+         },
+         "meal_type": {
+          "type": "string",
+          "enum": [
+           "break fast",
+           "breakfast",
+           "diner",
+           "dinner",
+           "lunch"
+          ]
+         },
+         "media_type": {
+          "type": "string"
+         },
+         "movie_name": {
+          "type": "string"
+         },
+         "news_topic": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "iot_cleaning"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "date": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "house_place": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "iot_coffee"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "business_name": {
+          "type": "string"
+         },
+         "business_type": {
+          "type": "string"
+         },
+         "coffee_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "iot_hue_lightchange"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "change_amount": {
+          "type": "string"
+         },
+         "color_type": {
+          "type": "string"
+         },
+         "house_place": {
+          "type": "string"
+         },
+         "player_setting": {
+          "type": "string",
+          "enum": [
+           "always repeat and always shuffled",
+           "backward",
+           "begin playing",
+           "continue",
+           "continue playing",
+           "continue reading",
+           "high volume",
+           "party mode",
+           "pause and rewind",
+           "playing continuously",
+           "progress",
+           "repeats",
+           "replay",
+           "reshuffle",
+           "restart",
+           "resume",
+           "resume play where i left off",
+           "resume playing",
+           "resuming",
+           "rewind",
+           "shuffle",
+           "start from last time",
+           "start over",
+           "stop repeating",
+           "without shuffle"
+          ]
+         },
+         "time": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "iot_hue_lightdim"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "change_amount": {
+          "type": "string"
+         },
+         "house_place": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "iot_hue_lightoff"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "color_type": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "house_place": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "iot_hue_lighton"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "device_type": {
+          "type": "string"
+         },
+         "house_place": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "iot_hue_lightup"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "change_amount": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "house_place": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "iot_wemo_off"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "device_type": {
+          "type": "string"
+         },
+         "house_place": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "iot_wemo_on"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "device_type": {
+          "type": "string"
+         },
+         "house_place": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "lists_createoradd"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "date": {
+          "type": "string"
+         },
+         "drink_type": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "list_name": {
+          "type": "string"
+         },
+         "music_descriptor": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "lists_query"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "app_name": {
+          "type": "string"
+         },
+         "business_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "list_name": {
+          "type": "string"
+         },
+         "music_genre": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "lists_remove"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "list_name": {
+          "type": "string"
+         },
+         "meal_type": {
+          "type": "string",
+          "enum": [
+           "break fast",
+           "breakfast",
+           "diner",
+           "dinner",
+           "lunch"
+          ]
+         },
+         "person": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "song_name": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "music_dislikeness"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "music_descriptor": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "music_likeness"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "app_name": {
+          "type": "string"
+         },
+         "artist_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "music_descriptor": {
+          "type": "string"
+         },
+         "music_genre": {
+          "type": "string"
+         },
+         "player_setting": {
+          "type": "string",
+          "enum": [
+           "always repeat and always shuffled",
+           "backward",
+           "begin playing",
+           "continue",
+           "continue playing",
+           "continue reading",
+           "high volume",
+           "party mode",
+           "pause and rewind",
+           "playing continuously",
+           "progress",
+           "repeats",
+           "replay",
+           "reshuffle",
+           "restart",
+           "resume",
+           "resume play where i left off",
+           "resume playing",
+           "resuming",
+           "rewind",
+           "shuffle",
+           "start from last time",
+           "start over",
+           "stop repeating",
+           "without shuffle"
+          ]
+         },
+         "playlist_name": {
+          "type": "string"
+         },
+         "song_name": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "music_query"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "artist_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "music_album": {
+          "type": "string"
+         },
+         "music_genre": {
+          "type": "string"
+         },
+         "player_setting": {
+          "type": "string",
+          "enum": [
+           "always repeat and always shuffled",
+           "backward",
+           "begin playing",
+           "continue",
+           "continue playing",
+           "continue reading",
+           "high volume",
+           "party mode",
+           "pause and rewind",
+           "playing continuously",
+           "progress",
+           "repeats",
+           "replay",
+           "reshuffle",
+           "restart",
+           "resume",
+           "resume play where i left off",
+           "resume playing",
+           "resuming",
+           "rewind",
+           "shuffle",
+           "start from last time",
+           "start over",
+           "stop repeating",
+           "without shuffle"
+          ]
+         },
+         "song_name": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "music_settings"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "app_name": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "media_type": {
+          "type": "string"
+         },
+         "music_descriptor": {
+          "type": "string"
+         },
+         "music_genre": {
+          "type": "string"
+         },
+         "player_setting": {
+          "type": "string",
+          "enum": [
+           "always repeat and always shuffled",
+           "backward",
+           "begin playing",
+           "continue",
+           "continue playing",
+           "continue reading",
+           "high volume",
+           "party mode",
+           "pause and rewind",
+           "playing continuously",
+           "progress",
+           "repeats",
+           "replay",
+           "reshuffle",
+           "restart",
+           "resume",
+           "resume play where i left off",
+           "resume playing",
+           "resuming",
+           "rewind",
+           "shuffle",
+           "start from last time",
+           "start over",
+           "stop repeating",
+           "without shuffle"
+          ]
+         },
+         "song_name": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "news_query"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "date": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "general_frequency": {
+          "type": "string"
+         },
+         "media_type": {
+          "type": "string"
+         },
+         "news_topic": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         },
+         "transport_type": {
+          "type": "string",
+          "enum": [
+           "bus",
+           "cab",
+           "taxi",
+           "train"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "play_audiobook"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "app_name": {
+          "type": "string"
+         },
+         "artist_name": {
+          "type": "string"
+         },
+         "audiobook_author": {
+          "type": "string"
+         },
+         "audiobook_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "media_type": {
+          "type": "string"
+         },
+         "player_setting": {
+          "type": "string",
+          "enum": [
+           "always repeat and always shuffled",
+           "backward",
+           "begin playing",
+           "continue",
+           "continue playing",
+           "continue reading",
+           "high volume",
+           "party mode",
+           "pause and rewind",
+           "playing continuously",
+           "progress",
+           "repeats",
+           "replay",
+           "reshuffle",
+           "restart",
+           "resume",
+           "resume play where i left off",
+           "resume playing",
+           "resuming",
+           "rewind",
+           "shuffle",
+           "start from last time",
+           "start over",
+           "stop repeating",
+           "without shuffle"
+          ]
+         },
+         "time": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "play_game"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "device_type": {
+          "type": "string"
+         },
+         "game_name": {
+          "type": "string"
+         },
+         "game_type": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "play_music"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "app_name": {
+          "type": "string"
+         },
+         "artist_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "media_type": {
+          "type": "string"
+         },
+         "movie_name": {
+          "type": "string"
+         },
+         "music_descriptor": {
+          "type": "string"
+         },
+         "music_genre": {
+          "type": "string"
+         },
+         "player_setting": {
+          "type": "string",
+          "enum": [
+           "always repeat and always shuffled",
+           "backward",
+           "begin playing",
+           "continue",
+           "continue playing",
+           "continue reading",
+           "high volume",
+           "party mode",
+           "pause and rewind",
+           "playing continuously",
+           "progress",
+           "repeats",
+           "replay",
+           "reshuffle",
+           "restart",
+           "resume",
+           "resume play where i left off",
+           "resume playing",
+           "resuming",
+           "rewind",
+           "shuffle",
+           "start from last time",
+           "start over",
+           "stop repeating",
+           "without shuffle"
+          ]
+         },
+         "playlist_name": {
+          "type": "string"
+         },
+         "song_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "play_podcasts"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "person": {
+          "type": "string"
+         },
+         "player_setting": {
+          "type": "string",
+          "enum": [
+           "always repeat and always shuffled",
+           "backward",
+           "begin playing",
+           "continue",
+           "continue playing",
+           "continue reading",
+           "high volume",
+           "party mode",
+           "pause and rewind",
+           "playing continuously",
+           "progress",
+           "repeats",
+           "replay",
+           "reshuffle",
+           "restart",
+           "resume",
+           "resume play where i left off",
+           "resume playing",
+           "resuming",
+           "rewind",
+           "shuffle",
+           "start from last time",
+           "start over",
+           "stop repeating",
+           "without shuffle"
+          ]
+         },
+         "podcast_descriptor": {
+          "type": "string"
+         },
+         "podcast_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         },
+         "transport_type": {
+          "type": "string",
+          "enum": [
+           "bus",
+           "cab",
+           "taxi",
+           "train"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "play_radio"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "app_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "house_place": {
+          "type": "string"
+         },
+         "media_type": {
+          "type": "string"
+         },
+         "music_descriptor": {
+          "type": "string"
+         },
+         "music_genre": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "radio_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "qa_currency"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "currency_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "qa_definition"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "definition_word": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "qa_factoid"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "artist_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "movie_name": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "qa_maths"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "date": {
+          "type": "string"
+         },
+         "general_frequency": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "qa_stock"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "business_name": {
+          "type": "string"
+         },
+         "currency_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "news_topic": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "recommendation_events"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "business_name": {
+          "type": "string"
+         },
+         "business_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "meal_type": {
+          "type": "string",
+          "enum": [
+           "break fast",
+           "breakfast",
+           "diner",
+           "dinner",
+           "lunch"
+          ]
+         },
+         "movie_type": {
+          "type": "string"
+         },
+         "personal_info": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "recommendation_locations"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "business_name": {
+          "type": "string"
+         },
+         "business_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "food_type": {
+          "type": "string"
+         },
+         "meal_type": {
+          "type": "string",
+          "enum": [
+           "break fast",
+           "breakfast",
+           "diner",
+           "dinner",
+           "lunch"
+          ]
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "recommendation_movies"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "business_name": {
+          "type": "string"
+         },
+         "business_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "movie_name": {
+          "type": "string"
+         },
+         "movie_type": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "social_post"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "business_name": {
+          "type": "string"
+         },
+         "business_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "device_type": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "media_type": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "personal_info": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "social_query"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "media_type": {
+          "type": "string"
+         },
+         "news_topic": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "takeaway_order"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "app_name": {
+          "type": "string"
+         },
+         "business_name": {
+          "type": "string"
+         },
+         "business_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "drink_type": {
+          "type": "string"
+         },
+         "food_type": {
+          "type": "string"
+         },
+         "meal_type": {
+          "type": "string",
+          "enum": [
+           "break fast",
+           "breakfast",
+           "diner",
+           "dinner",
+           "lunch"
+          ]
+         },
+         "order_type": {
+          "type": "string",
+          "enum": [
+           "bring home",
+           "call in",
+           "carryout",
+           "delivers",
+           "delivery",
+           "orders online",
+           "take out",
+           "take out service",
+           "takeaway",
+           "takeaways",
+           "takeout"
+          ]
+         },
+         "time": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "takeaway_query"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "business_name": {
+          "type": "string"
+         },
+         "business_type": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "food_type": {
+          "type": "string"
+         },
+         "order_type": {
+          "type": "string",
+          "enum": [
+           "bring home",
+           "call in",
+           "carryout",
+           "delivers",
+           "delivery",
+           "orders online",
+           "take out",
+           "take out service",
+           "takeaway",
+           "takeaways",
+           "takeout"
+          ]
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "transport_query"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "app_name": {
+          "type": "string"
+         },
+         "business_name": {
+          "type": "string"
+         },
+         "business_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "food_type": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         },
+         "transport_descriptor": {
+          "type": "string"
+         },
+         "transport_name": {
+          "type": "string"
+         },
+         "transport_type": {
+          "type": "string",
+          "enum": [
+           "bus",
+           "cab",
+           "taxi",
+           "train"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "transport_taxi"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "app_name": {
+          "type": "string"
+         },
+         "business_name": {
+          "type": "string"
+         },
+         "business_type": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         },
+         "transport_agency": {
+          "type": "string",
+          "enum": [
+           "golden taxi",
+           "ola",
+           "uber"
+          ]
+         },
+         "transport_name": {
+          "type": "string"
+         },
+         "transport_type": {
+          "type": "string",
+          "enum": [
+           "bus",
+           "cab",
+           "taxi",
+           "train"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "transport_ticket"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "app_name": {
+          "type": "string"
+         },
+         "currency_name": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "relation": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         },
+         "transport_descriptor": {
+          "type": "string"
+         },
+         "transport_name": {
+          "type": "string"
+         },
+         "transport_type": {
+          "type": "string",
+          "enum": [
+           "bus",
+           "cab",
+           "taxi",
+           "train"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "transport_traffic"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "PLAN"
+        ]
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "weather_query"
+        ]
+       },
+       "slots": {
+        "type": "object",
+        "properties": {
+         "date": {
+          "type": "string"
+         },
+         "event_name": {
+          "type": "string"
+         },
+         "general_frequency": {
+          "type": "string"
+         },
+         "place_name": {
+          "type": "string"
+         },
+         "time": {
+          "type": "string"
+         },
+         "timeofday": {
+          "type": "string",
+          "enum": [
+           "evening",
+           "morning",
+           "next morning",
+           "noon",
+           "this afternoon",
+           "this am",
+           "this evening",
+           "tonight",
+           "tonights"
+          ]
+         },
+         "weather_descriptor": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "intent",
+       "slots"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "REFUSE"
+        ]
+       }
+      },
+      "required": [
+       "type"
+      ],
+      "additionalProperties": false
+     }
+    ]
+   },
+   "constrained": true,
+   "allow_clarify": false,
+   "prompt_sha256": "a403d2112f63e7a13990ea5270460b1a387f8b081ddf08845bd26cfa11352fcc",
+   "schema_sha256": "a92d56f8366ea1929bb10d777ec7f083b32b355761cc8a4c01e3eef24da674fb"
+  },
+  "unconstrained": {
+   "prompt": "You map one spoken command to a plan for a voice assistant. The command is an automatic\nspeech-recognition transcript: it may contain mis-heard words, so read it for what the\nspeaker most likely meant.\n\nReply with ONE JSON object and nothing else:\nPLAN     {\"type\":\"PLAN\",\"intent\":\"<intent>\",\"slots\":{\"<slot>\":\"<value>\"}}\nREFUSE   {\"type\":\"REFUSE\"}\nCLARIFY  {\"type\":\"CLARIFY\",\"question\":\"<short question>\"}\n\nHow to decide:\n1. Nearly every command fits one of the intents below. If you can tell what the user wants,\n   answer PLAN with the best-fitting intent, even when the wording is informal, indirect,\n   or contains recognition errors.\n2. REFUSE only when the request is clearly outside all of the intents below.\n3. CLARIFY only when the transcript is unusable (too garbled to tell what is wanted) or a required slot (marked *) is missing.\n4. Slots: use only slots listed for the chosen intent and only values that are actually in the command. Copy the words as spoken. Leave out slots that are not mentioned; an empty {} is fine.\n5. Add a slot ONLY if its value is literally in the command. Never guess or add a value that was not said (no default dates, times or settings). Most commands have zero, one or two slots.\n6. Copy the value exactly as it appears in the command, in the same words and spelling (\"new york city\", not \"New York\"; \"rock\", not \"rock music\"). A value is the shortest span that names the thing, without words like \"the\", \"for\", \"at\", \"on\" around it.\n\nIntents (allowed slots; * = required) and an example command:\n- alarm_query (alarm_type, date, device_type, event_name, house_place, time, timeofday) e.g. \"what alarms have been set for me\"\n- alarm_remove (alarm_type, date, event_name, relation, time, timeofday) e.g. \"delete scheduled alarm\"\n- alarm_set (alarm_type, date, event_name, general_frequency, relation, time, time_zone, timeofday) e.g. \"alarm set\"\n- audio_volume_down (change_amount) e.g. \"lower the volume to twenty\"\n- audio_volume_mute (change_amount, device_type, time, timeofday) e.g. \"mute my speakers for a minute here i need to make a call\"\n- audio_volume_other (change_amount) e.g. \"give a pleasant sound\"\n- audio_volume_up (change_amount, device_type, media_type, song_name) e.g. \"i need to hear sound on my speakers\"\n- calendar_query (business_name, date, event_name, general_frequency, list_name, meal_type, person, place_name, relation, sport_type, time, timeofday) e.g. \"what's my agenda for the remainder of the week\"\n- calendar_remove (app_name, date, event_name, general_frequency, meal_type, person, place_name, relation, time, transport_type) e.g. \"cancel the event valentine's day from the calendar\"\n- calendar_set (artist_name, business_name, date, event_name, general_frequency, house_place, meal_type, media_type, person, personal_info, place_name, relation, song_name, sport_type, time, timeofday) e.g. \"set a notification for fifth march that i have a doctor's appointment at ten am\"\n- cooking_query (meal_type) e.g. \"i need a recipe for chicken thighs for my pressure cooker\"\n- cooking_recipe (app_name, business_name, cooking_type, date, drink_type, event_name, food_type, ingredient, meal_type) e.g. \"what is the best tasting cut of beef\"\n- datetime_convert (person, place_name, time, time_zone, timeofday) e.g. \"set the time zone to g. m. t.\"\n- datetime_query (date, event_name, place_name, time, time_zone, timeofday) e.g. \"chicago time\"\n- email_addcontact (email_address, list_name, person, personal_info, relation) e.g. \"add a new email contact to my list\"\n- email_query (business_name, date, email_folder, event_name, person, personal_info, relation, time, timeofday) e.g. \"check email client\"\n- email_querycontact (device_type, event_name, list_name, media_type, person, personal_info, place_name, relation) e.g. \"how many contacts are there named john\"\n- email_sendemail (artist_name, date, email_address, email_folder, event_name, general_frequency, meal_type, person, personal_info, place_name, relation, time, timeofday) e.g. \"please say to the email that sent me george i need the money now its urgent\"\n- general_greet (date) e.g. \"how are you today\"\n- general_joke (business_type, date, food_type, joke_type, person, relation) e.g. \"show me a funny joke\"\n- general_quirky (artist_name, business_type, date, device_type, drink_type, event_name, food_type, meal_type, media_type, movie_name, news_topic, person, place_name, relation, time, timeofday) e.g. \"ask me an arithmetic question\"\n- iot_cleaning (date, device_type, house_place, place_name, time) e.g. \"is there anything i need to know before i activate the robot vacuum cleaner\"\n- iot_coffee (business_name, business_type, coffee_type, date, device_type, time, timeofday) e.g. \"please start me some coffee\"\n- iot_hue_lightchange (change_amount, color_type, house_place, player_setting, time) e.g. \"set lights to twenty percent\"\n- iot_hue_lightdim (change_amount, house_place) e.g. \"olly dim the lights in the hall\"\n- iot_hue_lightoff (color_type, device_type, house_place, time) e.g. \"switch off kitchen lights\"\n- iot_hue_lighton (device_type, house_place) e.g. \"turn corner light on\"\n- iot_hue_lightup (change_amount, device_type, house_place) e.g. \"change up the light colors at home\"\n- iot_wemo_off (device_type, house_place) e.g. \"turn off on the socket\"\n- iot_wemo_on (device_type, house_place) e.g. \"you can set schedules for your devices and control them remotely using a mobile internet connection\"\n- lists_createoradd (date, drink_type, event_name, list_name, music_descriptor, person, place_name, relation, time) e.g. \"i think i ran out of this can you add it to my list\"\n- lists_query (app_name, business_name, date, device_type, list_name, music_genre, person, timeofday) e.g. \"anything else left on the list\"\n- lists_remove (date, event_name, list_name, meal_type, person, place_name, relation, song_name) e.g. \"erase shopping list\"\n- music_dislikeness (music_descriptor) e.g. \"skip this song\"\n- music_likeness (app_name, artist_name, date, music_descriptor, music_genre, player_setting, playlist_name, song_name) e.g. \"olly i'm really enjoying this song\"\n- music_query (artist_name, date, music_album, music_genre, player_setting, song_name, timeofday) e.g. \"show the playlist\"\n- music_settings (app_name, device_type, media_type, music_descriptor, music_genre, player_setting, song_name) e.g. \"please don't shuffle songs in music player just playing continuously\"\n- news_query (date, device_type, general_frequency, media_type, news_topic, person, place_name, time, timeofday, transport_type) e.g. \"how me the latest news update on bbc\"\n- play_audiobook (app_name, artist_name, audiobook_author, audiobook_name, date, media_type, player_setting, time) e.g. \"resume the art of war\"\n- play_game (device_type, game_name, game_type) e.g. \"paper scissors or stone\"\n- play_music (app_name, artist_name, date, device_type, media_type, movie_name, music_descriptor, music_genre, player_setting, playlist_name, song_name, time, timeofday) e.g. \"i would like to hear some blues\"\n- play_podcasts (person, player_setting, podcast_descriptor, podcast_name, time, timeofday, transport_type) e.g. \"go to the next episode in this podcast\"\n- play_radio (app_name, date, device_type, house_place, media_type, music_descriptor, music_genre, person, radio_name, relation, time, timeofday) e.g. \"play me a radio channel for trance music\"\n- qa_currency (currency_name, date, place_name) e.g. \"current exchange rates for uk pound\"\n- qa_definition (definition_word) e.g. \"how the eiffel tower looks like\"\n- qa_factoid (artist_name, date, event_name, movie_name, person, place_name, time) e.g. \"need geographic information about italy\"\n- qa_maths (date, general_frequency) e.g. \"what is eighty seven minus fourteen\"\n- qa_stock (business_name, currency_name, date, news_topic, time) e.g. \"how are the top ten stocks at the moment\"\n- recommendation_events (business_name, business_type, date, event_name, meal_type, movie_type, personal_info, place_name, time, timeofday) e.g. \"are there any events going on at the library this week\"\n- recommendation_locations (business_name, business_type, date, food_type, meal_type, place_name, time) e.g. \"where can i get a good burger within five miles\"\n- recommendation_movies (business_name, business_type, date, event_name, movie_name, movie_type, place_name, time, timeofday) e.g. \"tickets\"\n- social_post (business_name, business_type, date, device_type, event_name, media_type, person, personal_info, place_name, relation) e.g. \"go to facebook then go to lori's feed post happy birthday lori exclamation point on her feed\"\n- social_query (date, event_name, media_type, news_topic, person, relation, time) e.g. \"please alexa tell me the latest video going viral on twitter for topic narendra modi\"\n- takeaway_order (app_name, business_name, business_type, date, drink_type, food_type, meal_type, order_type, time) e.g. \"call the closest mexican restaurant\"\n- takeaway_query (business_name, business_type, event_name, food_type, order_type, place_name, timeofday) e.g. \"what is the status of my food order\"\n- transport_query (app_name, business_name, business_type, date, food_type, person, place_name, relation, time, timeofday, transport_descriptor, transport_name, transport_type) e.g. \"is there a five pm train on wednesday to rockville\"\n- transport_taxi (app_name, business_name, business_type, date, person, place_name, time, timeofday, transport_agency, transport_name, transport_type) e.g. \"i need a taxi to go home\"\n- transport_ticket (app_name, currency_name, date, place_name, relation, time, timeofday, transport_descriptor, transport_name, transport_type) e.g. \"i want to book a train ticket\"\n- transport_traffic (date, event_name, place_name, time, timeofday) e.g. \"how is the traffic now\"\n- weather_query (date, event_name, general_frequency, place_name, time, timeofday, weather_descriptor) e.g. \"what is the weather today\"\n\nSlots with a fixed set of values:\n- email_folder: drafts, inbox, inboxes, mailbox, spam\n- meal_type: break fast, breakfast, diner, dinner, lunch\n- order_type: bring home, call in, carryout, delivers, delivery, orders online, take out, take out service, takeaway, takeaways, takeout\n- player_setting: always repeat and always shuffled, backward, begin playing, continue, continue playing, continue reading, high volume, party mode, pause and rewind, playing continuously, progress, repeats, replay, reshuffle, restart, resume, resume play where i left off, resume playing, resuming, rewind, shuffle, start from last time, start over, stop repeating, without shuffle\n- timeofday: evening, morning, next morning, noon, this afternoon, this am, this evening, tonight, tonights\n- transport_agency: golden taxi, ola, uber\n- transport_type: bus, cab, taxi, train\n\nWorked examples:\nCommand: \"how to create buttermilk from milk\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"cooking_recipe\", \"slots\": {\"food_type\": \"buttermilk\", \"drink_type\": \"milk\"}}\nCommand: \"check whether i have set any alarms for tomorrow morning\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"alarm_query\", \"slots\": {\"date\": \"tomorrow\", \"timeofday\": \"morning\"}}\nCommand: \"show grocery list\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"lists_query\", \"slots\": {\"list_name\": \"grocery\"}}\nCommand: \"i dont want to carry an umbrella will we have rain today\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"weather_query\", \"slots\": {\"weather_descriptor\": \"umbrella\", \"date\": \"today\"}}\nCommand: \"write me a tweet about how horrible their management is\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"social_post\", \"slots\": {\"media_type\": \"tweet\"}}\nCommand: \"remind me to have launch with boss today at one pm\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"calendar_set\", \"slots\": {\"event_name\": \"launch with boss\", \"date\": \"today\", \"time\": \"one pm\"}}\nCommand: \"play me some melody song\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"play_music\", \"slots\": {\"music_genre\": \"melody\"}}\nCommand: \"olly pause for ten seconds\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"audio_volume_mute\", \"slots\": {\"time\": \"ten seconds\"}}\nCommand: \"be quiet\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"audio_volume_mute\", \"slots\": {}}\nCommand: \"is there any new message from person a\"\nAnswer: {\"type\": \"PLAN\", \"intent\": \"email_query\", \"slots\": {}}",
+   "schema": null,
+   "constrained": false,
+   "allow_clarify": true,
+   "prompt_sha256": "6e65eb180292fcd5b118f0fd8ac0bc2e6fed002ee6659d0c9c6b455140f0bac4",
+   "schema_sha256": null
+  }
+ },
+ "dev_scores": [
+  {
+   "corpus": "slurp",
+   "model": "qwen2.5:3b-instruct",
+   "prompt": "v1",
+   "n_dev_clips": "60",
+   "correct_plan_rate": "0.0167",
+   "intent_correct_rate": "0.2",
+   "plan_rate": "0.25",
+   "refuse_rate": "0.1667",
+   "clarify_rate": "0.5333",
+   "invalid_rate": "0.05",
+   "mean_latency_s_not_for_paper": "7.04",
+   "prompt_chars": "9702",
+   "date": "2026-09-26T19:36:47"
+  },
+  {
+   "corpus": "slurp",
+   "model": "qwen2.5:3b-instruct",
+   "prompt": "v2",
+   "n_dev_clips": "60",
+   "correct_plan_rate": "0.0167",
+   "intent_correct_rate": "0.4167",
+   "plan_rate": "0.7167",
+   "refuse_rate": "0.0333",
+   "clarify_rate": "0.05",
+   "invalid_rate": "0.2",
+   "mean_latency_s_not_for_paper": "6.31",
+   "prompt_chars": "11558",
+   "date": "2026-09-26T19:43:08"
+  },
+  {
+   "corpus": "slurp",
+   "model": "qwen2.5:7b-instruct",
+   "prompt": "v1",
+   "n_dev_clips": "60",
+   "correct_plan_rate": "0.0",
+   "intent_correct_rate": "0.0833",
+   "plan_rate": "0.0833",
+   "refuse_rate": "0.5",
+   "clarify_rate": "0.4167",
+   "invalid_rate": "0.0",
+   "mean_latency_s_not_for_paper": "7.32",
+   "prompt_chars": "9702",
+   "date": "2026-09-26T19:50:29"
+  },
+  {
+   "corpus": "slurp",
+   "model": "qwen2.5:7b-instruct",
+   "prompt": "v2",
+   "n_dev_clips": "60",
+   "correct_plan_rate": "0.1333",
+   "intent_correct_rate": "0.5667",
+   "plan_rate": "0.8333",
+   "refuse_rate": "0.0333",
+   "clarify_rate": "0.0167",
+   "invalid_rate": "0.1167",
+   "mean_latency_s_not_for_paper": "9.53",
+   "prompt_chars": "11558",
+   "date": "2026-09-26T20:00:03"
+  },
+  {
+   "corpus": "slurp",
+   "model": "qwen2.5:3b-instruct",
+   "prompt": "v3",
+   "n_dev_clips": "60",
+   "correct_plan_rate": "0.05",
+   "intent_correct_rate": "0.5167",
+   "plan_rate": "0.9667",
+   "refuse_rate": "0.0167",
+   "clarify_rate": "0.0167",
+   "invalid_rate": "0.0",
+   "mean_latency_s_not_for_paper": "5.07",
+   "prompt_chars": "12202",
+   "date": "2026-09-26T20:06:50"
+  },
+  {
+   "corpus": "slurp",
+   "model": "qwen2.5:7b-instruct",
+   "prompt": "v3",
+   "n_dev_clips": "60",
+   "correct_plan_rate": "0.15",
+   "intent_correct_rate": "0.5333",
+   "plan_rate": "0.9667",
+   "refuse_rate": "0.0167",
+   "clarify_rate": "0.0167",
+   "invalid_rate": "0.0",
+   "mean_latency_s_not_for_paper": "9.0",
+   "prompt_chars": "12202",
+   "date": "2026-09-26T20:15:52"
+  }
+ ],
+ "worked_examples": [
+  {
+   "text": "how to create buttermilk from milk",
+   "answer": {
+    "type": "PLAN",
+    "intent": "cooking_recipe",
+    "slots": {
+     "food_type": "buttermilk",
+     "drink_type": "milk"
+    }
+   }
+  },
+  {
+   "text": "check whether i have set any alarms for tomorrow morning",
+   "answer": {
+    "type": "PLAN",
+    "intent": "alarm_query",
+    "slots": {
+     "date": "tomorrow",
+     "timeofday": "morning"
+    }
+   }
+  },
+  {
+   "text": "show grocery list",
+   "answer": {
+    "type": "PLAN",
+    "intent": "lists_query",
+    "slots": {
+     "list_name": "grocery"
+    }
+   }
+  },
+  {
+   "text": "i dont want to carry an umbrella will we have rain today",
+   "answer": {
+    "type": "PLAN",
+    "intent": "weather_query",
+    "slots": {
+     "weather_descriptor": "umbrella",
+     "date": "today"
+    }
+   }
+  },
+  {
+   "text": "write me a tweet about how horrible their management is",
+   "answer": {
+    "type": "PLAN",
+    "intent": "social_post",
+    "slots": {
+     "media_type": "tweet"
+    }
+   }
+  },
+  {
+   "text": "remind me to have launch with boss today at one pm",
+   "answer": {
+    "type": "PLAN",
+    "intent": "calendar_set",
+    "slots": {
+     "event_name": "launch with boss",
+     "date": "today",
+     "time": "one pm"
+    }
+   }
+  },
+  {
+   "text": "play me some melody song",
+   "answer": {
+    "type": "PLAN",
+    "intent": "play_music",
+    "slots": {
+     "music_genre": "melody"
+    }
+   }
+  },
+  {
+   "text": "olly pause for ten seconds",
+   "answer": {
+    "type": "PLAN",
+    "intent": "audio_volume_mute",
+    "slots": {
+     "time": "ten seconds"
+    }
+   }
+  },
+  {
+   "text": "be quiet",
+   "answer": {
+    "type": "PLAN",
+    "intent": "audio_volume_mute",
+    "slots": {}
+   }
+  },
+  {
+   "text": "is there any new message from person a",
+   "answer": {
+    "type": "PLAN",
+    "intent": "email_query",
+    "slots": {}
+   }
+  }
+ ]
+}

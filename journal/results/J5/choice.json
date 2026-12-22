@@ -1,0 +1,24 @@
+{
+ "rule": "see scripts/j5_ood.py docstring",
+ "max_loss": 0.005,
+ "chosen": {
+  "split": "dev",
+  "words": "stop",
+  "scope": "any",
+  "slot": "yes",
+  "slurp_n": 8685,
+  "slurp_y_exec_before": 0.3904,
+  "slurp_y_exec_after": 0.3857,
+  "slurp_y_exec_loss": 0.00472,
+  "slurp_fired": 632,
+  "slurp_fired_correct_plan_lost": 41,
+  "slurp_wrong_plans": 5118,
+  "slurp_fired_wrong_plan_stopped": 591,
+  "HR_n": 40,
+  "HR_no_parse_before": 0.025,
+  "HR_no_parse_after": 0.45,
+  "SVA_n": 3472,
+  "SVA_no_parse_before": 0.1308,
+  "SVA_no_parse_after": 0.3816
+ }
+}

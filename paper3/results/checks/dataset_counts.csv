@@ -1,0 +1,13 @@
+corpus,split,utterances,clips,clips_with_audio,speakers,hours,devices
+slurp,calib,2303,10133,10133,144,8.07,far_field:5292;headset:4841
+slurp,dev,2033,8690,8690,137,6.9,far_field:4517;headset:4173
+slurp,test,2974,13078,13078,142,10.25,far_field:6797;headset:6281
+slurp,train,9209,40493,40493,160,32.16,far_field:21126;headset:19367
+timers,calib,345,345,345,15,0.4,None:345
+timers,dev,271,271,271,11,0.29,None:271
+timers,test,240,240,240,10,0.28,None:240
+timers,train,1295,1295,1295,59,1.52,None:1295
+svarah,test,6656,6656,6656,,9.61,None:6656
+stop,dev,15153,33387,0,,,None:33387
+stop,test,33183,75640,75640,,70.08,None:75640
+stop,train,100085,120929,0,,,None:120929

@@ -1,0 +1,61 @@
+comparison,clip_set,a,b,metric,a_value,b_value,delta_a_minus_b,ci_lo,ci_hi,p
+risk vs global tau,600,R2+3B risk,R2+3B global,sys_exec,0.1633,0.165,-0.0017,-0.0165,0.0136,0.906
+risk vs global tau,600,R2+3B risk,R2+3B global,wrong_exec,0.7383,0.7333,0.005,-0.0101,0.0201,0.566
+risk vs global tau,600,R2+3B risk,R2+3B global,escalated,0.9567,0.9683,-0.0117,-0.0283,0.0049,0.192
+system vs Tier A only,600,R2+3B risk,Tier A only,sys_exec,0.1633,0.3533,-0.19,-0.2345,-0.1436,0.0
+system vs Tier A only,600,R2+3B risk,Tier A only,wrong_exec,0.7383,0.6467,0.0917,0.0408,0.1436,0.0
+system vs Tier A only,600,R2+3B risk,Tier A only,escalated,0.9567,0.0,0.9567,0.9376,0.9748,0.0
+risk vs global tau,600,R2+7B risk,R2+7B global,sys_exec,0.2,0.1967,0.0033,-0.0067,0.0134,0.614
+risk vs global tau,600,R2+7B risk,R2+7B global,wrong_exec,0.735,0.7367,-0.0017,-0.0118,0.0085,0.914
+risk vs global tau,600,R2+7B risk,R2+7B global,escalated,0.9567,0.9683,-0.0117,-0.0283,0.0049,0.192
+system vs Tier A only,600,R2+7B risk,Tier A only,sys_exec,0.2,0.3533,-0.1533,-0.1963,-0.1069,0.0
+system vs Tier A only,600,R2+7B risk,Tier A only,wrong_exec,0.735,0.6467,0.0883,0.0345,0.1347,0.0
+system vs Tier A only,600,R2+7B risk,Tier A only,escalated,0.9567,0.0,0.9567,0.9376,0.9748,0.0
+7B vs 3B,600,R2+7B risk,R2+3B risk,sys_exec,0.2,0.1633,0.0367,0.005,0.0667,0.026
+7B vs 3B,600,R2+7B risk,R2+3B risk,wrong_exec,0.735,0.7383,-0.0033,-0.0425,0.0353,0.866
+7B vs 3B,600,R2+7B risk,R2+3B risk,escalated,0.9567,0.9567,0.0,0.0,0.0,1.0
+risk vs global tau,600,R3+3B risk,R3+3B global,sys_exec,0.1653,0.1783,-0.013,-0.0234,-0.0029,0.01
+risk vs global tau,600,R3+3B risk,R3+3B global,wrong_exec,0.7357,0.7217,0.014,0.0038,0.0246,0.008
+risk vs global tau,600,R3+3B risk,R3+3B global,escalated,0.9553,0.945,0.0103,-0.0007,0.0221,0.066
+system vs Tier A only,600,R3+3B risk,Tier A only,sys_exec,0.1653,0.3533,-0.188,-0.2333,-0.1422,0.0
+system vs Tier A only,600,R3+3B risk,Tier A only,wrong_exec,0.7357,0.6467,0.089,0.0383,0.14,0.0
+system vs Tier A only,600,R3+3B risk,Tier A only,escalated,0.9553,0.0,0.9553,0.9369,0.971,0.0
+risk vs global tau,600,R3+7B risk,R3+7B global,sys_exec,0.206,0.2093,-0.0033,-0.0121,0.0051,0.458
+risk vs global tau,600,R3+7B risk,R3+7B global,wrong_exec,0.7257,0.7227,0.003,-0.0057,0.0116,0.518
+risk vs global tau,600,R3+7B risk,R3+7B global,escalated,0.9553,0.945,0.0103,-0.0007,0.0221,0.066
+system vs Tier A only,600,R3+7B risk,Tier A only,sys_exec,0.206,0.3533,-0.1473,-0.1888,-0.1011,0.0
+system vs Tier A only,600,R3+7B risk,Tier A only,wrong_exec,0.7257,0.6467,0.079,0.0238,0.1243,0.0
+system vs Tier A only,600,R3+7B risk,Tier A only,escalated,0.9553,0.0,0.9553,0.9369,0.971,0.0
+7B vs 3B,600,R3+7B risk,R3+3B risk,sys_exec,0.206,0.1653,0.0407,0.0084,0.0719,0.006
+7B vs 3B,600,R3+7B risk,R3+3B risk,wrong_exec,0.7257,0.7357,-0.01,-0.0506,0.0283,0.59
+7B vs 3B,600,R3+7B risk,R3+3B risk,escalated,0.9553,0.9553,0.0,0.0,0.0,1.0
+R3 vs R2,600,R3+3B risk,R2+3B risk,sys_exec,0.1653,0.1633,0.002,-0.0095,0.0128,0.7
+R3 vs R2,600,R3+3B risk,R2+3B risk,wrong_exec,0.7357,0.7383,-0.0027,-0.014,0.0096,0.654
+R3 vs R2,600,R3+3B risk,R2+3B risk,escalated,0.9553,0.9567,-0.0013,-0.0144,0.012,0.838
+R3 vs R2,600,R3+7B risk,R2+7B risk,sys_exec,0.206,0.2,0.006,-0.0017,0.0144,0.134
+R3 vs R2,600,R3+7B risk,R2+7B risk,wrong_exec,0.7257,0.735,-0.0093,-0.0187,-0.0003,0.048
+R3 vs R2,600,R3+7B risk,R2+7B risk,escalated,0.9553,0.9567,-0.0013,-0.0144,0.012,0.838
+with vs without CLARIFY,200,R2+3B main,R2+3B noclarify,sys_exec,0.215,0.215,0.0,-0.02,0.0201,1.0
+with vs without CLARIFY,200,R2+3B main,R2+3B noclarify,wrong_exec,0.705,0.735,-0.03,-0.0619,0.0,0.054
+with vs without CLARIFY,200,R2+3B main,R2+3B noclarify,escalated,0.935,0.935,0.0,0.0,0.0,1.0
+schema vs unconstrained,200,R2+3B main,R2+3B unconstrained,sys_exec,0.215,0.21,0.005,0.0,0.0153,0.734
+schema vs unconstrained,200,R2+3B main,R2+3B unconstrained,wrong_exec,0.705,0.66,0.045,0.0195,0.0761,0.0
+schema vs unconstrained,200,R2+3B main,R2+3B unconstrained,escalated,0.935,0.935,0.0,0.0,0.0,1.0
+with vs without CLARIFY,200,R2+7B main,R2+7B noclarify,sys_exec,0.25,0.265,-0.015,-0.0394,0.0051,0.26
+with vs without CLARIFY,200,R2+7B main,R2+7B noclarify,wrong_exec,0.68,0.67,0.01,-0.0101,0.0305,0.494
+with vs without CLARIFY,200,R2+7B main,R2+7B noclarify,escalated,0.935,0.935,0.0,0.0,0.0,1.0
+schema vs unconstrained,200,R2+7B main,R2+7B unconstrained,sys_exec,0.25,0.245,0.005,0.0,0.0152,0.726
+schema vs unconstrained,200,R2+7B main,R2+7B unconstrained,wrong_exec,0.68,0.625,0.055,0.0245,0.0918,0.0
+schema vs unconstrained,200,R2+7B main,R2+7B unconstrained,escalated,0.935,0.935,0.0,0.0,0.0,1.0
+with vs without CLARIFY,200,R3+3B main,R3+3B noclarify,sys_exec,0.213,0.216,-0.003,-0.0215,0.0149,0.806
+with vs without CLARIFY,200,R3+3B main,R3+3B noclarify,wrong_exec,0.706,0.734,-0.028,-0.0595,0.0,0.056
+with vs without CLARIFY,200,R3+3B main,R3+3B noclarify,escalated,0.932,0.932,0.0,0.0,0.0,1.0
+schema vs unconstrained,200,R3+3B main,R3+3B unconstrained,sys_exec,0.213,0.208,0.005,0.0,0.0153,0.734
+schema vs unconstrained,200,R3+3B main,R3+3B unconstrained,wrong_exec,0.706,0.661,0.045,0.0195,0.0761,0.0
+schema vs unconstrained,200,R3+3B main,R3+3B unconstrained,escalated,0.932,0.932,0.0,0.0,0.0,1.0
+with vs without CLARIFY,200,R3+7B main,R3+7B noclarify,sys_exec,0.256,0.269,-0.013,-0.0349,0.007,0.264
+with vs without CLARIFY,200,R3+7B main,R3+7B noclarify,wrong_exec,0.674,0.666,0.008,-0.0102,0.0277,0.502
+with vs without CLARIFY,200,R3+7B main,R3+7B noclarify,escalated,0.932,0.932,0.0,0.0,0.0,1.0
+schema vs unconstrained,200,R3+7B main,R3+7B unconstrained,sys_exec,0.256,0.251,0.005,0.0,0.0152,0.726
+schema vs unconstrained,200,R3+7B main,R3+7B unconstrained,wrong_exec,0.674,0.619,0.055,0.0245,0.0918,0.0
+schema vs unconstrained,200,R3+7B main,R3+7B unconstrained,escalated,0.932,0.932,0.0,0.0,0.0,1.0

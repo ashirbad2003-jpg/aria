@@ -1,0 +1,11 @@
+split,model,n,correct_plan_rate,ci_lo,ci_hi,intent_correct_rate,plan_rate,refuse_rate,clarify_rate,invalid_rate,wrong_plan_rate,reproduces_paper3,p_value,only_ft_right,only_base_right
+test,3B prompt,600,0.145,0.1175,0.1798,0.5733,0.8983,0.06,0.0417,0.0,0.7533,yes,,,
+test,7B prompt,600,0.1917,0.1593,0.226,0.6133,0.9317,0.0633,0.005,0.0,0.74,yes,,,
+test,7B fine-tuned,600,0.4767,0.4351,0.5165,0.77,0.9867,0.0033,0.0,0.01,0.51,,,,
+test,7B fine-tuned minus 7B prompt,600,0.285,0.2397,0.3288,,,,,,,,0.0,190,19
+test,7B fine-tuned minus 3B prompt,600,0.3317,0.284,0.3767,,,,,,,,0.0,218,19
+calib,3B prompt,600,0.1433,0.1053,0.1893,0.5783,0.875,0.0717,0.0533,0.0,0.7317,,,,
+calib,7B prompt,600,0.235,0.1883,0.2821,0.6467,0.935,0.0583,0.0067,0.0,0.7,,,,
+calib,7B fine-tuned,600,0.48,0.4258,0.5301,0.7517,0.98,0.0017,0.0,0.0183,0.5,,,,
+calib,7B fine-tuned minus 7B prompt,600,0.245,0.2013,0.2928,,,,,,,,0.0,159,12
+calib,7B fine-tuned minus 3B prompt,600,0.3367,0.287,0.3857,,,,,,,,0.0,212,10

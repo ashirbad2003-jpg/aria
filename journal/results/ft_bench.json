@@ -1,0 +1,67 @@
+{
+ "name": "bench",
+ "base_model": "/workspace/models/Qwen2.5-7B-Instruct",
+ "cuda": true,
+ "gpu": "NVIDIA A40",
+ "four_bit": true,
+ "dtype": "torch.bfloat16",
+ "settings": {
+  "model": "/workspace/models/Qwen2.5-7B-Instruct",
+  "name": "bench",
+  "epochs": 2.0,
+  "max_steps": 10,
+  "lr": 0.0002,
+  "batch": 16,
+  "grad_accum": 2,
+  "max_len": 320,
+  "lora_r": 16,
+  "eval_n": 400,
+  "eval_steps": 1000,
+  "max_minutes": 0,
+  "no_4bit": false,
+  "cpu_test": false
+ },
+ "n_train": 21403,
+ "n_dev_eval": 400,
+ "global_step": 10,
+ "epochs_done": 0.015,
+ "train_loss": 0.9252382278442383,
+ "best_eval_loss": 0.4906008541584015,
+ "final_eval_loss": 0.4906008541584015,
+ "stopped_by_time_budget": false,
+ "minutes": 1.7,
+ "log_history": [
+  {
+   "loss": 0.9252382278442383,
+   "grad_norm": 0.6370190382003784,
+   "learning_rate": 6.030737921409169e-06,
+   "epoch": 0.014947683109118086,
+   "step": 10
+  },
+  {
+   "eval_loss": 0.4906008541584015,
+   "eval_runtime": 19.8784,
+   "eval_samples_per_second": 20.122,
+   "eval_steps_per_second": 1.258,
+   "epoch": 0.014947683109118086,
+   "step": 10
+  },
+  {
+   "train_runtime": 78.6686,
+   "train_samples_per_second": 4.068,
+   "train_steps_per_second": 0.127,
+   "total_flos": 2396801613545472.0,
+   "train_loss": 0.9252382278442383,
+   "epoch": 0.014947683109118086,
+   "step": 10
+  },
+  {
+   "eval_loss": 0.4906008541584015,
+   "eval_runtime": 19.8732,
+   "eval_samples_per_second": 20.128,
+   "eval_steps_per_second": 1.258,
+   "epoch": 0.014947683109118086,
+   "step": 10
+  }
+ ]
+}

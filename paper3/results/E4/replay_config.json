@@ -1,0 +1,70 @@
+{
+ "date": "2026-09-29T23:17:36",
+ "clip_sets": {
+  "600": 600,
+  "200": 200
+ },
+ "routers": {
+  "R2": [
+   "router_R2.json"
+  ],
+  "R3": [
+   "router_R3_s42.json",
+   "router_R3_s43.json",
+   "router_R3_s44.json",
+   "router_R3_s45.json",
+   "router_R3_s46.json"
+  ]
+ },
+ "llms": [
+  "qwen2.5:3b-instruct",
+  "qwen2.5:7b-instruct"
+ ],
+ "taus": [
+  0.0,
+  0.05,
+  0.1,
+  0.15,
+  0.2,
+  0.25,
+  0.3,
+  0.35,
+  0.4,
+  0.45,
+  0.5,
+  0.55,
+  0.6,
+  0.65,
+  0.7,
+  0.75,
+  0.8,
+  0.85,
+  0.9,
+  0.95,
+  1.0
+ ],
+ "c_sf": [
+  2.0,
+  5.0,
+  10.0
+ ],
+ "c_fe": 1.0,
+ "main_c_sf": 5.0,
+ "latency": {
+  "asr_s": 1.8021,
+  "parse_s": 0.0017282,
+  "route_s": {
+   "R2": 1.23e-05,
+   "R3": 0.00017230000000000001
+  },
+  "tierb_s": {
+   "qwen2.5:3b-instruct": 4.814,
+   "qwen2.5:7b-instruct": 6.922
+  }
+ },
+ "bootstrap": {
+  "n": 1000,
+  "unit": "slurp_id",
+  "seed": 42
+ }
+}

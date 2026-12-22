@@ -1,0 +1,12 @@
+corpus,eval_part,clips,clips_text_in_train,clips_text_in_train_share,utterances,utterances_text_in_train,utterances_text_in_train_share,speakers,speakers_also_in_train,note
+slurp,calib,10133,128,0.0126,2303,13,0.0056,144,138,
+slurp,test,13078,74,0.0057,2974,16,0.0054,142,136,
+slurp,test vs LLM fine-tuning inputs,13078,175,0.0134,2974,28,0.0094,,,
+timers,calib,345,71,0.2058,345,71,0.2058,15,0,
+timers,test,240,36,0.15,240,36,0.15,10,0,
+stop,router train,3003,726,0.2418,1311,195,0.1487,,,
+stop,router calib,1001,220,0.2198,449,70,0.1559,,,
+stop,router test,999,206,0.2062,442,60,0.1357,,,
+stop,router train vs test,,1,,442,0,,,,utterance-key overlap (must be 0); clips_text_in_train column = identical normalised texts
+stop,router calib vs test,,0,,442,0,,,,utterance-key overlap (must be 0); clips_text_in_train column = identical normalised texts
+stop,router train vs calib,,0,,449,0,,,,utterance-key overlap (must be 0); clips_text_in_train column = identical normalised texts

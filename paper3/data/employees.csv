@@ -1,0 +1,61 @@
+employee_id,name,department,role,location,join_date,salary,performance_score,attendance_pct,leaves_taken,status
+E001,Mohit Nair,Finance,Analyst,Mumbai,2016-12-04,874000,2.8,87.1,0,Active
+E002,Divya Malhotra,Finance,Senior Analyst,Mumbai,2014-09-07,1038000,3.6,87.7,8,Active
+E003,Ruchi Saxena,Finance,Analyst,Noida,2019-05-05,617000,4.8,85.2,2,Active
+E004,Imran Nair,Finance,Finance Manager,Bengaluru,2023-05-26,2409000,4.3,89.5,12,Active
+E005,Divya Pillai,Finance,Finance Manager,Noida,2023-06-19,2387000,4.2,79.0,7,Active
+E006,Bhavna Ghosh,Finance,Analyst,Pune,2020-05-15,675000,3.0,85.6,21,Active
+E007,Kavya Kapoor,Finance,Analyst,Hyderabad,2017-03-15,562000,3.2,97.9,22,Active
+E008,Shreya Sharma,Finance,Finance Manager,Bengaluru,2014-04-27,2404000,4.5,86.6,2,Active
+E009,Pooja Bhatt,Finance,Finance Manager,Hyderabad,2021-07-21,1616000,2.9,81.0,23,Active
+E010,Shreya Pillai,Finance,Finance Manager,Pune,2020-10-13,2284000,3.1,99.4,16,Active
+E011,Nandini Verma,Finance,Analyst,Mumbai,2016-11-14,432000,2.7,86.2,14,Active
+E012,Preeti Singh,Finance,Analyst,Pune,2022-05-25,612000,2.9,87.3,14,Active
+E013,Rohan Bose,HR,HR Manager,Bengaluru,2022-03-17,1679000,4.6,84.4,20,Active
+E014,Harsh Mishra,HR,Recruiter,Mumbai,2016-09-25,507000,4.7,90.9,15,Active
+E015,Ananya Nair,HR,HR Executive,Bengaluru,2017-10-03,871000,4.3,95.5,24,Active
+E016,Amit Khan,HR,Recruiter,Mumbai,2022-03-09,604000,4.6,87.1,6,Active
+E017,Trisha Pillai,HR,HR Manager,Pune,2025-05-13,2212000,3.6,89.1,3,Active
+E018,Ritu Sharma,HR,Recruiter,Noida,2022-04-19,733000,2.6,93.2,1,Active
+E019,Manish Verma,HR,Recruiter,Hyderabad,2017-05-22,765000,3.1,80.8,18,Active
+E020,Vivek Agarwal,HR,Recruiter,Hyderabad,2017-02-04,1229000,3.4,86.8,23,Active
+E021,Priya Menon,Operations,Ops Manager,Pune,2015-01-13,2580000,4.4,80.3,6,Active
+E022,Aditya Pillai,Operations,Ops Lead,Noida,2016-05-15,1525000,4.6,79.6,17,Active
+E023,Arjun Iyer,Operations,Ops Manager,Noida,2014-02-25,2599000,3.0,88.4,6,Active
+E024,Sarita Joshi,Operations,Ops Executive,Hyderabad,2020-05-26,509000,3.3,93.0,23,Active
+E025,Naveen Pillai,Operations,Ops Manager,Noida,2016-04-10,2248000,4.8,90.5,17,Active
+E026,Priya Bose,Operations,Ops Lead,Mumbai,2023-08-17,1421000,3.0,98.7,2,Active
+E027,Kunal Rao,Operations,Ops Executive,Mumbai,2017-07-04,610000,3.2,90.8,19,Active
+E028,Divya Reddy,Operations,Ops Manager,Noida,2022-06-09,2080000,4.1,84.8,8,Active
+E029,Lakshmi Kumar,Operations,Ops Manager,Bengaluru,2021-06-25,2157000,2.6,91.4,18,Active
+E030,Arjun Verma,Operations,Ops Manager,Bengaluru,2018-03-12,1616000,4.6,85.9,5,Active
+E031,Rajesh Chopra,Operations,Ops Manager,Bengaluru,2023-11-17,2229000,4.1,89.9,21,Active
+E032,Arjun Tiwari,Operations,Ops Executive,Noida,2015-12-18,793000,3.2,91.0,22,Active
+E033,Meera Malhotra,Operations,Ops Manager,Pune,2018-09-16,2143000,4.7,96.2,2,Active
+E034,Mohit Reddy,Operations,Ops Lead,Pune,2019-03-21,1405000,3.0,87.5,22,Active
+E035,Anjali Pillai,Sales,Sales Executive,Bengaluru,2025-03-18,406000,4.5,90.5,4,Active
+E036,Anjali Kumar,Sales,Sales Executive,Noida,2014-06-07,950000,4.1,85.6,17,Active
+E037,Yash Saxena,Sales,Sales Manager,Noida,2025-03-08,2567000,4.8,95.4,13,Active
+E038,Ananya Rao,Sales,Account Manager,Noida,2020-11-28,2506000,3.2,94.9,3,Active
+E039,Imran Saxena,Sales,Sales Executive,Noida,2021-06-10,860000,3.1,92.2,12,Active
+E040,Meera Singh,Sales,Sales Executive,Mumbai,2022-07-22,941000,3.4,78.6,8,Active
+E041,Sneha Bansal,Sales,Sales Manager,Pune,2023-07-12,1398000,3.6,99.2,3,Active
+E042,Imran Tiwari,Sales,Account Manager,Bengaluru,2014-12-14,1588000,3.8,95.3,21,Active
+E043,Ashish Bose,Sales,Account Manager,Pune,2019-07-03,2188000,4.0,92.3,3,Active
+E044,Ashish Tiwari,Sales,Sales Manager,Hyderabad,2024-07-11,1984000,4.2,89.9,6,Active
+E045,Varun Menon,Sales,Sales Manager,Pune,2016-10-19,2197000,3.5,95.9,9,Active
+E046,Rahul Malhotra,IT,IT Manager,Hyderabad,2023-11-11,2332000,3.6,92.5,16,Active
+E047,Gaurav Shetty,IT,QA Engineer,Pune,2024-11-20,476000,2.8,98.5,7,Active
+E048,Nisha Ghosh,IT,QA Engineer,Mumbai,2014-04-16,430000,4.6,79.6,13,Active
+E049,Yash Desai,IT,QA Engineer,Bengaluru,2017-03-21,1031000,4.7,96.5,3,Active
+E050,Bhavna Reddy,IT,QA Engineer,Bengaluru,2025-09-15,653000,3.9,97.7,3,Active
+E051,Swati Kumar,IT,IT Manager,Hyderabad,2022-10-11,2184000,4.0,93.5,16,Active
+E052,Anjali Chopra,IT,IT Manager,Pune,2025-08-15,2472000,4.3,96.1,8,Active
+E053,Bhavna Khan,IT,IT Manager,Pune,2018-08-03,2133000,3.1,85.2,17,Active
+E054,Divya Kumar,IT,QA Engineer,Bengaluru,2016-12-07,510000,3.6,85.1,14,Active
+E055,Varun Iyer,IT,QA Engineer,Mumbai,2023-12-01,965000,3.5,78.1,11,Active
+E056,Sonal Khan,Marketing,Brand Manager,Mumbai,2020-09-24,2417000,4.4,97.3,15,Active
+E057,Manish Singh,Marketing,Brand Manager,Hyderabad,2020-06-22,1957000,4.3,96.1,4,Active
+E058,Jyoti Pillai,Marketing,Marketing Executive,Hyderabad,2024-01-03,1093000,2.9,87.9,1,Active
+E059,Deepak Joshi,Marketing,Brand Manager,Hyderabad,2019-06-25,1615000,3.2,98.5,13,Active
+E060,Deepak Chopra,Marketing,Marketing Executive,Noida,2022-01-12,732000,4.1,94.8,20,Active

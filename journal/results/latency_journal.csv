@@ -1,0 +1,6 @@
+stage,unit,n,mean,p50,p95,config,note
+asr,s/clip,500,8.9323,8.417,15.3415,"large-v3 int8 beam5 word_ts, 1 worker x 4 threads, laptop CPU",transcript identical to the Kaggle GPU large-v3 cache for 432/500 clips; model load 10.82 s
+parse_features,ms/clip,500,1.6286,1.6092,2.5511,"Tier A (runs/lv3_full lexicon, spaCy cache cleared) + 11 features + X",
+route_R2,ms/clip,500,0.0169,0.0167,0.0189,"runs/lv3_full router_R2.json, isotonic + risk tau",
+route_R3,ms/clip,500,0.1837,0.1714,0.2472,"runs/lv3_full router_R3.json, isotonic + risk tau",
+tier_b_ft7b_q4km,s/call,600,3.6326,3.5268,5.1648,"fine-tuned 7B, Q4_K_M GGUF in Ollama, raw chat prompt, temp 0, num_predict 96, laptop CPU","same answer as the T4 fp16 run on 511/600 clips; mean prompt tokens 130.0, mean output tokens 24.5; warm-up 12.44 s"

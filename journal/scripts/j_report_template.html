@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARIA journal results</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f7;--card:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--mute:#6f6d67;--grid:#e1e0d9;--axis:#c3c2b7;--line:rgba(11,11,11,.10);
+ --j:#2a78d6;--p3:#eb6834;--ta:#1baf7a;--jwash:rgba(42,120,214,.10)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0d0d0d;--card:#1a1a19;--ink:#fff;--ink2:#c3c2b7;--mute:#a19f98;--grid:#2c2c2a;--axis:#4a4946;--line:rgba(255,255,255,.10);
+ --j:#3987e5;--p3:#d95926;--ta:#199e70;--jwash:rgba(57,135,229,.16)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:30px;line-height:1.2;margin:0 0 10px;font-weight:650;text-wrap:balance;max-width:24em}
+h2{font-size:22px;line-height:1.3;margin:56px 0 6px;font-weight:650;text-wrap:balance}
+h3{font-size:16px;margin:28px 0 8px;font-weight:650}
+p{margin:0 0 12px;max-width:70ch}
+.sub{color:var(--ink2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:16px 0}
+.card h3{margin-top:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid2 .card{margin:0}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 8px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .k{font-size:14px;color:var(--ink2)}.tile .v{font-size:26px;font-weight:650;line-height:1.25}.tile .d{font-size:14px;color:var(--ink2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2);margin:0 0 8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.src,.note{font-size:13px;color:var(--mute);margin:8px 0 0;max-width:none}.note{color:var(--ink2);font-size:14px}
+svg{display:block;width:100%;overflow:visible}svg text{font:13px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink2)}svg text.val{fill:var(--ink);font-weight:600}svg text.strong{fill:var(--ink)}
+[data-tip]{outline:none}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--page);font-size:13px;line-height:1.4;padding:7px 10px;border-radius:6px;max-width:260px;opacity:0;z-index:9;white-space:pre-line}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--grid);vertical-align:top}th{font-weight:600;color:var(--ink2);white-space:nowrap}
+.pipe{display:grid;grid-template-columns:1fr;gap:0}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 20px;border:1px solid var(--line);background:var(--page);border-radius:8px;padding:12px 16px}
+.row b{font-weight:650}.row .t{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}.row p{grid-column:1/-1;margin:0;font-size:14px;color:var(--ink2);max-width:none}
+.arr{height:24px;display:flex;align-items:center;justify-content:center}.arr::before{content:"";width:1px;height:100%;background:var(--axis)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.split .cap{font-size:14px;color:var(--ink2);text-align:center;margin:6px 0}
+.row.new{border-left:4px solid var(--j)}.row.a{border-left:4px solid var(--ta)}
+@media(max-width:760px){.tiles{grid-template-columns:1fr 1fr}.grid2,.split{grid-template-columns:1fr}h1{font-size:25px}main{padding-top:24px}}
+</style>
+</head>
+<body>
+<main>
+<h1>The journal system gets {{JL_SYS}} of commands right, up from {{P3_SYS}} in Paper 3</h1>
+<p class="sub">Both were measured on the same 600 SLURP test clips. A command counts as right only when the intent and every slot match the gold answer.</p>
+
+<div class="tiles">
+ <div class="tile"><div class="k">Word error rate</div><div class="v">{{WER_B}}</div><div class="d">from {{WER_A}} (lower is better)</div></div>
+ <div class="tile"><div class="k">LLM correct on its own</div><div class="v">{{TB_B}}</div><div class="d">from {{TB_A}}; Kaggle run</div></div>
+ <div class="tile"><div class="k">Router AUC (R3)</div><div class="v">{{R3_B}}</div><div class="d">from {{R3_A}}</div></div>
+ <div class="tile"><div class="k">Time per command</div><div class="v">{{T_B}}</div><div class="d">from {{T_A}} (slower)</div></div>
+</div>
+
+<h2>Where the improvement came from</h2>
+<p>Fine-tuning the LLM did most of the work, and Whisper large-v3 added a smaller but clear step. All four bars use Paper 3’s own threshold rule. With the fine-tuned LLM that rule sends every command to the LLM, so the router adds no accuracy in the blue bars.</p>
+<div class="card"><div class="legend"><span><i style="background:var(--p3)"></i>Paper 3</span><span><i style="background:var(--j)"></i>Journal</span><span>Thin line: 95% confidence interval</span></div>
+<div id="steps"></div><p class="src">Commands correct, n = 600. Source: results/J4E4/summary.csv, latency_summary.csv</p></div>
+
+<h2>The pipeline as it runs now</h2>
+<p>This is the setup planned for the demo. Blue edges mark what changed since Paper 3, and times are laptop averages.</p>
+<div class="card"><div class="pipe">
+ <div class="row new"><b>L1 Speech recognition: Whisper large-v3</b><span class="t">{{ASR_S}}</span><p>Turns the clip into words, with a confidence for each word. Paper 3 used small.en. If nothing was said, it asks again.</p></div>
+ <div class="arr"></div>
+ <div class="row new"><b>L2 Tier A parser and features</b><span class="t">{{PARSE_MS}}</span><p>Rules guess the intent and slots, then compute 11 features plus the word sequence. New: it can give up when only common words matched (off in the results below unless stated).</p></div>
+ <div class="arr"></div>
+ <div class="row new"><b>L3 Router R3</b><span class="t">{{R3_MS}}</span><p>Scores how likely Tier A’s plan is to be right. Now trained on large-v3 transcripts of 39,770 clips. The score is compared with a threshold.</p></div>
+ <div class="split">
+  <div><div class="cap">score at or above threshold</div><div class="row a"><b>L4 Tier A’s plan is used</b><span class="t">no extra time</span><p>Alone, it is right on {{TIERA}} of the 600 clips.</p></div></div>
+  <div><div class="cap">score below, or nothing parsed</div><div class="row new"><b>L4 Tier B: fine-tuned Qwen2.5-7B</b><span class="t">{{LLM_S}}</span><p>Runs as a 4-bit model in Ollama. Alone, it is right on {{TIERB}} of the 600 clips.</p></div></div>
+ </div>
+ <div class="arr"></div>
+ <div class="row"><b>L5 and L6: execute and verify</b><span class="t">not run here</span><p>SLURP has no database to act on, so the plan is scored against the gold plan instead. The L6 verifier has not been built yet.</p></div>
+</div></div>
+
+<h2>Speech recognition: errors fell by a third</h2>
+<p>The gain is largest on far-field recordings, where Paper 3 struggled most.</p>
+<div class="card"><div class="legend"><span><i style="background:var(--p3)"></i>small.en (Paper 3)</span><span><i style="background:var(--j)"></i>large-v3 (journal)</span></div>
+<div id="wer"></div><p class="src">Word error rate on 13,078 SLURP test clips, lower is better. Source: results/asr/wer_compare.csv</p></div>
+
+<h2>The LLM: fine-tuning more than doubled it</h2>
+<p>All six bars answer the same 600 commands. Running on different hardware changes almost nothing.</p>
+<div class="card"><div class="legend"><span><i style="background:var(--p3)"></i>Prompt only</span><span><i style="background:var(--j)"></i>Fine-tuned</span><span>Thin line: 95% confidence interval</span></div>
+<div id="tierb"></div><p class="src">Plans exactly right, n = 600. Source: results/J1/tierb_compare.csv, results/J4/*.csv</p></div>
+<div class="card"><h3>Training on RunPod: {{FT_MIN}} minutes on one A40</h3><div class="legend"><span><i style="background:var(--j)"></i>Training loss</span><span><i style="background:var(--p3)"></i>Dev loss (best {{BEST_DEV}})</span></div>
+<div id="loss"></div><p class="src">Vertical axis is logarithmic. Training stopped early because dev loss stopped improving; the best checkpoint was kept. Source: results/ft_qwen2.5-7b-ft.json</p></div>
+
+<h2>The router: the sequence encoder is what helps</h2>
+<p>R3 is clearly ahead of the simpler routers. Taking word confidence out of its encoder doesn’t hurt ({{R3NOLP}}), so the gain comes from word timing and roles. R3 still gets the summary confidence features either way.</p>
+<div class="grid2">
+<div class="card"><h3>Ranking quality (AUC)</h3><div class="legend"><span><i style="background:var(--p3)"></i>small.en</span><span><i style="background:var(--j)"></i>large-v3</span></div><div id="routers"></div><p class="src">Each recogniser is scored on its own parsed clips (12,885 and 12,873). Source: results/J3/routers_compare.csv</p></div>
+<div class="card"><h3>Is the score honest? (R3)</h3><div class="legend"><span>On the diagonal, a score of 0.7 means right 70% of the time</span></div><div id="rel"></div><p class="src">12,873 test clips in 10 bins. Source: runs/lv3_full/results/E1/reliability.csv</p></div>
+</div>
+
+<h2>The trade-off: accuracy against waiting time</h2>
+<p>Paper 3 was much faster, at {{T_A}} per command. For the demo, I suggest capping LLM use at 75%: {{CAP_SYS}} right in {{CAP_T}}, against {{TIERB}} in {{BO_T}} when the LLM always answers. That gap is not significant (p = {{CAP_P}}), though a loss of up to {{CAP_LO}} points can’t be ruled out.</p>
+<div class="card"><div class="legend"><span><i style="background:var(--p3)"></i>Paper 3</span><span><i style="background:var(--j)"></i>Journal, on the laptop</span></div><div id="curve"></div>
+<p class="src">Each line is router R3 with the threshold moved from 0 to 1. The Paper 3 dot is its chosen setup, router R2. “Cap” thresholds were chosen on calibration clips, so actual use differs (the 75% cap sends {{CAP_ESC}}). Source: results/J4E4/latency_curve.csv, latency_summary.csv</p></div>
+<div class="grid2">
+<div class="card"><h3>Where the seconds go</h3><div class="legend"><span><i style="background:var(--ta)"></i>Speech recognition</span><span><i style="background:var(--j)"></i>LLM</span></div><div id="lat"></div><p class="src">Parsing and routing take under 2 ms. Source: results/J4E4/latency_inputs.json</p></div>
+<div class="card"><h3>Why the router can’t beat the LLM</h3><div class="legend"><span><i style="background:var(--ta)"></i>Tier A right</span><span><i style="background:var(--j)"></i>LLM right</span></div><div id="bins"></div><p class="src">Even where the router is most confident in Tier A, the LLM is right at least as often. Kaggle LLM answers, 60 clips per group. Source: results/J4E4/s_bins.csv</p></div>
+</div>
+<p class="note">With perfect routing the Kaggle version would reach {{ORACLE}}. On {{BONLY}} clips only the LLM is right and on {{AONLY}} only Tier A is, so the router now mainly saves time.</p>
+
+<h2>Speech it was never built for</h2>
+<p>The new check makes Tier A give up more often on out-of-domain speech. The router still does most of the blocking: at the 75% cap, only {{OOD_A}} of the test clips would be acted on by Tier A.</p>
+<div class="grid2">
+<div class="card"><h3>Tier A gives up (higher is better)</h3><div class="legend"><span><i style="background:var(--p3)"></i>Without the check</span><span><i style="background:var(--j)"></i>With it</span></div><div id="giveup"></div><p class="src">Source: results/J5/test.csv</p></div>
+<div class="card"><h3>Tier A acts anyway (lower is better)</h3><div class="legend"><span><i style="background:var(--p3)"></i>Without the check</span><span><i style="background:var(--j)"></i>With it</span></div><div id="ood"></div><p class="src">298 Svarah clips, large-v3, router R3. Source: results/J5/route_svarah.csv</p></div>
+</div>
+
+<h2>What these numbers don’t show</h2>
+<p>The system results come from one sample of 600 clips, chosen to spread across Paper 3’s router scores. They compare the systems fairly, but aren’t an estimate for all test speech.</p>
+<p>The transcripts and 72k-clip router training came from Kaggle. The laptop supplied the LLM answers and the times. On 500 test clips, the laptop’s transcript matched Kaggle’s on 432.</p>
+<p>Noise, accent, STOP and Timers and Such were only tested in Paper 3’s setup. They haven’t been repeated with the journal models.</p>
+<p>Svarah isn’t labelled by topic, and only 17 HR commands were held out, so the out-of-domain figures are rough.</p>
+
+<h2>Every number</h2>
+<!--TABLES-->
+</main>
+<div id="tip" role="status"></div>
+<script>
+const D=/*DATA*/null;
+const NS='http://www.w3.org/2000/svg',tip=document.getElementById('tip');
+const pct=v=>(100*v).toFixed(2)+'%',p0=v=>Math.round(100*v)+'%';
+const C={j:'var(--j)',p3:'var(--p3)',ta:'var(--ta)'};
+function S(p,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e}
+function hover(e,t){e.addEventListener('pointermove',v=>{tip.textContent=t;tip.style.opacity=1;const r=tip.getBoundingClientRect();
+ tip.style.left=Math.max(6,Math.min(innerWidth-r.width-8,v.clientX+14))+'px';tip.style.top=(v.clientY-r.height-12<4?v.clientY+16:v.clientY-r.height-12)+'px'});
+ e.addEventListener('pointerleave',()=>tip.style.opacity=0)}
+function mount(id,h,draw){const el=document.getElementById(id);let last=0;const go=()=>{const w=Math.floor(el.clientWidth);if(!w||w===last)return;last=w;
+ const H=typeof h==='function'?h(w):h;el.textContent='';const s=S(el,'svg',{viewBox:`0 0 ${w} ${H}`,height:H,role:'img'});draw(s,w,H)};new ResizeObserver(go).observe(el);go()}
+function rbar(s,x,y,w,h,c){w=Math.max(w,1);const r=Math.min(4,w);return S(s,'path',{d:`M${x},${y}h${w-r}q${r},0 ${r},${r}v${h-2*r}q0,${r} -${r},${r}h${-(w-r)}z`,fill:c})}
+/* one bar per row, CI whisker */
+function bars(id,rows,max){const rh=58;mount(id,rows.length*rh,(s,w)=>{const W=w-64,x=v=>v/max*W;rows.forEach((r,i)=>{const y=i*rh;
+ S(s,'text',{x:0,y:y+15,class:'strong'},r.label);rbar(s,0,y+23,x(r.v),20,C[r.c]);
+ const m=y+33;S(s,'line',{x1:x(r.lo),x2:x(r.hi),y1:m,y2:m,stroke:'var(--ink)','stroke-width':1.5});[r.lo,r.hi].forEach(v=>S(s,'line',{x1:x(v),x2:x(v),y1:m-4,y2:m+4,stroke:'var(--ink)','stroke-width':1.5}));
+ S(s,'text',{x:x(r.hi)+9,y:m+5,class:'val'},pct(r.v));hover(S(s,'rect',{x:0,y,width:w,height:rh,fill:'transparent'}),`${r.label}\n${pct(r.v)}\n95% CI ${pct(r.lo)} to ${pct(r.hi)}`)})})}
+/* two bars per row */
+function pairs(id,rows,max,ca,cb,na,nb){const rh=68;mount(id,rows.length*rh,(s,w)=>{const W=w-64,x=v=>v/max*W;rows.forEach((r,i)=>{const y=i*rh;
+ S(s,'text',{x:0,y:y+14,class:'strong'},r.label);[[r.a,ca,21],[r.b,cb,39]].forEach(([v,c,o])=>{rbar(s,0,y+o,x(v),16,C[c]);S(s,'text',{x:x(v)+8,y:y+o+13,class:'val'},pct(v))});
+ hover(S(s,'rect',{x:0,y,width:w,height:rh,fill:'transparent'}),`${r.label}\n${na}: ${pct(r.a)}\n${nb}: ${pct(r.b)}`)})})}
+function axes(s,w,H,m,xs,ys,xf,yf,xl,yl){ys.forEach(([v,y])=>{S(s,'line',{x1:m.l,x2:w-m.r,y1:y,y2:y,stroke:'var(--grid)'});S(s,'text',{x:m.l-8,y:y+4,'text-anchor':'end'},yf(v))});
+ xs.forEach(([v,x])=>S(s,'text',{x,y:H-m.b+19,'text-anchor':'middle'},xf(v)));S(s,'line',{x1:m.l,x2:w-m.r,y1:H-m.b,y2:H-m.b,stroke:'var(--axis)'});
+ S(s,'text',{x:(m.l+w-m.r)/2,y:H-3,'text-anchor':'middle'},xl);if(yl)S(s,'text',{x:0,y:12},yl)}
+const path=p=>p.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1)).join('');
+const line=(s,p,c)=>S(s,'path',{d:path(p),fill:'none',stroke:c,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'});
+const dot=(s,x,y,c,r=5)=>S(s,'circle',{cx:x,cy:y,r,fill:c,stroke:'var(--card)','stroke-width':2});
+function hit(s,x,y,t){hover(S(s,'circle',{cx:x,cy:y,r:13,fill:'transparent'}),t)}
+
+bars('steps',D.steps,.62);bars('tierb',D.tierb,.62);
+pairs('wer',D.wer,.28,'p3','j','small.en','large-v3');
+pairs('giveup',D.giveup,.6,'p3','j','Without the check','With it');
+pairs('ood',D.ood,.85,'p3','j','Without the check','With it');
+
+mount('loss',260,(s,w,H)=>{const m={l:46,r:14,t:26,b:42},X=v=>m.l+v/900*(w-m.l-m.r),lg=Math.log10,a=lg(.02),b=lg(2),Y=v=>H-m.b-(lg(v)-a)/(b-a)*(H-m.t-m.b);
+ axes(s,w,H,m,[0,300,600,900].map(v=>[v,X(v)]),[.02,.05,.1,.2,.5,1,2].map(v=>[v,Y(v)]),v=>v,v=>v,'Training step','Loss');
+ line(s,D.loss.train.map(q=>[X(q[0]),Y(q[1])]),C.j);line(s,D.loss.dev.map(q=>[X(q[0]),Y(q[1])]),C.p3);D.loss.dev.forEach(q=>dot(s,X(q[0]),Y(q[1]),C.p3));
+ D.loss.train.forEach(q=>hit(s,X(q[0]),Y(q[1]),`Step ${q[0]}\nTraining loss ${q[1]}`));D.loss.dev.forEach(q=>hit(s,X(q[0]),Y(q[1]),`Step ${q[0]}\nDev loss ${q[1]}`))});
+
+mount('routers',D.routers.length*62+38,(s,w,H)=>{const l=4,r=58,lo=.70,hi=.86,X=v=>l+(v-lo)/(hi-lo)*(w-l-r);[.70,.75,.80,.85].forEach(v=>{S(s,'line',{x1:X(v),x2:X(v),y1:0,y2:H-28,stroke:'var(--grid)'});S(s,'text',{x:X(v),y:H-10,'text-anchor':v===.7?'start':'middle'},v.toFixed(2))});
+ D.routers.forEach((q,i)=>{const y=i*62;const t=S(s,'text',{x:l,y:y+14,class:'strong'},q.label+' ');S(t,'tspan',{fill:'var(--ink2)'},q.sub);
+ [[q.a,'p3',28,'small.en'],[q.b,'j',44,'large-v3']].forEach(([v,c,o,n])=>{S(s,'line',{x1:X(v[1]),x2:X(v[2]),y1:y+o,y2:y+o,stroke:C[c],'stroke-width':2});dot(s,X(v[0]),y+o,C[c]);S(s,'text',{x:X(v[2])+8,y:y+o+5,class:'val'},v[0].toFixed(4));
+ hover(S(s,'rect',{x:0,y:y+o-8,width:w,height:16,fill:'transparent'}),`${q.label}, ${n}\nAUC ${v[0].toFixed(4)}\n95% CI ${v[1].toFixed(4)} to ${v[2].toFixed(4)}`)})})});
+
+mount('rel',286,(s,w,H)=>{const m={l:44,r:12,t:26,b:42},X=v=>m.l+v*(w-m.l-m.r),Y=v=>H-m.b-v*(H-m.t-m.b),t=[0,.25,.5,.75,1];
+ axes(s,w,H,m,t.map(v=>[v,X(v)]),t.map(v=>[v,Y(v)]),v=>v,p0,'Router score','Actually right');S(s,'line',{x1:X(0),y1:Y(0),x2:X(1),y2:Y(1),stroke:'var(--axis)','stroke-width':1.5});
+ line(s,D.rel.map(q=>[X(q[0]),Y(q[1])]),C.j);D.rel.forEach(q=>{dot(s,X(q[0]),Y(q[1]),C.j);hit(s,X(q[0]),Y(q[1]),`Score ${q[0].toFixed(3)}\nRight ${pct(q[1])}\n${q[2].toLocaleString()} clips`)})});
+
+mount('curve',w=>w<560?400:420,(s,w,H)=>{const m={l:46,r:16,t:28,b:44},X=v=>m.l+v/14*(w-m.l-m.r),Y=v=>H-m.b-(v-.15)/(.6-.15)*(H-m.t-m.b),narrow=w<700;
+ axes(s,w,H,m,[0,2,4,6,8,10,12,14].map(v=>[v,X(v)]),[.2,.3,.4,.5,.6].map(v=>[v,Y(v)]),v=>v+' s',p0,'Average time per command','Commands correct');
+ [['P3','p3','Paper 3'],['J','j','Journal']].forEach(([k,c,n])=>{line(s,D.curve[k].map(q=>[X(q[0]),Y(q[1])]),C[c]);D.curve[k].forEach(q=>hit(s,X(q[0]),Y(q[1]),`${n}, threshold ${q[3]}\n${pct(q[1])} correct\n${q[0].toFixed(2)} s\n${pct(q[2])} sent to the LLM`))});
+ const lab=(o,c,dx,dy,an)=>{dot(s,X(o.x),Y(o.y),C[c],6);if(!narrow||o.keep){S(s,'text',{x:X(o.x)+dx,y:Y(o.y)+dy,'text-anchor':an,class:'val'},o.label);S(s,'text',{x:X(o.x)+dx,y:Y(o.y)+dy+16,'text-anchor':an},`${pct(o.y)}, ${o.x.toFixed(2)} s`)}
+  hit(s,X(o.x),Y(o.y),`${o.label}\n${pct(o.y)} correct\n${o.x.toFixed(2)} s\n${pct(o.esc)} sent to the LLM`)};
+ const O=D.ops;lab(O[0],'j',-12,14,'end');lab(O[1],'j',-12,-6,'end');lab(O[2],'j',-12,-8,'end');O[3].keep=1;lab(O[3],'j',-12,-14,'end');lab(O[4],'j',0,34,'middle');D.p3op.keep=1;lab(D.p3op,'p3',0,-30,'middle')});
+
+mount('lat',4*56+40,(s,w,H)=>{const W=w-8,X=v=>v/14*W;D.lat.forEach((r,i)=>{const y=i*56,t=r.asr+r.llm;S(s,'text',{x:0,y:y+14,class:'strong'},r.label);
+ if(r.llm){S(s,'rect',{x:0,y:y+22,width:X(r.asr)-1,height:20,fill:C.ta});rbar(s,X(r.asr)+1,y+22,X(r.llm)-1,20,C.j)}else rbar(s,0,y+22,X(r.asr),20,C.ta);
+ const end=X(t)+60>w;S(s,'text',{x:end?w:X(t)+8,y:end?y+14:y+37,'text-anchor':end?'end':'start',class:'val'},t.toFixed(2)+' s');
+ hover(S(s,'rect',{x:0,y,width:w,height:56,fill:'transparent'}),`${r.label}\nSpeech recognition ${r.asr} s`+(r.llm?`\nLLM ${r.llm} s`:'')+`\nTotal ${t.toFixed(4)} s`)});
+ S(s,'line',{x1:0,x2:W,y1:228,y2:228,stroke:'var(--axis)'});[0,4,8,12].forEach(v=>S(s,'text',{x:X(v),y:248,'text-anchor':v?'middle':'start'},v+' s'))});
+
+mount('bins',264,(s,w,H)=>{const m={l:44,r:12,t:26,b:42},X=v=>m.l+(v-.5)/10*(w-m.l-m.r),Y=v=>H-m.b-v*(H-m.t-m.b);
+ axes(s,w,H,m,D.bins.map(q=>[q.d,X(q.d)]),[0,.25,.5,.75,1].map(v=>[v,Y(v)]),v=>v,p0,'Router confidence group, low to high','Right');
+ [['a','ta'],['b','j']].forEach(([k,c])=>{line(s,D.bins.map(q=>[X(q.d),Y(q[k])]),C[c]);D.bins.forEach(q=>dot(s,X(q.d),Y(q[k]),C[c],4.5))});
+ D.bins.forEach(q=>hover(S(s,'rect',{x:X(q.d-.5),y:m.t,width:X(2)-X(1),height:H-m.t-m.b,fill:'transparent'}),`Group ${q.d} of 10 (${q.n} clips)\nTier A right ${pct(q.a)}\nLLM right ${pct(q.b)}`))});
+</script>
+</body>
+</html>

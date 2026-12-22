@@ -1,0 +1,43 @@
+{
+ "tau_mode": "cap75",
+ "clips": 24,
+ "errors": 0,
+ "gate_pass": 24,
+ "tier_A": 5,
+ "tier_B": 19,
+ "same_text_as_kaggle": "20/24",
+ "abs_s_diff_same_text_mean": 0.0112,
+ "tierb_same_plan_as_T4": "17/19",
+ "y_plan_system": "13/24",
+ "y_plan_tier_a": "5/23",
+ "asr_s": {
+  "n": 24,
+  "mean": 9.0082,
+  "p50": 8.8525,
+  "p95": 10.0874
+ },
+ "parse_feat_s": {
+  "n": 24,
+  "mean": 0.0069,
+  "p50": 0.0041,
+  "p95": 0.0226
+ },
+ "route_s": {
+  "n": 24,
+  "mean": 0.0071,
+  "p50": 0.0025,
+  "p95": 0.0043
+ },
+ "tierb_s": {
+  "n": 19,
+  "mean": 3.6821,
+  "p50": 3.592,
+  "p95": 5.0883
+ },
+ "total_s": {
+  "n": 24,
+  "mean": 11.9373,
+  "p50": 12.287,
+  "p95": 13.8445
+ }
+}

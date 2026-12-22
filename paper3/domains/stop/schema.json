@@ -1,0 +1,885 @@
+{
+ "corpus": "stop",
+ "lexicon_version": "dffafb9f8ed5",
+ "required_frac": 0.9,
+ "intents": {
+  "IN:GET_WEATHER": {
+   "n_train": 15591,
+   "slot_types": {
+    "SL:LOCATION": 6704,
+    "SL:DATE_TIME": 10259,
+    "SL:WEATHER_ATTRIBUTE": 7464,
+    "SL:WEATHER_TEMPERATURE_UNIT": 1174,
+    "SL:MEASUREMENT_UNIT": 5
+   },
+   "required": []
+  },
+  "IN:GET_EVENT": {
+   "n_train": 8202,
+   "slot_types": {
+    "SL:CATEGORY_EVENT": 4977,
+    "SL:LOCATION": 5814,
+    "SL:DATE_TIME": 6453,
+    "SL:ATTRIBUTE_EVENT": 874,
+    "SL:NAME_EVENT": 717,
+    "SL:ORDINAL": 186,
+    "SL:ORGANIZER_EVENT": 18,
+    "SL:ATTENDEE_EVENT": 24,
+    "SL:AMOUNT": 1
+   },
+   "required": []
+  },
+  "IN:PAUSE_TIMER": {
+   "n_train": 445,
+   "slot_types": {
+    "SL:METHOD_TIMER": 423,
+    "SL:TIMER_NAME": 58,
+    "SL:AMOUNT": 19,
+    "SL:DATE_TIME": 3,
+    "SL:ORDINAL": 12
+   },
+   "required": [
+    "SL:METHOD_TIMER"
+   ]
+  },
+  "IN:SNOOZE_ALARM": {
+   "n_train": 531,
+   "slot_types": {
+    "SL:DATE_TIME": 341,
+    "SL:DURATION": 48,
+    "SL:ALARM_NAME": 25,
+    "SL:PERIOD": 4,
+    "SL:ORDINAL": 7,
+    "SL:AMOUNT": 13,
+    "SL:DATE_TIME_RECURRING": 2
+   },
+   "required": []
+  },
+  "IN:DELETE_ALARM": {
+   "n_train": 1661,
+   "slot_types": {
+    "SL:ALARM_NAME": 1160,
+    "SL:AMOUNT": 474,
+    "SL:DATE_TIME_RECURRING": 13,
+    "SL:ORDINAL": 61,
+    "SL:DATE_TIME": 124,
+    "SL:PERIOD": 36,
+    "SL:DURATION": 3
+   },
+   "required": []
+  },
+  "IN:UNSUPPORTED_ALARM": {
+   "n_train": 379,
+   "slot_types": {
+    "SL:PERIOD": 22,
+    "SL:DATE_TIME": 105,
+    "SL:ALARM_NAME": 15,
+    "SL:AMOUNT": 30,
+    "SL:ORDINAL": 11,
+    "SL:DURATION": 1
+   },
+   "required": []
+  },
+  "IN:SKIP_TRACK_MUSIC": {
+   "n_train": 366,
+   "slot_types": {
+    "SL:ORDINAL": 181,
+    "SL:MUSIC_TYPE": 386,
+    "SL:MUSIC_ARTIST_NAME": 15,
+    "SL:MUSIC_PLAYLIST_TITLE": 3,
+    "SL:MUSIC_PROVIDER_NAME": 5,
+    "SL:MUSIC_TRACK_TITLE": 6,
+    "SL:MUSIC_GENRE": 14,
+    "SL:MUSIC_ALBUM_TITLE": 2
+   },
+   "required": [
+    "SL:MUSIC_TYPE"
+   ]
+  },
+  "IN:PLAY_MUSIC": {
+   "n_train": 5606,
+   "slot_types": {
+    "SL:MUSIC_TYPE": 3729,
+    "SL:MUSIC_ARTIST_NAME": 2356,
+    "SL:MUSIC_RADIO_ID": 264,
+    "SL:MUSIC_PROVIDER_NAME": 916,
+    "SL:MUSIC_GENRE": 1611,
+    "SL:MUSIC_PLAYLIST_TITLE": 475,
+    "SL:MUSIC_TRACK_TITLE": 546,
+    "SL:MUSIC_ALBUM_TITLE": 173
+   },
+   "required": []
+  },
+  "IN:CREATE_ALARM": {
+   "n_train": 9383,
+   "slot_types": {
+    "SL:DATE_TIME": 6915,
+    "SL:PERIOD": 985,
+    "SL:DATE_TIME_RECURRING": 2058,
+    "SL:ALARM_NAME": 1493,
+    "SL:DURATION": 615,
+    "SL:AMOUNT": 187,
+    "SL:ORDINAL": 30,
+    "SL:RECURRING_DATE_TIME": 1
+   },
+   "required": []
+  },
+  "IN:SEND_MESSAGE": {
+   "n_train": 5871,
+   "slot_types": {
+    "SL:RECIPIENT": 5478,
+    "SL:CONTENT_EXACT": 4531,
+    "SL:TYPE_CONTENT": 531,
+    "SL:RESOURCE": 305,
+    "SL:CONTENT_EMOJI": 23,
+    "SL:GROUP": 131,
+    "SL:ORDINAL": 14,
+    "SL:DATE_TIME": 6,
+    "SL:AMOUNT": 6,
+    "SL:SENDER": 1,
+    "SL:CONTACT": 2
+   },
+   "required": []
+  },
+  "IN:UPDATE_ALARM": {
+   "n_train": 1466,
+   "slot_types": {
+    "SL:ALARM_NAME": 1203,
+    "SL:PERIOD": 48,
+    "SL:DATE_TIME": 1211,
+    "SL:AMOUNT": 46,
+    "SL:DURATION": 11,
+    "SL:DATE_TIME_RECURRING": 19,
+    "SL:ORDINAL": 48
+   },
+   "required": []
+  },
+  "IN:GET_INFO_TRAFFIC": {
+   "n_train": 8287,
+   "slot_types": {
+    "SL:DATE_TIME": 2715,
+    "SL:LOCATION": 3980,
+    "SL:DESTINATION": 2503,
+    "SL:SOURCE": 1132,
+    "SL:METHOD_TRAVEL": 470,
+    "SL:PATH": 314,
+    "SL:OBSTRUCTION_AVOID": 19,
+    "SL:ROAD_CONDITION": 68,
+    "SL:WAYPOINT": 10,
+    "SL:PATH_AVOID": 3
+   },
+   "required": []
+  },
+  "IN:DELETE_REMINDER": {
+   "n_train": 2743,
+   "slot_types": {
+    "SL:TODO": 2235,
+    "SL:DATE_TIME": 1334,
+    "SL:AMOUNT": 501,
+    "SL:PERSON_REMINDED": 1042,
+    "SL:RECURRING_DATE_TIME": 113,
+    "SL:ORDINAL": 28
+   },
+   "required": []
+  },
+  "IN:UPDATE_REMINDER_DATE_TIME": {
+   "n_train": 1035,
+   "slot_types": {
+    "SL:DATE_TIME_NEW": 1052,
+    "SL:PERSON_REMINDED": 529,
+    "SL:TODO": 803,
+    "SL:DATE_TIME": 694,
+    "SL:AMOUNT": 52,
+    "SL:ATTENDEE": 30,
+    "SL:RECURRING_DATE_TIME": 27,
+    "SL:ORDINAL": 16,
+    "SL:RECURRING_DATE_TIME_NEW": 1
+   },
+   "required": [
+    "SL:DATE_TIME_NEW"
+   ]
+  },
+  "IN:GET_REMINDER_LOCATION": {
+   "n_train": 83,
+   "slot_types": {
+    "SL:PERSON_REMINDED": 60,
+    "SL:ORDINAL": 12,
+    "SL:TODO": 73,
+    "SL:METHOD_RETRIEVAL_REMINDER": 16,
+    "SL:DATE_TIME": 24,
+    "SL:AMOUNT": 1
+   },
+   "required": []
+  },
+  "IN:CREATE_REMINDER": {
+   "n_train": 9674,
+   "slot_types": {
+    "SL:TODO": 9459,
+    "SL:RECURRING_DATE_TIME": 1297,
+    "SL:PERSON_REMINDED": 7259,
+    "SL:DATE_TIME": 6220,
+    "SL:ORDINAL": 2,
+    "SL:AMOUNT": 16
+   },
+   "required": [
+    "SL:TODO"
+   ]
+  },
+  "IN:GET_ESTIMATED_ARRIVAL": {
+   "n_train": 1444,
+   "slot_types": {
+    "SL:PATH": 119,
+    "SL:DESTINATION": 1402,
+    "SL:DATE_TIME_ARRIVAL": 559,
+    "SL:SOURCE": 536,
+    "SL:DATE_TIME_DEPARTURE": 907,
+    "SL:METHOD_TRAVEL": 78,
+    "SL:PATH_AVOID": 16,
+    "SL:WAYPOINT": 17,
+    "SL:OBSTRUCTION_AVOID": 11,
+    "SL:ROAD_CONDITION": 18,
+    "SL:LOCATION": 6,
+    "SL:ROAD_CONDITION_AVOID": 1
+   },
+   "required": [
+    "SL:DESTINATION"
+   ]
+  },
+  "IN:GET_DIRECTIONS": {
+   "n_train": 1763,
+   "slot_types": {
+    "SL:DESTINATION": 1592,
+    "SL:OBSTRUCTION_AVOID": 363,
+    "SL:SOURCE": 564,
+    "SL:PATH": 125,
+    "SL:PATH_AVOID": 178,
+    "SL:DATE_TIME_DEPARTURE": 218,
+    "SL:METHOD_TRAVEL": 192,
+    "SL:ROAD_CONDITION_AVOID": 17,
+    "SL:DATE_TIME_ARRIVAL": 135,
+    "SL:ROAD_CONDITION": 5,
+    "SL:LOCATION": 8,
+    "SL:WAYPOINT": 13,
+    "SL:WAYPOINT_AVOID": 13,
+    "SL:AMOUNT": 1
+   },
+   "required": [
+    "SL:DESTINATION"
+   ]
+  },
+  "IN:CREATE_TIMER": {
+   "n_train": 2315,
+   "slot_types": {
+    "SL:DATE_TIME": 1901,
+    "SL:METHOD_TIMER": 2226,
+    "SL:TIMER_NAME": 264,
+    "SL:AMOUNT": 33,
+    "SL:ORDINAL": 29
+   },
+   "required": [
+    "SL:METHOD_TIMER"
+   ]
+  },
+  "IN:GET_DISTANCE": {
+   "n_train": 1691,
+   "slot_types": {
+    "SL:SOURCE": 1490,
+    "SL:DESTINATION": 1685,
+    "SL:UNIT_DISTANCE": 547,
+    "SL:METHOD_TRAVEL": 70,
+    "SL:PATH_AVOID": 1,
+    "SL:PATH": 4,
+    "SL:DATE_TIME_DEPARTURE": 1,
+    "SL:WAYPOINT": 3
+   },
+   "required": [
+    "SL:DESTINATION"
+   ]
+  },
+  "IN:GET_MESSAGE": {
+   "n_train": 1014,
+   "slot_types": {
+    "SL:GROUP": 195,
+    "SL:SENDER": 277,
+    "SL:TYPE_CONTENT": 51,
+    "SL:DATE_TIME": 220,
+    "SL:AMOUNT": 45,
+    "SL:TAG_MESSAGE": 137,
+    "SL:RESOURCE": 131,
+    "SL:ORDINAL": 60,
+    "SL:RECIPIENT": 173,
+    "SL:CONTENT_EXACT": 3
+   },
+   "required": []
+  },
+  "IN:REMOVE_FROM_PLAYLIST_MUSIC": {
+   "n_train": 180,
+   "slot_types": {
+    "SL:MUSIC_TYPE": 179,
+    "SL:MUSIC_ARTIST_NAME": 47,
+    "SL:MUSIC_TRACK_TITLE": 2,
+    "SL:MUSIC_GENRE": 35,
+    "SL:MUSIC_PROVIDER_NAME": 5,
+    "SL:MUSIC_PLAYLIST_TITLE": 5
+   },
+   "required": []
+  },
+  "IN:GET_INFO_ROAD_CONDITION": {
+   "n_train": 357,
+   "slot_types": {
+    "SL:ROAD_CONDITION": 329,
+    "SL:LOCATION": 149,
+    "SL:DATE_TIME": 147,
+    "SL:PATH": 21,
+    "SL:DESTINATION": 129,
+    "SL:SOURCE": 28,
+    "SL:METHOD_TRAVEL": 17,
+    "SL:DATE_TIME_ARRIVAL": 2,
+    "SL:DATE_TIME_DEPARTURE": 17,
+    "SL:WAYPOINT": 1
+   },
+   "required": []
+  },
+  "IN:GET_ESTIMATED_DURATION": {
+   "n_train": 3986,
+   "slot_types": {
+    "SL:METHOD_TRAVEL": 1644,
+    "SL:DESTINATION": 3816,
+    "SL:PATH": 522,
+    "SL:SOURCE": 1697,
+    "SL:DATE_TIME": 108,
+    "SL:PATH_AVOID": 84,
+    "SL:DATE_TIME_DEPARTURE": 974,
+    "SL:ROAD_CONDITION": 30,
+    "SL:DATE_TIME_ARRIVAL": 50,
+    "SL:WAYPOINT": 22,
+    "SL:OBSTRUCTION_AVOID": 30,
+    "SL:WAYPOINT_AVOID": 3,
+    "SL:ROAD_CONDITION_AVOID": 3
+   },
+   "required": [
+    "SL:DESTINATION"
+   ]
+  },
+  "IN:REPLAY_MUSIC": {
+   "n_train": 381,
+   "slot_types": {
+    "SL:MUSIC_TYPE": 353,
+    "SL:MUSIC_GENRE": 9,
+    "SL:MUSIC_ARTIST_NAME": 25,
+    "SL:MUSIC_TRACK_TITLE": 24,
+    "SL:MUSIC_RADIO_ID": 1,
+    "SL:MUSIC_ALBUM_TITLE": 4,
+    "SL:MUSIC_PROVIDER_NAME": 2
+   },
+   "required": [
+    "SL:MUSIC_TYPE"
+   ]
+  },
+  "IN:SILENCE_ALARM": {
+   "n_train": 591,
+   "slot_types": {
+    "SL:ALARM_NAME": 228,
+    "SL:AMOUNT": 75,
+    "SL:ORDINAL": 15,
+    "SL:DATE_TIME": 10,
+    "SL:PERIOD": 7,
+    "SL:DATE_TIME_RECURRING": 1,
+    "SL:DURATION": 1
+   },
+   "required": []
+  },
+  "IN:GET_REMINDER": {
+   "n_train": 2224,
+   "slot_types": {
+    "SL:METHOD_RETRIEVAL_REMINDER": 1006,
+    "SL:PERSON_REMINDED": 1748,
+    "SL:AMOUNT": 616,
+    "SL:DATE_TIME": 1459,
+    "SL:TODO": 1107,
+    "SL:ORDINAL": 76,
+    "SL:RECURRING_DATE_TIME": 44
+   },
+   "required": []
+  },
+  "IN:GET_ALARM": {
+   "n_train": 1905,
+   "slot_types": {
+    "SL:ALARM_NAME": 859,
+    "SL:AMOUNT": 361,
+    "SL:PERIOD": 33,
+    "SL:DATE_TIME_RECURRING": 7,
+    "SL:ORDINAL": 187,
+    "SL:DATE_TIME": 197,
+    "SL:DURATION": 2
+   },
+   "required": []
+  },
+  "IN:PREVIOUS_TRACK_MUSIC": {
+   "n_train": 213,
+   "slot_types": {
+    "SL:ORDINAL": 200,
+    "SL:MUSIC_TYPE": 215,
+    "SL:MUSIC_ARTIST_NAME": 6,
+    "SL:MUSIC_ALBUM_TITLE": 1,
+    "SL:MUSIC_PROVIDER_NAME": 2
+   },
+   "required": [
+    "SL:MUSIC_TYPE",
+    "SL:ORDINAL"
+   ]
+  },
+  "IN:GET_REMINDER_DATE_TIME": {
+   "n_train": 316,
+   "slot_types": {
+    "SL:DATE_TIME": 75,
+    "SL:TODO": 279,
+    "SL:PERSON_REMINDED": 244,
+    "SL:ORDINAL": 89,
+    "SL:METHOD_RETRIEVAL_REMINDER": 18,
+    "SL:AMOUNT": 3,
+    "SL:RECURRING_DATE_TIME": 2
+   },
+   "required": []
+  },
+  "IN:UNSUPPORTED_TIMER": {
+   "n_train": 1131,
+   "slot_types": {
+    "SL:DATE_TIME": 153,
+    "SL:METHOD_TIMER": 236,
+    "SL:ORDINAL": 93,
+    "SL:AMOUNT": 17,
+    "SL:TIMER_NAME": 10
+   },
+   "required": []
+  },
+  "IN:RESUME_TIMER": {
+   "n_train": 286,
+   "slot_types": {
+    "SL:METHOD_TIMER": 275,
+    "SL:TIMER_NAME": 60,
+    "SL:DATE_TIME": 54,
+    "SL:ORDINAL": 9,
+    "SL:AMOUNT": 4
+   },
+   "required": [
+    "SL:METHOD_TIMER"
+   ]
+  },
+  "IN:UPDATE_REMINDER": {
+   "n_train": 233,
+   "slot_types": {
+    "SL:PERSON_REMINDED": 121,
+    "SL:TODO": 186,
+    "SL:RECURRING_DATE_TIME": 66,
+    "SL:RECURRING_DATE_TIME_NEW": 127,
+    "SL:PERSON_REMINDED_ADDED": 21,
+    "SL:DATE_TIME": 50,
+    "SL:PERSON_REMINDED_REMOVED": 6,
+    "SL:AMOUNT": 13,
+    "SL:ATTENDEE": 4,
+    "SL:ATTENDEE_ADDED": 5,
+    "SL:ATTENDEE_REMOVED": 1,
+    "SL:ORDINAL": 2
+   },
+   "required": []
+  },
+  "IN:DELETE_TIMER": {
+   "n_train": 381,
+   "slot_types": {
+    "SL:METHOD_TIMER": 371,
+    "SL:TIMER_NAME": 79,
+    "SL:AMOUNT": 58,
+    "SL:ORDINAL": 23,
+    "SL:DATE_TIME": 2
+   },
+   "required": [
+    "SL:METHOD_TIMER"
+   ]
+  },
+  "IN:UNSUPPORTED_NAVIGATION": {
+   "n_train": 1458,
+   "slot_types": {},
+   "required": []
+  },
+  "IN:GET_TIMER": {
+   "n_train": 1194,
+   "slot_types": {
+    "SL:METHOD_TIMER": 1053,
+    "SL:TIMER_NAME": 205,
+    "SL:ORDINAL": 42,
+    "SL:AMOUNT": 21
+   },
+   "required": []
+  },
+  "IN:PAUSE_MUSIC": {
+   "n_train": 89,
+   "slot_types": {
+    "SL:MUSIC_TYPE": 85,
+    "SL:MUSIC_ARTIST_NAME": 2,
+    "SL:MUSIC_PROVIDER_NAME": 5,
+    "SL:MUSIC_PLAYLIST_TITLE": 1,
+    "SL:MUSIC_TRACK_TITLE": 1
+   },
+   "required": [
+    "SL:MUSIC_TYPE"
+   ]
+  },
+  "IN:UNSUPPORTED_EVENT": {
+   "n_train": 291,
+   "slot_types": {},
+   "required": []
+  },
+  "IN:UNSUPPORTED_WEATHER": {
+   "n_train": 833,
+   "slot_types": {
+    "SL:WEATHER_ATTRIBUTE": 468,
+    "SL:LOCATION": 171,
+    "SL:DATE_TIME": 282
+   },
+   "required": []
+  },
+  "IN:REACT_MESSAGE": {
+   "n_train": 600,
+   "slot_types": {
+    "SL:TYPE_REACTION": 603,
+    "SL:GROUP": 97,
+    "SL:RECIPIENT": 339,
+    "SL:ORDINAL": 78,
+    "SL:RESOURCE": 100,
+    "SL:TYPE_CONTENT": 36,
+    "SL:DATE_TIME": 7,
+    "SL:CONTENT_EXACT": 1,
+    "SL:AMOUNT": 5,
+    "SL:TAG_MESSAGE": 2
+   },
+   "required": [
+    "SL:TYPE_REACTION"
+   ]
+  },
+  "IN:STOP_MUSIC": {
+   "n_train": 110,
+   "slot_types": {
+    "SL:MUSIC_TYPE": 91,
+    "SL:MUSIC_PROVIDER_NAME": 20,
+    "SL:MUSIC_PLAYLIST_TITLE": 1,
+    "SL:MUSIC_GENRE": 2,
+    "SL:MUSIC_ARTIST_NAME": 1
+   },
+   "required": []
+  },
+  "IN:UPDATE_DIRECTIONS": {
+   "n_train": 231,
+   "slot_types": {
+    "SL:PATH_AVOID": 19,
+    "SL:DESTINATION": 94,
+    "SL:OBSTRUCTION_AVOID": 82,
+    "SL:SOURCE": 8,
+    "SL:WAYPOINT_ADDED": 3,
+    "SL:DATE_TIME_ARRIVAL": 3,
+    "SL:PATH": 16,
+    "SL:DATE_TIME_DEPARTURE": 9,
+    "SL:WAYPOINT_AVOID": 1
+   },
+   "required": []
+  },
+  "IN:GET_SUNRISE": {
+   "n_train": 95,
+   "slot_types": {
+    "SL:LOCATION": 21,
+    "SL:DATE_TIME": 46
+   },
+   "required": []
+  },
+  "IN:UNSUPPORTED_MUSIC": {
+   "n_train": 247,
+   "slot_types": {
+    "SL:MUSIC_TYPE": 181,
+    "SL:MUSIC_TRACK_TITLE": 3,
+    "SL:MUSIC_GENRE": 6,
+    "SL:MUSIC_PROVIDER_NAME": 15,
+    "SL:MUSIC_ARTIST_NAME": 7
+   },
+   "required": []
+  },
+  "IN:UPDATE_REMINDER_TODO": {
+   "n_train": 144,
+   "slot_types": {
+    "SL:PERSON_REMINDED": 88,
+    "SL:TODO_NEW": 150,
+    "SL:TODO": 127,
+    "SL:DATE_TIME": 50,
+    "SL:RECURRING_DATE_TIME": 14,
+    "SL:ATTENDEE": 2,
+    "SL:AMOUNT": 2,
+    "SL:RECURRING_DATE_TIME_NEW": 3
+   },
+   "required": [
+    "SL:TODO_NEW"
+   ]
+  },
+  "IN:RESTART_TIMER": {
+   "n_train": 214,
+   "slot_types": {
+    "SL:METHOD_TIMER": 207,
+    "SL:ORDINAL": 5,
+    "SL:TIMER_NAME": 51,
+    "SL:DATE_TIME": 47,
+    "SL:AMOUNT": 4
+   },
+   "required": [
+    "SL:METHOD_TIMER"
+   ]
+  },
+  "IN:CANCEL_MESSAGE": {
+   "n_train": 25,
+   "slot_types": {
+    "SL:TYPE_CONTENT": 10,
+    "SL:AMOUNT": 1
+   },
+   "required": []
+  },
+  "IN:IGNORE_MESSAGE": {
+   "n_train": 61,
+   "slot_types": {
+    "SL:TYPE_CONTENT": 11,
+    "SL:CONTENT_EXACT": 1
+   },
+   "required": []
+  },
+  "IN:DISLIKE_MUSIC": {
+   "n_train": 88,
+   "slot_types": {
+    "SL:MUSIC_TYPE": 81,
+    "SL:MUSIC_GENRE": 3,
+    "SL:MUSIC_PROVIDER_NAME": 8,
+    "SL:MUSIC_ARTIST_NAME": 2
+   },
+   "required": [
+    "SL:MUSIC_TYPE"
+   ]
+  },
+  "IN:START_SHUFFLE_MUSIC": {
+   "n_train": 143,
+   "slot_types": {
+    "SL:MUSIC_PLAYLIST_TITLE": 16,
+    "SL:MUSIC_TYPE": 130,
+    "SL:MUSIC_TRACK_TITLE": 1,
+    "SL:MUSIC_ARTIST_NAME": 22,
+    "SL:MUSIC_GENRE": 6,
+    "SL:MUSIC_PROVIDER_NAME": 15,
+    "SL:MUSIC_ALBUM_TITLE": 2
+   },
+   "required": []
+  },
+  "IN:ADD_TIME_TIMER": {
+   "n_train": 541,
+   "slot_types": {
+    "SL:DATE_TIME": 487,
+    "SL:METHOD_TIMER": 470,
+    "SL:TIMER_NAME": 26,
+    "SL:ORDINAL": 3,
+    "SL:AMOUNT": 1
+   },
+   "required": []
+  },
+  "IN:UPDATE_TIMER": {
+   "n_train": 273,
+   "slot_types": {
+    "SL:TIMER_NAME": 64,
+    "SL:METHOD_TIMER": 262,
+    "SL:DATE_TIME": 180,
+    "SL:AMOUNT": 3,
+    "SL:ORDINAL": 11
+   },
+   "required": [
+    "SL:METHOD_TIMER"
+   ]
+  },
+  "IN:GET_LOCATION": {
+   "n_train": 51,
+   "slot_types": {
+    "SL:LOCATION": 9,
+    "SL:LOCATION_MODIFIER": 40,
+    "SL:POINT_ON_MAP": 6,
+    "SL:CATEGORY_LOCATION": 33,
+    "SL:LOCATION_USER": 1
+   },
+   "required": []
+  },
+  "IN:GET_INFO_ROUTE": {
+   "n_train": 45,
+   "slot_types": {
+    "SL:PATH": 23,
+    "SL:WAYPOINT": 29,
+    "SL:SOURCE": 13,
+    "SL:DESTINATION": 27,
+    "SL:DATE_TIME_DEPARTURE": 2,
+    "SL:METHOD_TRAVEL": 2
+   },
+   "required": []
+  },
+  "IN:CREATE_PLAYLIST_MUSIC": {
+   "n_train": 141,
+   "slot_types": {
+    "SL:MUSIC_PLAYLIST_TITLE": 55,
+    "SL:MUSIC_TYPE": 168,
+    "SL:MUSIC_GENRE": 41,
+    "SL:MUSIC_PROVIDER_NAME": 38,
+    "SL:MUSIC_ARTIST_NAME": 16,
+    "SL:MUSIC_TRACK_TITLE": 1
+   },
+   "required": [
+    "SL:MUSIC_TYPE"
+   ]
+  },
+  "IN:SUBTRACT_TIME_TIMER": {
+   "n_train": 174,
+   "slot_types": {
+    "SL:DATE_TIME": 156,
+    "SL:TIMER_NAME": 28,
+    "SL:METHOD_TIMER": 162,
+    "SL:ORDINAL": 2
+   },
+   "required": [
+    "SL:METHOD_TIMER"
+   ]
+  },
+  "IN:LIKE_MUSIC": {
+   "n_train": 96,
+   "slot_types": {
+    "SL:MUSIC_TYPE": 89,
+    "SL:MUSIC_PLAYLIST_TITLE": 4,
+    "SL:MUSIC_ARTIST_NAME": 3,
+    "SL:MUSIC_PROVIDER_NAME": 3,
+    "SL:MUSIC_GENRE": 1
+   },
+   "required": []
+  },
+  "IN:GET_ESTIMATED_DEPARTURE": {
+   "n_train": 713,
+   "slot_types": {
+    "SL:DESTINATION": 687,
+    "SL:DATE_TIME_ARRIVAL": 482,
+    "SL:SOURCE": 307,
+    "SL:METHOD_TRAVEL": 35,
+    "SL:PATH_AVOID": 7,
+    "SL:PATH": 15,
+    "SL:OBSTRUCTION_AVOID": 34,
+    "SL:LOCATION": 4,
+    "SL:DATE_TIME_DEPARTURE": 48,
+    "SL:WAYPOINT": 6,
+    "SL:ROAD_CONDITION": 4
+   },
+   "required": [
+    "SL:DESTINATION"
+   ]
+  },
+  "IN:GET_EVENT_ATTENDEE": {
+   "n_train": 4,
+   "slot_types": {
+    "SL:ATTENDEE_EVENT": 4,
+    "SL:ORGANIZER_EVENT": 1,
+    "SL:DATE_TIME": 1,
+    "SL:CATEGORY_EVENT": 3
+   },
+   "required": [
+    "SL:ATTENDEE_EVENT"
+   ]
+  },
+  "IN:LOOP_MUSIC": {
+   "n_train": 105,
+   "slot_types": {
+    "SL:MUSIC_TYPE": 79,
+    "SL:MUSIC_TRACK_TITLE": 11,
+    "SL:MUSIC_ARTIST_NAME": 8,
+    "SL:MUSIC_ALBUM_TITLE": 3,
+    "SL:MUSIC_PROVIDER_NAME": 1,
+    "SL:MUSIC_PLAYLIST_TITLE": 2,
+    "SL:ORDINAL": 2,
+    "SL:MUSIC_GENRE": 1
+   },
+   "required": []
+  },
+  "IN:HELP_REMINDER": {
+   "n_train": 39,
+   "slot_types": {},
+   "required": []
+  },
+  "IN:GET_SUNSET": {
+   "n_train": 147,
+   "slot_types": {
+    "SL:DATE_TIME": 61,
+    "SL:LOCATION": 29
+   },
+   "required": []
+  },
+  "IN:ADD_TO_PLAYLIST_MUSIC": {
+   "n_train": 110,
+   "slot_types": {
+    "SL:MUSIC_TYPE": 151,
+    "SL:MUSIC_PLAYLIST_TITLE": 42,
+    "SL:MUSIC_TRACK_TITLE": 9,
+    "SL:MUSIC_ARTIST_NAME": 20,
+    "SL:MUSIC_PROVIDER_NAME": 8,
+    "SL:MUSIC_ALBUM_TITLE": 5,
+    "SL:MUSIC_GENRE": 5
+   },
+   "required": [
+    "SL:MUSIC_TYPE"
+   ]
+  },
+  "IN:UNSUPPORTED_MESSAGING": {
+   "n_train": 7,
+   "slot_types": {},
+   "required": []
+  },
+  "IN:GET_REMINDER_AMOUNT": {
+   "n_train": 73,
+   "slot_types": {
+    "SL:PERSON_REMINDED": 59,
+    "SL:DATE_TIME": 55,
+    "SL:TODO": 35,
+    "SL:METHOD_RETRIEVAL_REMINDER": 2
+   },
+   "required": []
+  },
+  "IN:GET_EVENT_ORGANIZER": {
+   "n_train": 4,
+   "slot_types": {
+    "SL:CATEGORY_EVENT": 4,
+    "SL:DATE_TIME": 4,
+    "SL:LOCATION": 3,
+    "SL:ORGANIZER_EVENT": 2
+   },
+   "required": [
+    "SL:CATEGORY_EVENT",
+    "SL:DATE_TIME"
+   ]
+  },
+  "IN:GET_EVENT_ATTENDEE_AMOUNT": {
+   "n_train": 4,
+   "slot_types": {
+    "SL:NAME_EVENT": 1,
+    "SL:CATEGORY_EVENT": 2,
+    "SL:LOCATION": 2,
+    "SL:DATE_TIME": 1,
+    "SL:ORDINAL": 1
+   },
+   "required": []
+  },
+  "IN:SEND_TEXT_MESSAGE": {
+   "n_train": 1,
+   "slot_types": {
+    "SL:RESOURCE": 1,
+    "SL:RECIPIENT": 1,
+    "SL:CONTENT_EXACT": 1
+   },
+   "required": [
+    "SL:CONTENT_EXACT",
+    "SL:RECIPIENT",
+    "SL:RESOURCE"
+   ]
+  }
+ }
+}

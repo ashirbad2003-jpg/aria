@@ -1,0 +1,22 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+D:\voice rag\aria_p3\.venv\Lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\ASHIRBAD SAI\.cache\huggingface\hub. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+D:\voice rag\aria_p3\.venv\Lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\ASHIRBAD SAI\.cache\huggingface\hub\models--Systran--faster-whisper-small.en. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+model            small.en on cpu
+transcript       'convert 94 degrees Fahrenheit to Celsius'
+duration         3.78 s, 6 words, 1.59 w/s
+avg_logprob      -0.4155
+min_logprob      -0.7155
+no_speech_prob   0.1248
+simulated        False
+speech gate      pass
+words            6
+      0.00-  0.94  p=0.4889  log p=-0.716  convert
+      0.94-  1.64  p=0.9724  log p=-0.028  94
+      1.64-  1.98  p=0.8604  log p=-0.150  degrees
+      1.98-  2.42  p=0.9196  log p=-0.084  Fahrenheit
+      2.42-  2.96  p=0.9685  log p=-0.032  to
+      2.96-  3.28  p=0.9830  log p=-0.017  Celsius

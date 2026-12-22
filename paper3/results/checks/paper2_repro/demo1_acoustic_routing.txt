@@ -1,0 +1,30 @@
+==============================================================================
+DEMO 1 — same spoken command, different acoustic conditions
+==============================================================================
+Acoustic values are SIMULATED (see aria/asr_sim.py). They show the
+mechanism working; they are not evidence about real speech.
+
+You say: "filter finance and generate report"
+  condition     avg_logprob  no_speech   P(A ok)      tier   heard
+  --------------------------------------------------------------------------------------------
+  clean              -0.205      0.004     1.000         A   filter finance and generate report
+  noisy              -0.869      0.134     1.000         A   filter finance and generate report
+  very_noisy         -2.209      0.502     1.000         A   filter fine ants and generate rapport  <- mis-heard
+
+You say: "show employees in it"
+  condition     avg_logprob  no_speech   P(A ok)      tier   heard
+  --------------------------------------------------------------------------------------------
+  clean              -0.301      0.031     1.000         A   show employees in it
+  noisy              -0.955      0.161     1.000         A   show employees in it
+  very_noisy         -2.093      0.496     0.537         B   show employee's in it  <- mis-heard
+
+You say: "rank top 3 employees by performance"
+  condition     avg_logprob  no_speech   P(A ok)      tier   heard
+  --------------------------------------------------------------------------------------------
+  clean              -0.170      0.028     1.000         A   rank top 3 employees by performance
+  noisy              -0.961      0.194     0.800         A   rank stop 3 employees by performance  <- mis-heard
+  very_noisy         -1.710      0.474     0.501         B   rank top 3 employee's by performance  <- mis-heard
+
+Read the tier column. The command never changed — the conditions did,
+and the router responded to them. That decision is unavailable to any
+system that only sees the transcript.

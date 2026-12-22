@@ -1,0 +1,31 @@
+operating_point,metric,j5_off,j5_on,delta_on_minus_off,ci_lo,ci_hi,p
+none tier_a_only,sys_exec,0.4035,0.3983,-0.0052,-0.0079,-0.0027,0.0
+none tier_a_only,wrong_exec,0.5814,0.5164,-0.065,-0.076,-0.0544,0.0
+none tier_a_only,escalated,0.0,0.0,0.0,0.0,0.0,1.0
+none tier_b_only,sys_exec,0.58,0.58,0.0,0.0,0.0,1.0
+none tier_b_only,wrong_exec,0.4082,0.4082,0.0,0.0,0.0,1.0
+none tier_b_only,escalated,1.0,1.0,0.0,0.0,0.0,1.0
+R3 cap_0.10 global,sys_exec,0.4243,0.4305,0.0062,0.0008,0.0114,0.012
+R3 cap_0.10 global,wrong_exec,0.5735,0.5676,-0.006,-0.0112,-0.0006,0.02
+R3 cap_0.10 global,escalated,0.0873,0.0992,0.0118,0.0023,0.0215,0.008
+R3 cap_0.25 global,sys_exec,0.4639,0.4663,0.0024,-0.0008,0.0057,0.158
+R3 cap_0.25 global,wrong_exec,0.5322,0.5297,-0.0024,-0.0057,0.0007,0.152
+R3 cap_0.25 global,escalated,0.2294,0.2396,0.0102,0.0039,0.0173,0.002
+R3 cap_0.50 global,sys_exec,0.5269,0.5275,0.0006,-0.0012,0.0024,0.49
+R3 cap_0.50 global,wrong_exec,0.4653,0.4647,-0.0006,-0.0024,0.0012,0.474
+R3 cap_0.50 global,escalated,0.486,0.4941,0.0082,0.0043,0.0139,0.0
+R3 cap_0.75 global,sys_exec,0.5734,0.5726,-0.0008,-0.0021,0.0002,0.284
+R3 cap_0.75 global,wrong_exec,0.4161,0.4169,0.0008,-0.0002,0.0021,0.284
+R3 cap_0.75 global,escalated,0.7344,0.7382,0.0038,0.0007,0.009,0.0
+R3 system_5.0 global,sys_exec,0.5799,0.5796,-0.0003,-0.0009,0.0,0.296
+R3 system_5.0 global,wrong_exec,0.4084,0.4088,0.0003,-0.0,0.0009,0.298
+R3 system_5.0 global,escalated,0.9189,0.9197,0.0008,0.0001,0.0018,0.0
+R3 system_5.0 risk,sys_exec,0.5804,0.58,-0.0004,-0.0013,0.0,0.768
+R3 system_5.0 risk,wrong_exec,0.408,0.4084,0.0004,-0.0,0.0013,0.768
+R3 system_5.0 risk,escalated,0.9217,0.9228,0.0012,0.0,0.0027,0.032
+R2 cap_0.75 global,sys_exec,0.5599,0.5614,0.0015,-0.0005,0.0035,0.158
+R2 cap_0.75 global,wrong_exec,0.4285,0.4271,-0.0015,-0.0035,0.0005,0.158
+R2 cap_0.75 global,escalated,0.7269,0.7355,0.0086,0.0047,0.0145,0.0
+R2 system_5.0 global,sys_exec,0.58,0.58,0.0001,0.0,0.0002,0.746
+R2 system_5.0 global,wrong_exec,0.4083,0.4082,-0.0001,-0.0002,0.0,0.746
+R2 system_5.0 global,escalated,0.9985,0.9986,0.0001,0.0,0.0002,0.746

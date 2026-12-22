@@ -1,0 +1,3 @@
+split,clips,identical_raw_answer,identical_share,same_y_plan,y_plan_sample_run,y_plan_whole_run
+test,600,598,0.9967,600,0.5467,0.5467
+calib,600,598,0.9967,600,0.5367,0.5367

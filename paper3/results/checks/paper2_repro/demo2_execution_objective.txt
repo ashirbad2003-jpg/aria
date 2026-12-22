@@ -1,0 +1,52 @@
+==============================================================================
+DEMO 2 — what the reply says vs what the data shows
+==============================================================================
+
+Commands that ran on Tier A and reported success: 51
+Of those, wrong in the data: 5
+
+[noisy]
+  you said     : "rank bottom 3 employees by attendance"
+  system heard : "rank bottom 3 employees by a tendency"
+  system replied: "Done — I rank employees."
+  a text-quality metric scores this: PASS (fluent, confident, no error)
+  the data says:
+      rank_employees.names: got ['Lakshmi Kumar', 'Ritu Sharma', 'Nandini Verma'], expected ['Varun Iyer', 'Meera Singh', 'Divya Pillai']
+
+[very_noisy]
+  you said     : "filter employees in pune"
+  system heard : "filter employees in poon"
+  system replied: "Done — I filter employees."
+  a text-quality metric scores this: PASS (fluent, confident, no error)
+  the data says:
+      filter_employees.rows: got 60, expected 13
+
+[very_noisy]
+  you said     : "show employees in finance who joined after 2020"
+  system heard : "show employee's in finance who joined after 2000"
+  system replied: "Done — I filter employees."
+  a text-quality metric scores this: PASS (fluent, confident, no error)
+  the data says:
+      filter_employees.rows: got 12, expected 4
+
+[very_noisy]
+  you said     : "compute average salary"
+  system heard : "compute have a rage celery"
+  system replied: "Done — I compute metric."
+  a text-quality metric scores this: PASS (fluent, confident, no error)
+  the data says:
+      compute_metric.value: got 3.74, expected 1450166
+
+[very_noisy]
+  you said     : "filter finance and generate report"
+  system heard : "filter fine ants and generate rapport"
+  system replied: "Done — I filter employees, then generate report."
+  a text-quality metric scores this: PASS (fluent, confident, no error)
+  the data says:
+      filter_employees.rows: got 60, expected 12
+      generate_report.rows_covered: got 60, expected 12
+
+------------------------------------------------------------------------------
+Every case above answered the user with a confident sentence and wrote
+the wrong table. That is why the routing objective is defined on
+execution outcomes: the text signal cannot see any of this.

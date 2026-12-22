@@ -1,0 +1,15 @@
+SLURP slurp_ids spanning >1 split: 0
+SLURP clips: 72394 utterances: 16519 hours: 57.38
+SLURP distinct gold intents (scenario_action): 60 | train: 60
+SLURP clips without speaker id: 0 | unique speakers: 174
+SLURP speaker overlap train/calib: 138 (of 144 in calib)
+SLURP speaker overlap train/test: 136 (of 142 in test)
+SLURP speaker overlap calib/test: 132 (of 142 in test)
+SLURP speaker overlap train/dev: 134 (of 137 in dev)
+SLURP devices: headset 34662, far_field 37732
+SLURP clips per utterance: mean 4.38, median 4, min 1, max 116
+SLURP recording sessions per utterance (headset+far-field of one take = 1): mean 2.52, median 2, max 65
+SLURP headset clips with a far-field twin (same take): 30893 of 34662; far-field clips with no headset twin: 6839 of 37732
+SLURP clip duration s: mean 2.85, median 2.62, p95 5.21, max 23.36
+SLURP utterances with a repeated slot type: 539
+Timers clips: 2151 hours: 2.49 speakers: 95 clip s mean 4.17 max 14.04

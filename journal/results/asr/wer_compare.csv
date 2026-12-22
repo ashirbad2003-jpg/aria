@@ -1,0 +1,61 @@
+split,device,clip_set,model,n_clips,skipped_empty_ref,ref_words,wer,ci_lo,ci_hi,sub_rate,del_rate,ins_rate,p_value
+all,all,paired,large-v3,31265,0,199947,0.1394,0.136,0.1429,0.0893,0.0251,0.0251,
+all,all,paired,small.en,31265,0,199947,0.2087,0.2042,0.2131,0.1378,0.0298,0.0411,
+all,all,paired,large-v3 minus small.en,31265,0,199947,-0.0692,-0.0718,-0.0666,,,,0.0
+all,all,all_large,large-v3,72394,0,467269,0.1399,0.1375,0.1421,0.0899,0.0248,0.0253,
+all,far_field,paired,large-v3,16306,0,104773,0.1705,0.1659,0.1756,0.1126,0.0265,0.0314,
+all,far_field,paired,small.en,16306,0,104773,0.2673,0.2611,0.2735,0.1815,0.0293,0.0565,
+all,far_field,paired,large-v3 minus small.en,16306,0,104773,-0.0968,-0.1004,-0.0927,,,,0.0
+all,far_field,all_large,large-v3,37732,0,244625,0.1714,0.1683,0.1747,0.1133,0.026,0.0321,
+all,headset,paired,large-v3,14959,0,95174,0.1051,0.1019,0.1087,0.0636,0.0235,0.0181,
+all,headset,paired,small.en,14959,0,95174,0.1441,0.1402,0.1482,0.0896,0.0304,0.0242,
+all,headset,paired,large-v3 minus small.en,14959,0,95174,-0.0389,-0.0415,-0.0363,,,,0.0
+all,headset,all_large,large-v3,34662,0,222644,0.1053,0.103,0.1076,0.0641,0.0234,0.0178,
+calib,all,paired,large-v3,4072,0,26337,0.1423,0.1325,0.1522,0.0922,0.026,0.0241,
+calib,all,paired,small.en,4072,0,26337,0.2165,0.2028,0.2296,0.1445,0.0313,0.0407,
+calib,all,paired,large-v3 minus small.en,4072,0,26337,-0.0742,-0.0818,-0.0666,,,,0.0
+calib,all,all_large,large-v3,10133,0,66263,0.1406,0.1342,0.1473,0.09,0.0254,0.0252,
+calib,far_field,paired,large-v3,2140,0,13871,0.173,0.1602,0.1855,0.1161,0.0275,0.0293,
+calib,far_field,paired,small.en,2140,0,13871,0.2757,0.2577,0.2926,0.1914,0.0301,0.0541,
+calib,far_field,paired,large-v3 minus small.en,2140,0,13871,-0.1027,-0.1129,-0.0908,,,,0.0
+calib,far_field,all_large,large-v3,5292,0,34681,0.1706,0.1626,0.1789,0.1132,0.0264,0.0311,
+calib,headset,paired,large-v3,1932,0,12466,0.1083,0.0995,0.1177,0.0656,0.0244,0.0183,
+calib,headset,paired,small.en,1932,0,12466,0.1507,0.1386,0.1629,0.0923,0.0326,0.0258,
+calib,headset,paired,large-v3 minus small.en,1932,0,12466,-0.0424,-0.0501,-0.0355,,,,0.0
+calib,headset,all_large,large-v3,4841,0,31582,0.1076,0.1014,0.114,0.0645,0.0243,0.0188,
+dev,all,paired,large-v3,2041,0,13568,0.1307,0.1181,0.1456,0.0841,0.0211,0.0255,
+dev,all,paired,small.en,2041,0,13568,0.2073,0.1899,0.2247,0.1361,0.0265,0.0447,
+dev,all,paired,large-v3 minus small.en,2041,0,13568,-0.0767,-0.0878,-0.0655,,,,0.0
+dev,all,all_large,large-v3,8690,0,56820,0.1351,0.1289,0.1414,0.0883,0.0234,0.0234,
+dev,far_field,paired,large-v3,1064,0,7185,0.1621,0.145,0.1807,0.1087,0.0223,0.0312,
+dev,far_field,paired,small.en,1064,0,7185,0.2628,0.2407,0.2882,0.1776,0.0259,0.0593,
+dev,far_field,paired,large-v3 minus small.en,1064,0,7185,-0.1006,-0.1163,-0.0849,,,,0.0
+dev,far_field,all_large,large-v3,4517,0,29839,0.1645,0.1561,0.1728,0.1101,0.0248,0.0297,
+dev,headset,paired,large-v3,977,0,6383,0.0953,0.0823,0.11,0.0564,0.0197,0.0191,
+dev,headset,paired,small.en,977,0,6383,0.1449,0.1299,0.1619,0.0895,0.0271,0.0284,
+dev,headset,paired,large-v3 minus small.en,977,0,6383,-0.0497,-0.0603,-0.0393,,,,0.0
+dev,headset,all_large,large-v3,4173,0,26981,0.1026,0.0964,0.1089,0.0643,0.0219,0.0164,
+test,all,paired,large-v3,13078,0,83354,0.139,0.133,0.1449,0.0886,0.025,0.0253,
+test,all,paired,small.en,13078,0,83354,0.2088,0.2015,0.2156,0.1374,0.0298,0.0416,
+test,all,paired,large-v3 minus small.en,13078,0,83354,-0.0698,-0.0744,-0.0657,,,,0.0
+test,all,all_large,large-v3,13078,0,83354,0.139,0.133,0.1449,0.0886,0.025,0.0253,
+test,far_field,paired,large-v3,6797,0,43424,0.1704,0.1627,0.1779,0.1119,0.0263,0.0322,
+test,far_field,paired,small.en,6797,0,43424,0.2688,0.2591,0.2788,0.1815,0.0292,0.0581,
+test,far_field,paired,large-v3 minus small.en,6797,0,43424,-0.0984,-0.1049,-0.0921,,,,0.0
+test,far_field,all_large,large-v3,6797,0,43424,0.1704,0.1627,0.1779,0.1119,0.0263,0.0322,
+test,headset,paired,large-v3,6281,0,39930,0.1048,0.099,0.1108,0.0633,0.0236,0.0178,
+test,headset,paired,small.en,6281,0,39930,0.1435,0.1373,0.1498,0.0895,0.0304,0.0236,
+test,headset,paired,large-v3 minus small.en,6281,0,39930,-0.0387,-0.0427,-0.0348,,,,0.0
+test,headset,all_large,large-v3,6281,0,39930,0.1048,0.099,0.1108,0.0633,0.0236,0.0178,
+train,all,paired,large-v3,12074,0,76688,0.1404,0.1348,0.1465,0.0899,0.0255,0.025,
+train,all,paired,small.en,12074,0,76688,0.206,0.1985,0.213,0.1361,0.0299,0.04,
+train,all,paired,large-v3 minus small.en,12074,0,76688,-0.0656,-0.0698,-0.0613,,,,0.0
+train,all,all_large,large-v3,40493,0,260832,0.1411,0.1374,0.1441,0.0905,0.0248,0.0257,
+train,far_field,paired,large-v3,6305,0,40293,0.1713,0.1638,0.1791,0.1129,0.0271,0.0314,
+train,far_field,paired,small.en,6305,0,40293,0.2636,0.2549,0.2724,0.1788,0.0297,0.055,
+train,far_field,paired,large-v3 minus small.en,6305,0,40293,-0.0922,-0.0987,-0.0859,,,,0.0
+train,far_field,all_large,large-v3,21126,0,136681,0.1733,0.169,0.1776,0.1144,0.0261,0.0328,
+train,headset,paired,large-v3,5769,0,36395,0.1062,0.1008,0.1116,0.0644,0.0237,0.0181,
+train,headset,paired,small.en,5769,0,36395,0.1424,0.1362,0.1491,0.0888,0.0302,0.0234,
+train,headset,paired,large-v3 minus small.en,5769,0,36395,-0.0361,-0.0399,-0.0324,,,,0.0
+train,headset,all_large,large-v3,19367,0,124151,0.1056,0.1027,0.1085,0.0643,0.0234,0.0178,

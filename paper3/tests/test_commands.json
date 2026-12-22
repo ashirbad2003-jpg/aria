@@ -1,0 +1,243 @@
+[
+  {
+    "text": "show employees in finance",
+    "expected_intents": [
+      "filter_employees"
+    ],
+    "expected_execution": {
+      "filter_employees.rows": 12
+    },
+    "expect_no_parse": false
+  },
+  {
+    "text": "filter employees in marketing",
+    "expected_intents": [
+      "filter_employees"
+    ],
+    "expected_execution": {
+      "filter_employees.rows": 5
+    },
+    "expect_no_parse": false
+  },
+  {
+    "text": "filter employees in pune",
+    "expected_intents": [
+      "filter_employees"
+    ],
+    "expected_execution": {
+      "filter_employees.rows": 13
+    },
+    "expect_no_parse": false
+  },
+  {
+    "text": "show employees in finance who joined after 2020",
+    "expected_intents": [
+      "filter_employees"
+    ],
+    "expected_execution": {
+      "filter_employees.rows": 4
+    },
+    "expect_no_parse": false
+  },
+  {
+    "text": "summarize the data",
+    "expected_intents": [
+      "summarize_data"
+    ],
+    "expected_execution": {
+      "summarize_data.rows": 60
+    },
+    "expect_no_parse": false
+  },
+  {
+    "text": "compute average salary",
+    "expected_intents": [
+      "compute_metric"
+    ],
+    "expected_execution": {
+      "compute_metric.value": 1450166
+    },
+    "expect_no_parse": false
+  },
+  {
+    "text": "compute average performance",
+    "expected_intents": [
+      "compute_metric"
+    ],
+    "expected_execution": {
+      "compute_metric.value": 3.74
+    },
+    "expect_no_parse": false
+  },
+  {
+    "text": "count employees",
+    "expected_intents": [
+      "compute_metric"
+    ],
+    "expected_execution": {
+      "compute_metric.value": 60
+    },
+    "expect_no_parse": false
+  },
+  {
+    "text": "rank top 3 employees by performance",
+    "expected_intents": [
+      "rank_employees"
+    ],
+    "expected_execution": {
+      "rank_employees.names": [
+        "Ruchi Saxena",
+        "Naveen Pillai",
+        "Yash Saxena"
+      ]
+    },
+    "expect_no_parse": false
+  },
+  {
+    "text": "rank bottom 3 employees by attendance",
+    "expected_intents": [
+      "rank_employees"
+    ],
+    "expected_execution": {
+      "rank_employees.names": [
+        "Varun Iyer",
+        "Meera Singh",
+        "Divya Pillai"
+      ]
+    },
+    "expect_no_parse": false
+  },
+  {
+    "text": "compare departments by salary",
+    "expected_intents": [
+      "compare_groups"
+    ],
+    "expected_execution": {
+      "compare_groups.groups": 6
+    },
+    "expect_no_parse": false
+  },
+  {
+    "text": "export the data",
+    "expected_intents": [
+      "export_data"
+    ],
+    "expected_execution": {
+      "export_data.rows_exported": 60
+    },
+    "expect_no_parse": false
+  },
+  {
+    "text": "generate a report",
+    "expected_intents": [
+      "generate_report"
+    ],
+    "expected_execution": {
+      "generate_report.rows_covered": 60
+    },
+    "expect_no_parse": false
+  },
+  {
+    "text": "import the records",
+    "expected_intents": [
+      "load_data"
+    ],
+    "expected_execution": {
+      "load_data.rows": 60
+    },
+    "expect_no_parse": false
+  },
+  {
+    "text": "filter finance and generate report",
+    "expected_intents": [
+      "filter_employees",
+      "generate_report"
+    ],
+    "expected_execution": {
+      "filter_employees.rows": 12,
+      "generate_report.rows_covered": 12
+    },
+    "expect_no_parse": false
+  },
+  {
+    "text": "filter sales and export it",
+    "expected_intents": [
+      "filter_employees",
+      "export_data"
+    ],
+    "expected_execution": {
+      "filter_employees.rows": 11,
+      "export_data.rows_exported": 11
+    },
+    "expect_no_parse": false
+  },
+  {
+    "text": "filter hr and summarize",
+    "expected_intents": [
+      "filter_employees",
+      "summarize_data"
+    ],
+    "expected_execution": {
+      "filter_employees.rows": 8,
+      "summarize_data.rows": 8
+    },
+    "expect_no_parse": false
+  },
+  {
+    "text": "filter operations and rank top 2",
+    "expected_intents": [
+      "filter_employees",
+      "rank_employees"
+    ],
+    "expected_execution": {
+      "filter_employees.rows": 14,
+      "rank_employees.rows": 2
+    },
+    "expect_no_parse": false
+  },
+  {
+    "text": "load data then filter hr then summarize",
+    "expected_intents": [
+      "load_data",
+      "filter_employees",
+      "summarize_data"
+    ],
+    "expected_execution": {
+      "filter_employees.rows": 8,
+      "summarize_data.rows": 8
+    },
+    "expect_no_parse": false
+  },
+  {
+    "text": "filter marketing and generate a report and export it",
+    "expected_intents": [
+      "filter_employees",
+      "generate_report",
+      "export_data"
+    ],
+    "expected_execution": {
+      "filter_employees.rows": 5,
+      "generate_report.rows_covered": 5,
+      "export_data.rows_exported": 5
+    },
+    "expect_no_parse": false
+  },
+  {
+    "text": "asdkj qmwe zzxcv",
+    "expected_intents": [],
+    "expected_execution": {},
+    "expect_no_parse": true
+  },
+  {
+    "text": "hello how are you today",
+    "expected_intents": [],
+    "expected_execution": {},
+    "expect_no_parse": true
+  },
+  {
+    "text": "could you possibly go through the records and figure out who might be worth promoting",
+    "expected_intents": [],
+    "expected_execution": {},
+    "expect_no_parse": true
+  }
+]

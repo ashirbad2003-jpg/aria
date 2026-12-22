@@ -1,0 +1,1033 @@
+{
+ "note": "6 real SLURP test clips from the Tier B sample, chosen by rule with seed 42 (one random clip per category, categories in a fixed order, no clip reused). Router R2 at the calibration risk tau (c_sf = 5); LLM = the dev-chosen qwen2.5:7b-instruct, prompt v3. latency_model_s = laptop mean stage times (results/latency.csv, results/tierb/latency_dev_v3.csv), not a per-clip measurement.",
+ "date": "2026-09-29T23:17:38",
+ "traces": [
+  {
+   "category": "tier_a_success",
+   "id": "audio-1492784702-headset",
+   "device": "headset",
+   "scenario": "news",
+   "gold": {
+    "text": "what are the top stories on cnn",
+    "intent": "news_query",
+    "slots": [
+     [
+      "media_type",
+      "cnn"
+     ]
+    ]
+   },
+   "asr": {
+    "text": "What are the top stories on CNN?",
+    "words": [
+     {
+      "w": "What",
+      "p": 0.938982,
+      "t0": 0.0,
+      "t1": 0.4
+     },
+     {
+      "w": "are",
+      "p": 0.98377,
+      "t0": 0.4,
+      "t1": 0.6
+     },
+     {
+      "w": "the",
+      "p": 0.980837,
+      "t0": 0.6,
+      "t1": 0.72
+     },
+     {
+      "w": "top",
+      "p": 0.961958,
+      "t0": 0.72,
+      "t1": 0.94
+     },
+     {
+      "w": "stories",
+      "p": 0.993036,
+      "t0": 0.94,
+      "t1": 1.46
+     },
+     {
+      "w": "on",
+      "p": 0.964118,
+      "t0": 1.46,
+      "t1": 1.76
+     },
+     {
+      "w": "CNN?",
+      "p": 0.999599,
+      "t0": 1.76,
+      "t1": 2.12
+     }
+    ],
+    "avg_lp": -0.273,
+    "min_lp": -0.063,
+    "p_ns": 0.0004,
+    "dur_s": 2.56
+   },
+   "tier_a": {
+    "tokens": [
+     "what",
+     "are",
+     "the",
+     "top",
+     "stories",
+     "on",
+     "cnn"
+    ],
+    "roles": [
+     "TRIG",
+     "TRIG",
+     "TRIG",
+     "TRIG",
+     "TRIG",
+     "TRIG",
+     "ARG"
+    ],
+    "intent": "news_query",
+    "slots": [
+     [
+      "media_type",
+      "cnn"
+     ]
+    ],
+    "missing": [],
+    "y_intent": 1,
+    "y_exec": 1
+   },
+   "features": {
+    "cov": 0.8571,
+    "n_conj": 0.0,
+    "anaph": 0.0,
+    "len": 0.35,
+    "u": 0.0,
+    "avg_lp": -0.273,
+    "min_lp": -0.063,
+    "p_ns": 0.0004,
+    "a_TRIG": -0.06295896928668158,
+    "a_ARG": -0.0004010804220001847,
+    "a_FUNC": 0.0
+   },
+   "extras": {
+    "speak_rate": 2.734375,
+    "mean_word_dur": 0.3028571428571429
+   },
+   "router": {
+    "model": "R2",
+    "raw": 0.811791073621557,
+    "s": 0.7835051546391752,
+    "risk_class": "read",
+    "tau": 0.7,
+    "c_sf": 5.0,
+    "tier": "A",
+    "logit_contributions": {
+     "cov": 1.1793,
+     "n_conj": -0.0039,
+     "anaph": 0.0191,
+     "len": -0.0101,
+     "u": 0.0,
+     "avg_lp": 0.221,
+     "min_lp": -0.5423,
+     "p_ns": 0.0317,
+     "a_TRIG": 0.385,
+     "a_ARG": -0.0414,
+     "a_FUNC": 0.5055
+    },
+    "bias": -0.28218723550652963,
+    "r3_s_5seed_mean": 0.8753133416175842
+   },
+   "tier_b": {
+    "model": "qwen2.5:7b-instruct",
+    "answer": {
+     "type": "PLAN",
+     "intent": "news_query",
+     "slots": {
+      "news_topic": "top stories",
+      "place_name": "CNN"
+     },
+     "question": null
+    },
+    "y_exec": 0,
+    "used": false
+   },
+   "outcome": {
+    "executed_plan": {
+     "intent": "news_query",
+     "slots": [
+      [
+       "media_type",
+       "cnn"
+      ]
+     ]
+    },
+    "y_exec": 1,
+    "note": ""
+   },
+   "latency_model_s": 1.804
+  },
+  {
+   "category": "tier_a_success",
+   "id": "audio-1495733337",
+   "device": "far_field",
+   "scenario": "iot",
+   "gold": {
+    "text": "turn down lights",
+    "intent": "iot_hue_lightdim",
+    "slots": []
+   },
+   "asr": {
+    "text": "Turn down lights",
+    "words": [
+     {
+      "w": "Turn",
+      "p": 0.398867,
+      "t0": 0.0,
+      "t1": 0.54
+     },
+     {
+      "w": "down",
+      "p": 0.954541,
+      "t0": 0.54,
+      "t1": 0.8
+     },
+     {
+      "w": "lights",
+      "p": 0.918551,
+      "t0": 0.8,
+      "t1": 1.28
+     }
+    ],
+    "avg_lp": -0.2142,
+    "min_lp": -0.9191,
+    "p_ns": 0.0074,
+    "dur_s": 2.048
+   },
+   "tier_a": {
+    "tokens": [
+     "turn",
+     "down",
+     "lights"
+    ],
+    "roles": [
+     "TRIG",
+     "TRIG",
+     "TRIG"
+    ],
+    "intent": "iot_hue_lightdim",
+    "slots": [],
+    "missing": [],
+    "y_intent": 1,
+    "y_exec": 1
+   },
+   "features": {
+    "cov": 1.0,
+    "n_conj": 0.0,
+    "anaph": 0.0,
+    "len": 0.15,
+    "u": 0.0,
+    "avg_lp": -0.2142,
+    "min_lp": -0.9191,
+    "p_ns": 0.0074,
+    "a_TRIG": -0.9191272509935112,
+    "a_ARG": 0.0,
+    "a_FUNC": 0.0
+   },
+   "extras": {
+    "speak_rate": 1.46484375,
+    "mean_word_dur": 0.4266666666666667
+   },
+   "router": {
+    "model": "R2",
+    "raw": 0.8875839884483536,
+    "s": 0.9047619047619048,
+    "risk_class": "write",
+    "tau": 0.9,
+    "c_sf": 5.0,
+    "tier": "A",
+    "logit_contributions": {
+     "cov": 1.767,
+     "n_conj": -0.0039,
+     "anaph": 0.0191,
+     "len": 0.0691,
+     "u": 0.0,
+     "avg_lp": 0.2859,
+     "min_lp": -0.008,
+     "p_ns": 0.0276,
+     "a_TRIG": -0.2724,
+     "a_ARG": -0.0415,
+     "a_FUNC": 0.5055
+    },
+    "bias": -0.28218723550652963,
+    "r3_s_5seed_mean": 0.8342335462570191
+   },
+   "tier_b": {
+    "model": "qwen2.5:7b-instruct",
+    "answer": {
+     "type": "PLAN",
+     "intent": "iot_hue_lightdim",
+     "slots": {
+      "change_amount": "down"
+     },
+     "question": null
+    },
+    "y_exec": 0,
+    "used": false
+   },
+   "outcome": {
+    "executed_plan": {
+     "intent": "iot_hue_lightdim",
+     "slots": []
+    },
+    "y_exec": 1,
+    "note": ""
+   },
+   "latency_model_s": 1.804
+  },
+  {
+   "category": "clarify",
+   "id": "audio--1504194231",
+   "device": "far_field",
+   "scenario": "audio",
+   "gold": {
+    "text": "where is volume setting",
+    "intent": "audio_volume_other",
+    "slots": []
+   },
+   "asr": {
+    "text": "Where is volume setting?",
+    "words": [
+     {
+      "w": "Where",
+      "p": 0.604792,
+      "t0": 0.0,
+      "t1": 0.58
+     },
+     {
+      "w": "is",
+      "p": 0.943287,
+      "t0": 0.58,
+      "t1": 0.82
+     },
+     {
+      "w": "volume",
+      "p": 0.880288,
+      "t0": 0.82,
+      "t1": 1.2
+     },
+     {
+      "w": "setting?",
+      "p": 0.566244,
+      "t0": 1.2,
+      "t1": 1.6
+     }
+    ],
+    "avg_lp": -0.3647,
+    "min_lp": -0.5687,
+    "p_ns": 0.0429,
+    "dur_s": 1.984
+   },
+   "tier_a": {
+    "tokens": [
+     "where",
+     "is",
+     "volume",
+     "setting"
+    ],
+    "roles": [
+     "FUNC",
+     "FUNC",
+     "TRIG",
+     "FUNC"
+    ],
+    "intent": "audio_volume_up",
+    "slots": [],
+    "missing": [],
+    "y_intent": 0,
+    "y_exec": 0
+   },
+   "features": {
+    "cov": 0.25,
+    "n_conj": 0.0,
+    "anaph": 0.0,
+    "len": 0.2,
+    "u": 0.0,
+    "avg_lp": -0.3647,
+    "min_lp": -0.5687,
+    "p_ns": 0.0429,
+    "a_TRIG": -0.12750615232464965,
+    "a_ARG": 0.0,
+    "a_FUNC": -0.5687301982675217
+   },
+   "extras": {
+    "speak_rate": 2.0161290322580645,
+    "mean_word_dur": 0.4
+   },
+   "router": {
+    "model": "R2",
+    "raw": 0.2046160183701361,
+    "s": 0.18045112781954886,
+    "risk_class": "write",
+    "tau": 0.9,
+    "c_sf": 5.0,
+    "tier": "B",
+    "logit_contributions": {
+     "cov": -1.3178,
+     "n_conj": -0.0039,
+     "anaph": 0.0191,
+     "len": 0.0493,
+     "u": 0.0,
+     "avg_lp": 0.1199,
+     "min_lp": -0.2267,
+     "p_ns": 0.0068,
+     "a_TRIG": 0.3355,
+     "a_ARG": -0.0415,
+     "a_FUNC": -0.0161
+    },
+    "bias": -0.28218723550652963,
+    "r3_s_5seed_mean": 0.08709734082221984
+   },
+   "tier_b": {
+    "model": "qwen2.5:7b-instruct",
+    "answer": {
+     "type": "CLARIFY",
+     "intent": null,
+     "slots": null,
+     "question": "Are you asking where the volume setting is on your device or where to find it?"
+    },
+    "y_exec": 0,
+    "used": true
+   },
+   "outcome": {
+    "executed_plan": null,
+    "y_exec": 0,
+    "note": "CLARIFY/REFUSE = not executed"
+   },
+   "latency_model_s": 8.726
+  },
+  {
+   "category": "tier_b_recovery",
+   "id": "audio-1492783782",
+   "device": "far_field",
+   "scenario": "qa",
+   "gold": {
+    "text": "if a pencil cost four dollars and a book ten dollars cost how much i should pay if i buy two pencil and three book",
+    "intent": "qa_maths",
+    "slots": []
+   },
+   "asr": {
+    "text": "If a pencil costs $4 and a book costs $10, how much are you paying if I buy two pencils and three books?",
+    "words": [
+     {
+      "w": "If",
+      "p": 0.713938,
+      "t0": 0.0,
+      "t1": 0.8
+     },
+     {
+      "w": "a",
+      "p": 0.82894,
+      "t0": 0.8,
+      "t1": 0.96
+     },
+     {
+      "w": "pencil",
+      "p": 0.995131,
+      "t0": 0.96,
+      "t1": 1.38
+     },
+     {
+      "w": "costs",
+      "p": 0.785593,
+      "t0": 1.38,
+      "t1": 1.98
+     },
+     {
+      "w": "$4",
+      "p": 0.720462,
+      "t0": 1.98,
+      "t1": 2.6
+     },
+     {
+      "w": "and",
+      "p": 0.795043,
+      "t0": 2.6,
+      "t1": 3.36
+     },
+     {
+      "w": "a",
+      "p": 0.225782,
+      "t0": 3.36,
+      "t1": 3.64
+     },
+     {
+      "w": "book",
+      "p": 0.895666,
+      "t0": 3.64,
+      "t1": 3.64
+     },
+     {
+      "w": "costs",
+      "p": 0.899845,
+      "t0": 3.64,
+      "t1": 4.0
+     },
+     {
+      "w": "$10,",
+      "p": 0.990357,
+      "t0": 4.0,
+      "t1": 4.58
+     },
+     {
+      "w": "how",
+      "p": 0.986496,
+      "t0": 5.2,
+      "t1": 5.38
+     },
+     {
+      "w": "much",
+      "p": 0.997811,
+      "t0": 5.38,
+      "t1": 5.56
+     },
+     {
+      "w": "are",
+      "p": 0.260603,
+      "t0": 5.56,
+      "t1": 5.7
+     },
+     {
+      "w": "you",
+      "p": 0.938464,
+      "t0": 5.7,
+      "t1": 5.82
+     },
+     {
+      "w": "paying",
+      "p": 0.888547,
+      "t0": 5.82,
+      "t1": 6.04
+     },
+     {
+      "w": "if",
+      "p": 0.954413,
+      "t0": 6.04,
+      "t1": 6.28
+     },
+     {
+      "w": "I",
+      "p": 0.956165,
+      "t0": 6.28,
+      "t1": 6.34
+     },
+     {
+      "w": "buy",
+      "p": 0.991698,
+      "t0": 6.34,
+      "t1": 6.54
+     },
+     {
+      "w": "two",
+      "p": 0.626396,
+      "t0": 6.54,
+      "t1": 6.78
+     },
+     {
+      "w": "pencils",
+      "p": 0.972393,
+      "t0": 6.78,
+      "t1": 7.62
+     },
+     {
+      "w": "and",
+      "p": 0.988535,
+      "t0": 7.62,
+      "t1": 7.82
+     },
+     {
+      "w": "three",
+      "p": 0.956949,
+      "t0": 7.82,
+      "t1": 8.14
+     },
+     {
+      "w": "books?",
+      "p": 0.997092,
+      "t0": 8.14,
+      "t1": 8.44
+     }
+    ],
+    "avg_lp": -0.2783,
+    "min_lp": -1.4882,
+    "p_ns": 0.0447,
+    "dur_s": 9.087
+   },
+   "tier_a": {
+    "tokens": [
+     "if",
+     "a",
+     "pencil",
+     "costs",
+     "4",
+     "dollars",
+     "and",
+     "a",
+     "book",
+     "costs",
+     "10",
+     "dollars",
+     "how",
+     "much",
+     "are",
+     "you",
+     "paying",
+     "if",
+     "i",
+     "buy",
+     "2",
+     "pencils",
+     "and",
+     "3",
+     "books"
+    ],
+    "roles": [
+     "FUNC",
+     "TRIG",
+     "FUNC",
+     "FUNC",
+     "FUNC",
+     "FUNC",
+     "FUNC",
+     "TRIG",
+     "TRIG",
+     "FUNC",
+     "FUNC",
+     "FUNC",
+     "FUNC",
+     "FUNC",
+     "FUNC",
+     "TRIG",
+     "FUNC",
+     "FUNC",
+     "TRIG",
+     "TRIG",
+     "FUNC",
+     "FUNC",
+     "FUNC",
+     "FUNC",
+     "TRIG"
+    ],
+    "intent": "transport_ticket",
+    "slots": [],
+    "missing": [],
+    "y_intent": 0,
+    "y_exec": 0
+   },
+   "features": {
+    "cov": 0.28,
+    "n_conj": 2.0,
+    "anaph": 0.0,
+    "len": 1.25,
+    "u": 0.0,
+    "avg_lp": -0.2783,
+    "min_lp": -1.4882,
+    "p_ns": 0.0447,
+    "a_TRIG": -1.4881853470074398,
+    "a_ARG": 0.0,
+    "a_FUNC": -1.3447571024620284
+   },
+   "extras": {
+    "speak_rate": 2.5310883679982394,
+    "mean_word_dur": 0.33999999999999997
+   },
+   "router": {
+    "model": "R2",
+    "raw": 0.06832977727425714,
+    "s": 0.12354312354312354,
+    "risk_class": "write",
+    "tau": 0.9,
+    "c_sf": 5.0,
+    "tier": "B",
+    "logit_contributions": {
+     "cov": -1.1944,
+     "n_conj": 0.1222,
+     "anaph": 0.0191,
+     "len": -0.3669,
+     "u": 0.0,
+     "avg_lp": 0.2152,
+     "min_lp": 0.3472,
+     "p_ns": 0.0058,
+     "a_TRIG": -0.7093,
+     "a_ARG": -0.0415,
+     "a_FUNC": -0.7278
+    },
+    "bias": -0.28218723550652963,
+    "r3_s_5seed_mean": 0.044881508499383924
+   },
+   "tier_b": {
+    "model": "qwen2.5:7b-instruct",
+    "answer": {
+     "type": "PLAN",
+     "intent": "qa_maths",
+     "slots": {},
+     "question": null
+    },
+    "y_exec": 1,
+    "used": true
+   },
+   "outcome": {
+    "executed_plan": {
+     "intent": "qa_maths",
+     "slots": {}
+    },
+    "y_exec": 1,
+    "note": ""
+   },
+   "latency_model_s": 8.726
+  },
+  {
+   "category": "silent_failure_caught_intent_right",
+   "id": "audio-1495732964",
+   "device": "far_field",
+   "scenario": "play",
+   "gold": {
+    "text": "hey google play some jazz music for me",
+    "intent": "play_music",
+    "slots": [
+     [
+      "music_genre",
+      "jazz"
+     ]
+    ]
+   },
+   "asr": {
+    "text": "Hey Google, play some jazz music for me.",
+    "words": [
+     {
+      "w": "Hey",
+      "p": 0.710022,
+      "t0": 0.0,
+      "t1": 0.72
+     },
+     {
+      "w": "Google,",
+      "p": 0.837606,
+      "t0": 0.72,
+      "t1": 1.02
+     },
+     {
+      "w": "play",
+      "p": 0.9645,
+      "t0": 1.24,
+      "t1": 1.32
+     },
+     {
+      "w": "some",
+      "p": 0.996572,
+      "t0": 1.32,
+      "t1": 1.52
+     },
+     {
+      "w": "jazz",
+      "p": 0.970879,
+      "t0": 1.52,
+      "t1": 1.74
+     },
+     {
+      "w": "music",
+      "p": 0.998107,
+      "t0": 1.74,
+      "t1": 2.04
+     },
+     {
+      "w": "for",
+      "p": 0.992839,
+      "t0": 2.04,
+      "t1": 2.28
+     },
+     {
+      "w": "me.",
+      "p": 0.99961,
+      "t0": 2.28,
+      "t1": 2.54
+     }
+    ],
+    "avg_lp": -0.3835,
+    "min_lp": -0.3425,
+    "p_ns": 0.0113,
+    "dur_s": 3.84
+   },
+   "tier_a": {
+    "tokens": [
+     "hey",
+     "google",
+     "play",
+     "some",
+     "jazz",
+     "music",
+     "for",
+     "me"
+    ],
+    "roles": [
+     "TRIG",
+     "ARG",
+     "ARG",
+     "TRIG",
+     "ARG",
+     "TRIG",
+     "FUNC",
+     "FUNC"
+    ],
+    "intent": "play_music",
+    "slots": [
+     [
+      "playlist_name",
+      "google play"
+     ],
+     [
+      "music_genre",
+      "jazz"
+     ]
+    ],
+    "missing": [],
+    "y_intent": 1,
+    "y_exec": 0
+   },
+   "features": {
+    "cov": 0.375,
+    "n_conj": 0.0,
+    "anaph": 0.0,
+    "len": 0.4,
+    "u": 0.0,
+    "avg_lp": -0.3835,
+    "min_lp": -0.3425,
+    "p_ns": 0.0113,
+    "a_TRIG": -0.3424593235113365,
+    "a_ARG": -0.17720745612768424,
+    "a_FUNC": -0.007186763026867744
+   },
+   "extras": {
+    "speak_rate": 2.0833333333333335,
+    "mean_word_dur": 0.29000000000000004
+   },
+   "router": {
+    "model": "R2",
+    "raw": 0.339940755236991,
+    "s": 0.2765273311897106,
+    "risk_class": "write",
+    "tau": 0.9,
+    "c_sf": 5.0,
+    "tier": "B",
+    "logit_contributions": {
+     "cov": -0.8037,
+     "n_conj": -0.0039,
+     "anaph": 0.0191,
+     "len": -0.03,
+     "u": 0.0,
+     "avg_lp": 0.0991,
+     "min_lp": -0.3679,
+     "p_ns": 0.0253,
+     "a_TRIG": 0.1704,
+     "a_ARG": 0.0112,
+     "a_FUNC": 0.4989
+    },
+    "bias": -0.28218723550652963,
+    "r3_s_5seed_mean": 0.24064653515815734
+   },
+   "tier_b": {
+    "model": "qwen2.5:7b-instruct",
+    "answer": {
+     "type": "PLAN",
+     "intent": "play_music",
+     "slots": {
+      "music_genre": "jazz"
+     },
+     "question": null
+    },
+    "y_exec": 1,
+    "used": true
+   },
+   "outcome": {
+    "executed_plan": {
+     "intent": "play_music",
+     "slots": {
+      "music_genre": "jazz"
+     }
+    },
+    "y_exec": 1,
+    "note": ""
+   },
+   "latency_model_s": 8.726
+  },
+  {
+   "category": "silent_failure_caught_intent_wrong",
+   "id": "audio-1488557062",
+   "device": "far_field",
+   "scenario": "email",
+   "gold": {
+    "text": "is there anything new in my mailbox",
+    "intent": "email_query",
+    "slots": []
+   },
+   "asr": {
+    "text": "Is there anything we need in my metal box?",
+    "words": [
+     {
+      "w": "Is",
+      "p": 0.118733,
+      "t0": 0.0,
+      "t1": 0.6
+     },
+     {
+      "w": "there",
+      "p": 0.86728,
+      "t0": 0.6,
+      "t1": 0.72
+     },
+     {
+      "w": "anything",
+      "p": 0.991722,
+      "t0": 0.72,
+      "t1": 1.02
+     },
+     {
+      "w": "we",
+      "p": 0.201622,
+      "t0": 1.02,
+      "t1": 1.28
+     },
+     {
+      "w": "need",
+      "p": 0.956227,
+      "t0": 1.28,
+      "t1": 1.4
+     },
+     {
+      "w": "in",
+      "p": 0.732786,
+      "t0": 1.4,
+      "t1": 1.6
+     },
+     {
+      "w": "my",
+      "p": 0.87713,
+      "t0": 1.6,
+      "t1": 1.74
+     },
+     {
+      "w": "metal",
+      "p": 0.356707,
+      "t0": 1.74,
+      "t1": 2.0
+     },
+     {
+      "w": "box?",
+      "p": 0.950126,
+      "t0": 2.0,
+      "t1": 2.28
+     }
+    ],
+    "avg_lp": -0.6988,
+    "min_lp": -2.1309,
+    "p_ns": 0.0594,
+    "dur_s": 3.42
+   },
+   "tier_a": {
+    "tokens": [
+     "is",
+     "there",
+     "anything",
+     "we",
+     "need",
+     "in",
+     "my",
+     "metal",
+     "box"
+    ],
+    "roles": [
+     "TRIG",
+     "TRIG",
+     "TRIG",
+     "FUNC",
+     "FUNC",
+     "FUNC",
+     "TRIG",
+     "FUNC",
+     "FUNC"
+    ],
+    "intent": "calendar_query",
+    "slots": [],
+    "missing": [],
+    "y_intent": 0,
+    "y_exec": 0
+   },
+   "features": {
+    "cov": 0.4444,
+    "n_conj": 0.0,
+    "anaph": 0.0,
+    "len": 0.45,
+    "u": 0.0,
+    "avg_lp": -0.6988,
+    "min_lp": -2.1309,
+    "p_ns": 0.0594,
+    "a_TRIG": -2.1308780042101927,
+    "a_ARG": 0.0,
+    "a_FUNC": -1.6013606217547127
+   },
+   "extras": {
+    "speak_rate": 2.6315789473684212,
+    "mean_word_dur": 0.2533333333333333
+   },
+   "router": {
+    "model": "R2",
+    "raw": 0.07270685039469876,
+    "s": 0.12354312354312354,
+    "risk_class": "read",
+    "tau": 0.7,
+    "c_sf": 5.0,
+    "tier": "B",
+    "logit_contributions": {
+     "cov": -0.5182,
+     "n_conj": -0.0039,
+     "anaph": 0.0191,
+     "len": -0.0498,
+     "u": 0.0,
+     "avg_lp": -0.2488,
+     "min_lp": 0.7483,
+     "p_ns": -0.0028,
+     "a_TRIG": -1.2028,
+     "a_ARG": -0.0415,
+     "a_FUNC": -0.9631
+    },
+    "bias": -0.28218723550652963,
+    "r3_s_5seed_mean": 0.09284932613372802
+   },
+   "tier_b": {
+    "model": "qwen2.5:7b-instruct",
+    "answer": {
+     "type": "PLAN",
+     "intent": "lists_query",
+     "slots": {
+      "list_name": "metal box"
+     },
+     "question": null
+    },
+    "y_exec": 0,
+    "used": true
+   },
+   "outcome": {
+    "executed_plan": {
+     "intent": "lists_query",
+     "slots": {
+      "list_name": "metal box"
+     }
+    },
+    "y_exec": 0,
+    "note": ""
+   },
+   "latency_model_s": 8.726
+  }
+ ]
+}

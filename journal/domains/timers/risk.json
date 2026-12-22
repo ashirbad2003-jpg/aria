@@ -1,0 +1,9 @@
+{
+ "rule": "SetTimer/SetAlarm write; SimpleMath/UnitConversion read",
+ "classes": {
+  "SetAlarm": "write",
+  "SetTimer": "write",
+  "SimpleMath": "read",
+  "UnitConversion": "read"
+ }
+}

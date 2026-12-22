@@ -1,0 +1,85 @@
+model,metric,small_en,large_v3,delta
+R0,folds,5.0,5.0,0.0
+R0,auc_mean,0.8929,0.8805,-0.012400000000000078
+R0,auc_std,0.0125,0.0338,0.021299999999999996
+R0,brier_mean,0.0327,0.0411,0.008399999999999998
+R0,ece_mean,0.0094,0.0175,0.008100000000000001
+R0,silent_at_esc20_mean,0.0282,0.0276,-0.0005999999999999998
+R0 -> R1,folds,5.0,5.0,0.0
+R0 -> R1,auc_mean,0.0312,-0.0006,-0.0318
+R0 -> R1,auc_std,0.0184,0.0165,-0.001899999999999999
+R0 -> R1,brier_mean,,,
+R0 -> R1,ece_mean,,,
+R0 -> R1,silent_at_esc20_mean,,,
+R1,folds,5.0,5.0,0.0
+R1,auc_mean,0.9241,0.88,-0.04410000000000003
+R1,auc_std,0.0233,0.0473,0.024
+R1,brier_mean,0.0347,0.0473,0.0126
+R1,ece_mean,0.015,0.0193,0.004300000000000002
+R1,silent_at_esc20_mean,0.0212,0.0299,0.0087
+R1 -> R2,folds,5.0,5.0,0.0
+R1 -> R2,auc_mean,-0.0018,0.0107,0.012499999999999999
+R1 -> R2,auc_std,0.0035,0.0157,0.012199999999999999
+R1 -> R2,brier_mean,,,
+R1 -> R2,ece_mean,,,
+R1 -> R2,silent_at_esc20_mean,,,
+R1_intentlabel,folds,5.0,5.0,0.0
+R1_intentlabel,auc_mean,0.8357,0.6797,-0.15600000000000003
+R1_intentlabel,auc_std,0.0185,0.0493,0.030799999999999998
+R1_intentlabel,brier_mean,0.1182,0.1201,0.001899999999999999
+R1_intentlabel,ece_mean,0.1207,0.1206,-0.00010000000000000286
+R1_intentlabel,silent_at_esc20_mean,0.0334,0.0558,0.022400000000000003
+R1_intentlabel -> R1,folds,5.0,5.0,0.0
+R1_intentlabel -> R1,auc_mean,0.0885,0.2003,0.11180000000000001
+R1_intentlabel -> R1,auc_std,0.0321,0.0836,0.0515
+R1_intentlabel -> R1,brier_mean,,,
+R1_intentlabel -> R1,ece_mean,,,
+R1_intentlabel -> R1,silent_at_esc20_mean,,,
+R2,folds,5.0,5.0,0.0
+R2,auc_mean,0.9223,0.8907,-0.03159999999999996
+R2,auc_std,0.0222,0.0504,0.0282
+R2,brier_mean,0.0333,0.043,0.009699999999999993
+R2,ece_mean,0.016,0.0163,0.0002999999999999982
+R2,silent_at_esc20_mean,0.0208,0.0226,0.0017999999999999995
+R2 -> R3,folds,5.0,5.0,0.0
+R2 -> R3,auc_mean,0.0304,0.0587,0.028300000000000002
+R2 -> R3,auc_std,0.023,0.0284,0.005400000000000002
+R2 -> R3,brier_mean,,,
+R2 -> R3,ece_mean,,,
+R2 -> R3,silent_at_esc20_mean,,,
+R2 -> R3nolp,folds,5.0,5.0,0.0
+R2 -> R3nolp,auc_mean,0.0287,0.0367,0.008000000000000004
+R2 -> R3nolp,auc_std,0.0232,0.0219,-0.001299999999999999
+R2 -> R3nolp,brier_mean,,,
+R2 -> R3nolp,ece_mean,,,
+R2 -> R3nolp,silent_at_esc20_mean,,,
+R2_intentlabel,folds,5.0,5.0,0.0
+R2_intentlabel,auc_mean,0.7883,0.6727,-0.11560000000000004
+R2_intentlabel,auc_std,0.0245,0.0467,0.022199999999999998
+R2_intentlabel,brier_mean,0.1196,0.1199,0.0003000000000000086
+R2_intentlabel,ece_mean,0.1205,0.1204,-0.00010000000000000286
+R2_intentlabel,silent_at_esc20_mean,0.0457,0.0574,0.011700000000000002
+R2_intentlabel -> R2,folds,5.0,5.0,0.0
+R2_intentlabel -> R2,auc_mean,0.1341,0.218,0.0839
+R2_intentlabel -> R2,auc_std,0.0161,0.0865,0.07039999999999999
+R2_intentlabel -> R2,brier_mean,,,
+R2_intentlabel -> R2,ece_mean,,,
+R2_intentlabel -> R2,silent_at_esc20_mean,,,
+R3,folds,5.0,5.0,0.0
+R3,auc_mean,0.9527,0.9494,-0.0032999999999999696
+R3,auc_std,0.0091,0.0265,0.0174
+R3,brier_mean,0.034,0.0315,-0.0025000000000000022
+R3,ece_mean,0.0219,0.0193,-0.002599999999999998
+R3,silent_at_esc20_mean,0.0139,0.015,0.0011000000000000003
+R3nolp,folds,5.0,5.0,0.0
+R3nolp,auc_mean,0.9511,0.9274,-0.023699999999999943
+R3nolp,auc_std,0.0109,0.0297,0.0188
+R3nolp,brier_mean,0.0289,0.0304,0.0015000000000000013
+R3nolp,ece_mean,0.0183,0.0179,-0.00040000000000000105
+R3nolp,silent_at_esc20_mean,0.016,0.0188,0.0028000000000000004
+R3nolp -> R3,folds,5.0,5.0,0.0
+R3nolp -> R3,auc_mean,0.0017,0.022,0.0203
+R3nolp -> R3,auc_std,0.0053,0.0146,0.0093
+R3nolp -> R3,brier_mean,,,
+R3nolp -> R3,ece_mean,,,
+R3nolp -> R3,silent_at_esc20_mean,,,

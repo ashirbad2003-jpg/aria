@@ -1,0 +1,18 @@
+# Lab packages (torch with CUDA is installed separately by setup_lab.ps1). Versions = the ones tested on the laptop
+# on 2026-10-05 (fine-tune, inference and ASR scripts all passed their smoke tests with these).
+transformers==5.18.0
+peft==0.21.2
+accelerate==1.15.0
+safetensors==0.8.0
+tokenizers==0.23.2
+faster-whisper==1.2.1
+ctranslate2==4.8.2
+av==18.1.0
+numpy==2.4.6
+pandas==3.0.6
+pyarrow==25.0.1
+soundfile==0.14.0
+tqdm==4.70.1
+requests==2.34.2
+# GPU only (4-bit QLoRA); not installable/testable on the CPU laptop, so the newest release is used
+bitsandbytes

@@ -1,0 +1,7 @@
+corpus,model,prompt,n_dev_clips,correct_plan_rate,intent_correct_rate,plan_rate,refuse_rate,clarify_rate,invalid_rate,mean_latency_s_not_for_paper,prompt_chars,date
+slurp,qwen2.5:3b-instruct,v1,60,0.0167,0.2,0.25,0.1667,0.5333,0.05,7.04,9702,2026-09-26T19:36:47
+slurp,qwen2.5:3b-instruct,v2,60,0.0167,0.4167,0.7167,0.0333,0.05,0.2,6.31,11558,2026-09-26T19:43:08
+slurp,qwen2.5:7b-instruct,v1,60,0.0,0.0833,0.0833,0.5,0.4167,0.0,7.32,9702,2026-09-26T19:50:29
+slurp,qwen2.5:7b-instruct,v2,60,0.1333,0.5667,0.8333,0.0333,0.0167,0.1167,9.53,11558,2026-09-26T20:00:03
+slurp,qwen2.5:3b-instruct,v3,60,0.05,0.5167,0.9667,0.0167,0.0167,0.0,5.07,12202,2026-09-26T20:06:50
+slurp,qwen2.5:7b-instruct,v3,60,0.15,0.5333,0.9667,0.0167,0.0167,0.0,9.0,12202,2026-09-26T20:15:52

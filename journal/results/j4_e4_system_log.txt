@@ -1,0 +1,45 @@
+P3         test: no_parse 0, Tier A y_exec 0.3533, Tier B correct 0.1917, hw ['None'] | calib: no_parse 0, Tier B correct 0.2350
+P3+ft      test: no_parse 0, Tier A y_exec 0.3533, Tier B correct 0.4850, hw ['Tesla T4 x2'] | calib: no_parse 0, Tier B correct 0.4817
+P3+ft_A40  test: no_parse 0, Tier A y_exec 0.3533, Tier B correct 0.4767, hw ['None'] | calib: no_parse 0, Tier B correct 0.4800
+J          test: no_parse 3, Tier A y_exec 0.3883, Tier B correct 0.5467, hw ['Tesla T4 x2'] | calib: no_parse 5, Tier B correct 0.5367
+wrote D:\voice rag\aria_journal\results\J4E4\summary.csv (108 rows)
+wrote D:\voice rag\aria_journal\results\J4E4\comparisons.csv (188 rows)
+wrote D:\voice rag\aria_journal\results\J4E4\cost_curve.csv (168 rows)
+wrote D:\voice rag\aria_journal\results\J4E4\repro_check.csv (96 rows)
+repro check vs Paper 3 E4: 96/96 values match
+  P3         none tier_a_only tier_a_only esc 0.0  y_exec 0.3533 [0.3117, 0.3923]  wrong 0.6467  no_exec 0.0
+  P3         none tier_b_only tier_b_only esc 1.0  y_exec 0.1917 [0.1593, 0.226]  wrong 0.74  no_exec 0.0683
+  P3         none oracle      oracle      esc None  y_exec 0.4333 [0.391, 0.4739]  wrong None  no_exec None
+  P3         R2   system      global      esc 0.1267  y_exec 0.355 [0.3152, 0.3948]  wrong 0.6217  no_exec 0.0233
+  P3         R2   system      risk        esc 0.5817  y_exec 0.3033 [0.2644, 0.3418]  wrong 0.6483  no_exec 0.0483
+  P3         R2   brief       risk        esc 0.9567  y_exec 0.2 [0.1658, 0.2339]  wrong 0.735  no_exec 0.065
+  P3         R3   system      global      esc 0.5557  y_exec 0.323 [0.2872, 0.3599]  wrong 0.626  no_exec 0.051
+  P3         R3   system      risk        esc 0.58  y_exec 0.3063 [0.2677, 0.3447]  wrong 0.64  no_exec 0.0537
+  P3         R3   brief       risk        esc 0.9553  y_exec 0.206 [0.1727, 0.2397]  wrong 0.7257  no_exec 0.0683
+  P3+ft      none tier_a_only tier_a_only esc 0.0  y_exec 0.3533 [0.3117, 0.3923]  wrong 0.6467  no_exec 0.0
+  P3+ft      none tier_b_only tier_b_only esc 1.0  y_exec 0.485 [0.445, 0.5245]  wrong 0.5017  no_exec 0.0133
+  P3+ft      none oracle      oracle      esc None  y_exec 0.535 [0.4924, 0.575]  wrong None  no_exec None
+  P3+ft      R2   system      global      esc 1.0  y_exec 0.485 [0.445, 0.5245]  wrong 0.5017  no_exec 0.0133
+  P3+ft      R2   system      risk        esc 0.96  y_exec 0.4833 [0.4435, 0.5236]  wrong 0.5033  no_exec 0.0133
+  P3+ft      R2   brief       risk        esc 0.9567  y_exec 0.4833 [0.4435, 0.5236]  wrong 0.5033  no_exec 0.0133
+  P3+ft      R3   system      global      esc 0.981  y_exec 0.4837 [0.4438, 0.5227]  wrong 0.503  no_exec 0.0133
+  P3+ft      R3   system      risk        esc 0.9057  y_exec 0.4813 [0.4414, 0.5215]  wrong 0.507  no_exec 0.0117
+  P3+ft      R3   brief       risk        esc 0.9553  y_exec 0.4823 [0.4418, 0.5228]  wrong 0.5047  no_exec 0.013
+  P3+ft_A40  none tier_a_only tier_a_only esc 0.0  y_exec 0.3533 [0.3117, 0.3923]  wrong 0.6467  no_exec 0.0
+  P3+ft_A40  none tier_b_only tier_b_only esc 1.0  y_exec 0.4767 [0.4351, 0.5165]  wrong 0.51  no_exec 0.0133
+  P3+ft_A40  none oracle      oracle      esc None  y_exec 0.5267 [0.4817, 0.5669]  wrong None  no_exec None
+  P3+ft_A40  R2   system      global      esc 1.0  y_exec 0.4767 [0.4351, 0.5165]  wrong 0.51  no_exec 0.0133
+  P3+ft_A40  R2   system      risk        esc 0.96  y_exec 0.475 [0.4334, 0.5144]  wrong 0.5117  no_exec 0.0133
+  P3+ft_A40  R2   brief       risk        esc 0.9567  y_exec 0.475 [0.4334, 0.5144]  wrong 0.5117  no_exec 0.0133
+  P3+ft_A40  R3   system      global      esc 0.981  y_exec 0.4753 [0.4354, 0.5142]  wrong 0.5113  no_exec 0.0133
+  P3+ft_A40  R3   system      risk        esc 0.9057  y_exec 0.473 [0.4325, 0.5127]  wrong 0.5153  no_exec 0.0117
+  P3+ft_A40  R3   brief       risk        esc 0.9553  y_exec 0.474 [0.4338, 0.5132]  wrong 0.513  no_exec 0.013
+  J          none tier_a_only tier_a_only esc 0.0  y_exec 0.3883 [0.3479, 0.429]  wrong 0.6067  no_exec 0.005
+  J          none tier_b_only tier_b_only esc 1.0  y_exec 0.5467 [0.5041, 0.5871]  wrong 0.4367  no_exec 0.0167
+  J          none oracle      oracle      esc None  y_exec 0.5967 [0.5515, 0.6367]  wrong None  no_exec None
+  J          R2   system      global      esc 1.0  y_exec 0.5467 [0.5041, 0.5871]  wrong 0.4367  no_exec 0.0167
+  J          R2   system      risk        esc 0.9767  y_exec 0.545 [0.5024, 0.5848]  wrong 0.4383  no_exec 0.0167
+  J          R2   brief       risk        esc 0.9317  y_exec 0.545 [0.5024, 0.5848]  wrong 0.4383  no_exec 0.0167
+  J          R3   system      global      esc 0.9867  y_exec 0.5463 [0.5034, 0.5867]  wrong 0.437  no_exec 0.0167
+  J          R3   system      risk        esc 0.9167  y_exec 0.5437 [0.5006, 0.5838]  wrong 0.4413  no_exec 0.015
+  J          R3   brief       risk        esc 0.902  y_exec 0.5437 [0.5013, 0.5842]  wrong 0.441  no_exec 0.0153

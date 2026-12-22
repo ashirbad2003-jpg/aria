@@ -1,0 +1,4 @@
+name,n,y_exec,ci_lo,ci_hi,types
+T4,600,0.5467,0.5041,0.5871,"{""PLAN"": 590, ""INVALID"": 10}"
+Q4,600,0.5367,0.4917,0.5764,"{""PLAN"": 593, ""INVALID"": 7}"
+Q4 - T4,600,-0.01,-0.0263,0.005,"{""p_boot"": 0.296, ""identical_answers"": 511, ""only_Q4_right"": 8, ""only_T4_right"": 14}"

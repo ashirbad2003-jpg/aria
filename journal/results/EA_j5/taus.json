@@ -1,0 +1,573 @@
+{
+ "what": "taus chosen on the calibration split (no test data), per router bundle file",
+ "bundles": {
+  "R2": [
+   "router_R2.json"
+  ],
+  "R3": [
+   "router_R3_s42.json",
+   "router_R3_s43.json",
+   "router_R3_s44.json",
+   "router_R3_s45.json",
+   "router_R3_s46.json"
+  ]
+ },
+ "taus": {
+  "R2": [
+   {
+    "system_1.0": {
+     "global": 0.86,
+     "read": 0.86,
+     "write": 0.86
+    },
+    "system_1.5": {
+     "global": 0.86,
+     "read": 0.86,
+     "write": 0.86
+    },
+    "system_2.0": {
+     "global": 0.86,
+     "read": 0.86,
+     "write": 0.86
+    },
+    "system_3.0": {
+     "global": 0.86,
+     "read": 0.86,
+     "write": 0.86
+    },
+    "system_4.0": {
+     "global": 0.86,
+     "read": 0.86,
+     "write": 0.86
+    },
+    "system_5.0": {
+     "global": 0.86,
+     "read": 0.86,
+     "write": 0.86
+    },
+    "system_6.0": {
+     "global": 0.86,
+     "read": 0.86,
+     "write": 0.86
+    },
+    "system_8.0": {
+     "global": 0.86,
+     "read": 0.86,
+     "write": 0.86
+    },
+    "system_10.0": {
+     "global": 0.86,
+     "read": 0.86,
+     "write": 0.86
+    },
+    "system_15.0": {
+     "global": 0.86,
+     "read": 0.86,
+     "write": 0.86
+    },
+    "system_20.0": {
+     "global": 0.86,
+     "read": 0.86,
+     "write": 0.86
+    },
+    "brief_2.0": {
+     "global": 0.66,
+     "read": 0.66,
+     "write": 0.66
+    },
+    "brief_5.0": {
+     "global": 0.82,
+     "read": 0.84,
+     "write": 0.81
+    },
+    "brief_10.0": {
+     "global": 0.88,
+     "read": 0.88,
+     "write": 0.86
+    },
+    "cap_0.10": {
+     "global": 0.12,
+     "read": 0.12,
+     "write": 0.12
+    },
+    "cap_0.25": {
+     "global": 0.21,
+     "read": 0.21,
+     "write": 0.21
+    },
+    "cap_0.50": {
+     "global": 0.32,
+     "read": 0.32,
+     "write": 0.32
+    },
+    "cap_0.75": {
+     "global": 0.45,
+     "read": 0.45,
+     "write": 0.45
+    }
+   }
+  ],
+  "R3": [
+   {
+    "system_1.0": {
+     "global": 0.69,
+     "read": 0.67,
+     "write": 0.9
+    },
+    "system_1.5": {
+     "global": 0.69,
+     "read": 0.67,
+     "write": 0.9
+    },
+    "system_2.0": {
+     "global": 0.69,
+     "read": 0.67,
+     "write": 0.9
+    },
+    "system_3.0": {
+     "global": 0.69,
+     "read": 0.67,
+     "write": 0.9
+    },
+    "system_4.0": {
+     "global": 0.69,
+     "read": 0.67,
+     "write": 0.9
+    },
+    "system_5.0": {
+     "global": 0.69,
+     "read": 0.67,
+     "write": 0.9
+    },
+    "system_6.0": {
+     "global": 0.69,
+     "read": 0.67,
+     "write": 0.9
+    },
+    "system_8.0": {
+     "global": 0.69,
+     "read": 0.67,
+     "write": 0.9
+    },
+    "system_10.0": {
+     "global": 0.69,
+     "read": 0.67,
+     "write": 0.9
+    },
+    "system_15.0": {
+     "global": 0.69,
+     "read": 0.67,
+     "write": 0.9
+    },
+    "system_20.0": {
+     "global": 0.69,
+     "read": 0.67,
+     "write": 0.9
+    },
+    "brief_2.0": {
+     "global": 0.56,
+     "read": 0.69,
+     "write": 0.56
+    },
+    "brief_5.0": {
+     "global": 0.79,
+     "read": 0.79,
+     "write": 0.76
+    },
+    "brief_10.0": {
+     "global": 0.9,
+     "read": 0.86,
+     "write": 0.95
+    },
+    "cap_0.10": {
+     "global": 0.04,
+     "read": 0.04,
+     "write": 0.04
+    },
+    "cap_0.25": {
+     "global": 0.11,
+     "read": 0.11,
+     "write": 0.11
+    },
+    "cap_0.50": {
+     "global": 0.29,
+     "read": 0.29,
+     "write": 0.29
+    },
+    "cap_0.75": {
+     "global": 0.56,
+     "read": 0.56,
+     "write": 0.56
+    }
+   },
+   {
+    "system_1.0": {
+     "global": 0.87,
+     "read": 0.71,
+     "write": 0.92
+    },
+    "system_1.5": {
+     "global": 0.87,
+     "read": 0.71,
+     "write": 0.92
+    },
+    "system_2.0": {
+     "global": 0.87,
+     "read": 0.71,
+     "write": 0.92
+    },
+    "system_3.0": {
+     "global": 0.87,
+     "read": 0.71,
+     "write": 0.92
+    },
+    "system_4.0": {
+     "global": 0.87,
+     "read": 0.71,
+     "write": 0.92
+    },
+    "system_5.0": {
+     "global": 0.87,
+     "read": 0.71,
+     "write": 0.92
+    },
+    "system_6.0": {
+     "global": 0.87,
+     "read": 0.71,
+     "write": 0.92
+    },
+    "system_8.0": {
+     "global": 0.87,
+     "read": 0.71,
+     "write": 0.92
+    },
+    "system_10.0": {
+     "global": 0.87,
+     "read": 0.71,
+     "write": 0.92
+    },
+    "system_15.0": {
+     "global": 0.87,
+     "read": 0.71,
+     "write": 0.92
+    },
+    "system_20.0": {
+     "global": 0.87,
+     "read": 0.71,
+     "write": 0.92
+    },
+    "brief_2.0": {
+     "global": 0.66,
+     "read": 0.71,
+     "write": 0.65
+    },
+    "brief_5.0": {
+     "global": 0.82,
+     "read": 0.8,
+     "write": 0.9
+    },
+    "brief_10.0": {
+     "global": 0.9,
+     "read": 0.87,
+     "write": 0.93
+    },
+    "cap_0.10": {
+     "global": 0.04,
+     "read": 0.04,
+     "write": 0.04
+    },
+    "cap_0.25": {
+     "global": 0.16,
+     "read": 0.16,
+     "write": 0.16
+    },
+    "cap_0.50": {
+     "global": 0.3,
+     "read": 0.3,
+     "write": 0.3
+    },
+    "cap_0.75": {
+     "global": 0.6,
+     "read": 0.6,
+     "write": 0.6
+    }
+   },
+   {
+    "system_1.0": {
+     "global": 0.79,
+     "read": 0.79,
+     "write": 0.93
+    },
+    "system_1.5": {
+     "global": 0.79,
+     "read": 0.79,
+     "write": 0.93
+    },
+    "system_2.0": {
+     "global": 0.79,
+     "read": 0.79,
+     "write": 0.93
+    },
+    "system_3.0": {
+     "global": 0.79,
+     "read": 0.79,
+     "write": 0.93
+    },
+    "system_4.0": {
+     "global": 0.79,
+     "read": 0.79,
+     "write": 0.93
+    },
+    "system_5.0": {
+     "global": 0.79,
+     "read": 0.79,
+     "write": 0.93
+    },
+    "system_6.0": {
+     "global": 0.79,
+     "read": 0.79,
+     "write": 0.93
+    },
+    "system_8.0": {
+     "global": 0.79,
+     "read": 0.79,
+     "write": 0.93
+    },
+    "system_10.0": {
+     "global": 0.79,
+     "read": 0.79,
+     "write": 0.93
+    },
+    "system_15.0": {
+     "global": 0.79,
+     "read": 0.79,
+     "write": 0.93
+    },
+    "system_20.0": {
+     "global": 0.79,
+     "read": 0.79,
+     "write": 0.93
+    },
+    "brief_2.0": {
+     "global": 0.66,
+     "read": 0.66,
+     "write": 0.58
+    },
+    "brief_5.0": {
+     "global": 0.79,
+     "read": 0.86,
+     "write": 0.74
+    },
+    "brief_10.0": {
+     "global": 0.91,
+     "read": 0.86,
+     "write": 0.93
+    },
+    "cap_0.10": {
+     "global": 0.05,
+     "read": 0.05,
+     "write": 0.05
+    },
+    "cap_0.25": {
+     "global": 0.12,
+     "read": 0.12,
+     "write": 0.12
+    },
+    "cap_0.50": {
+     "global": 0.29,
+     "read": 0.29,
+     "write": 0.29
+    },
+    "cap_0.75": {
+     "global": 0.64,
+     "read": 0.64,
+     "write": 0.64
+    }
+   },
+   {
+    "system_1.0": {
+     "global": 0.88,
+     "read": 0.72,
+     "write": 0.88
+    },
+    "system_1.5": {
+     "global": 0.88,
+     "read": 0.72,
+     "write": 0.88
+    },
+    "system_2.0": {
+     "global": 0.88,
+     "read": 0.72,
+     "write": 0.88
+    },
+    "system_3.0": {
+     "global": 0.88,
+     "read": 0.72,
+     "write": 0.88
+    },
+    "system_4.0": {
+     "global": 0.88,
+     "read": 0.72,
+     "write": 0.88
+    },
+    "system_5.0": {
+     "global": 0.88,
+     "read": 0.72,
+     "write": 0.88
+    },
+    "system_6.0": {
+     "global": 0.88,
+     "read": 0.72,
+     "write": 0.88
+    },
+    "system_8.0": {
+     "global": 0.88,
+     "read": 0.72,
+     "write": 0.88
+    },
+    "system_10.0": {
+     "global": 0.88,
+     "read": 0.72,
+     "write": 0.88
+    },
+    "system_15.0": {
+     "global": 0.88,
+     "read": 0.72,
+     "write": 0.88
+    },
+    "system_20.0": {
+     "global": 0.88,
+     "read": 0.72,
+     "write": 0.88
+    },
+    "brief_2.0": {
+     "global": 0.62,
+     "read": 0.72,
+     "write": 0.62
+    },
+    "brief_5.0": {
+     "global": 0.83,
+     "read": 0.83,
+     "write": 0.83
+    },
+    "brief_10.0": {
+     "global": 0.88,
+     "read": 0.88,
+     "write": 0.88
+    },
+    "cap_0.10": {
+     "global": 0.03,
+     "read": 0.03,
+     "write": 0.03
+    },
+    "cap_0.25": {
+     "global": 0.13,
+     "read": 0.13,
+     "write": 0.13
+    },
+    "cap_0.50": {
+     "global": 0.3,
+     "read": 0.3,
+     "write": 0.3
+    },
+    "cap_0.75": {
+     "global": 0.61,
+     "read": 0.61,
+     "write": 0.61
+    }
+   },
+   {
+    "system_1.0": {
+     "global": 0.81,
+     "read": 0.81,
+     "write": 0.98
+    },
+    "system_1.5": {
+     "global": 0.81,
+     "read": 0.81,
+     "write": 0.98
+    },
+    "system_2.0": {
+     "global": 0.81,
+     "read": 0.81,
+     "write": 0.98
+    },
+    "system_3.0": {
+     "global": 0.81,
+     "read": 0.81,
+     "write": 0.98
+    },
+    "system_4.0": {
+     "global": 0.81,
+     "read": 0.81,
+     "write": 0.98
+    },
+    "system_5.0": {
+     "global": 0.81,
+     "read": 0.81,
+     "write": 0.98
+    },
+    "system_6.0": {
+     "global": 0.81,
+     "read": 0.81,
+     "write": 0.98
+    },
+    "system_8.0": {
+     "global": 0.81,
+     "read": 0.81,
+     "write": 0.98
+    },
+    "system_10.0": {
+     "global": 0.81,
+     "read": 0.81,
+     "write": 0.98
+    },
+    "system_15.0": {
+     "global": 0.81,
+     "read": 0.81,
+     "write": 0.98
+    },
+    "system_20.0": {
+     "global": 0.81,
+     "read": 0.81,
+     "write": 0.98
+    },
+    "brief_2.0": {
+     "global": 0.63,
+     "read": 0.69,
+     "write": 0.62
+    },
+    "brief_5.0": {
+     "global": 0.84,
+     "read": 0.84,
+     "write": 0.73
+    },
+    "brief_10.0": {
+     "global": 0.89,
+     "read": 0.87,
+     "write": 0.89
+    },
+    "cap_0.10": {
+     "global": 0.03,
+     "read": 0.03,
+     "write": 0.03
+    },
+    "cap_0.25": {
+     "global": 0.12,
+     "read": 0.12,
+     "write": 0.12
+    },
+    "cap_0.50": {
+     "global": 0.29,
+     "read": 0.29,
+     "write": 0.29
+    },
+    "cap_0.75": {
+     "global": 0.62,
+     "read": 0.62,
+     "write": 0.62
+    }
+   }
+  ]
+ }
+}

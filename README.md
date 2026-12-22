@@ -2,8 +2,8 @@
 
 > **Speech systems can understand you and still do the wrong thing.** ARIA decides, command by command, whether a fast rule-based executor can be trusted or whether the command should go to a local LLM, using the speech recogniser's own confidence as evidence.
 
-**Status:** first paper accepted for oral presentation at IEEE AUTOCOM-2026 · real-speech study on four public corpora · journal version in progress
-**Code:** private. This repo is a showcase. To see how it's built, email **ashirbadsai39@gmail.com** · [portfolio](https://ashirbad2003-jpg.github.io)
+**Status:** design paper accepted for oral presentation at IEEE AUTOCOM-2026 · real-speech study accepted for oral presentation at ICACDS 2026 (Springer CCIS) · journal version in progress
+**Code:** in this repo, see [What's in this repo](#whats-in-this-repo). Contact: **ashirbadsai39@gmail.com** · [portfolio](https://ashirbad2003-jpg.github.io)
 
 ---
 
@@ -46,9 +46,26 @@ Four public corpora: **SLURP, STOP, Timers and Such, Svarah** (Indian-accented E
 
 Python · faster-whisper · spaCy · scikit-learn · PyTorch · Ollama (Qwen2.5 3B / 7B) · structured JSON decoding
 
-## Publication
+## What's in this repo
 
-A. Sai, A. K. Agrawal. *Confidence-Aware Cascade Routing for Voice-Driven Robotic Process Automation.* 4th International Conference on Automation and Computing (AUTOCOM-2026), Graphic Era Hill University, Dehradun. Accepted, oral. To appear in IEEE Xplore (Paper ID 1469).
+| Folder | What it is |
+|---|---|
+| [`paper3/`](paper3) | Code, results and router bundles of the real-speech study (ICACDS 2026). It also holds the design-paper prototype with the simulated recogniser (`aria/asr_sim.py`, `demos/`, `tests/evaluate.py`). Experiment outputs are in `results/`, with the summary in `results/RESULTS_FOR_PAPER.md` and the full log in `results/RUN_LOG.md`. |
+| [`journal/`](journal) | The journal configuration, still in progress: Whisper large-v3, the parser and routers rebuilt on the full training set, a fine-tuned Qwen2.5-7B fallback, the full-system evaluation and the live demo (`app/`). Scripts are in `scripts/`, cloud and GPU run kits in `lab/`, outputs in `results/` with `results/RUN_LOG.md`. |
+| [`assets/`](assets) | Figures used on this page. |
+
+Both folders are copies of the working project folders. Left out: Python environments, model weights (Ollama models and the fine-tuned adapter), dataset manifests, ASR and feature caches, and all audio. `journal/scripts/sync_github.py` lists the exact rules.
+
+To run the code you need the public corpora (SLURP, STOP, Timers and Such, Svarah, MUSAN) from their official sources, Python 3.11, and Ollama for the LLM tier. The demos are `run_demo.bat` in each folder. Paths in the scripts point to the author's machine (`D:\voice rag\...`) and need changing.
+
+## Data and licences
+
+No audio is in this repo. Files derived from the corpora (lexicons, transcripts in per-clip result tables, sample ids) follow the licence of the corpus they come from. SLURP is CC BY-NC, so none of it may be used commercially. Check each corpus's official page before reusing anything.
+
+## Publications
+
+1. A. Sai, A. K. Agrawal. *Confidence-Aware Cascade Routing for Voice-Driven Robotic Process Automation.* 4th International Conference on Automation and Computation (AUTOCOM-2026), Graphic Era Hill University, Dehradun. Accepted, oral. To appear in IEEE Xplore (Paper ID 1469).
+2. A. Sai, A. K. Agrawal. *Execution-Grounded Cascade Routing for Voice-Driven Robotic Process Automation: An Evaluation on Real Speech.* 10th International Conference on Advances in Computing and Data Sciences (ICACDS 2026), Springer CCIS. Accepted, oral. Camera-ready submitted (Paper ID 164).
 
 ---
 

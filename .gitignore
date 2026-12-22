@@ -1,0 +1,21 @@
+# environments and caches
+.venv/
+__pycache__/
+node_modules/
+.ipynb_checkpoints/
+# secrets
+.env
+.env.*
+kaggle.json
+# data, audio and model weights (never committed)
+*.wav
+*.flac
+*.mp3
+*.jsonl
+*.parquet
+*.npz
+*.safetensors
+*.gguf
+*.zip
+# Office lock files
+~$*

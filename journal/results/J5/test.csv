@@ -1,0 +1,3 @@
+split,words,scope,slot,slurp_n,slurp_y_exec_before,slurp_y_exec_after,slurp_y_exec_loss,slurp_fired,slurp_fired_correct_plan_lost,slurp_wrong_plans,slurp_fired_wrong_plan_stopped,HR_n,HR_no_parse_before,HR_no_parse_after,SVA_n,SVA_no_parse_before,SVA_no_parse_after
+test,none,none,none,13070,0.4035,0.4035,0.0,0,0,7599,0,17,0.0588,0.0588,3142,0.1467,0.1467
+test,stop,any,yes,13070,0.4035,0.3983,0.0052,917,68,7599,849,17,0.0588,0.5294,3142,0.1467,0.3787

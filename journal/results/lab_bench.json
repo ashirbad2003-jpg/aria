@@ -1,0 +1,23 @@
+{
+ "python": "3.11.18",
+ "torch": "2.15.0+cu132",
+ "cuda_available": true,
+ "gpu": "NVIDIA A40",
+ "vram_gb": 44.4,
+ "n_gpus": 1,
+ "bf16": true,
+ "disk_free_gb": 32.4,
+ "bitsandbytes": "0.50.2",
+ "ctranslate2_cuda_devices": 1,
+ "choice": {
+  "llm": "Qwen2.5-7B-Instruct",
+  "batch": 16,
+  "grad_accum": 2,
+  "why": "7B needs >= 20 GB for 4-bit QLoRA at batch 16; below that the 3B (smaller batches if < 12 GB)"
+ },
+ "ft_bench": {
+  "seconds_per_step": 7.87,
+  "steps_per_epoch": 669,
+  "minutes_per_epoch": 87.7
+ }
+}

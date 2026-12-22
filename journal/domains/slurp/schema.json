@@ -1,0 +1,771 @@
+{
+ "corpus": "slurp",
+ "lexicon_version": "f57e4b1ba5bc",
+ "required_frac": 0.9,
+ "intents": {
+  "calendar_set": {
+   "n_train": 651,
+   "slot_types": {
+    "date": 341,
+    "person": 126,
+    "event_name": 434,
+    "relation": 52,
+    "time": 216,
+    "timeofday": 43,
+    "place_name": 43,
+    "general_frequency": 54,
+    "meal_type": 15,
+    "house_place": 1,
+    "media_type": 2,
+    "business_name": 3,
+    "sport_type": 1,
+    "personal_info": 1,
+    "song_name": 1,
+    "artist_name": 1
+   },
+   "required": []
+  },
+  "audio_volume_up": {
+   "n_train": 80,
+   "slot_types": {
+    "change_amount": 15,
+    "device_type": 6,
+    "media_type": 1,
+    "song_name": 1
+   },
+   "required": []
+  },
+  "iot_hue_lightup": {
+   "n_train": 62,
+   "slot_types": {
+    "house_place": 13,
+    "device_type": 1,
+    "change_amount": 7
+   },
+   "required": []
+  },
+  "weather_query": {
+   "n_train": 463,
+   "slot_types": {
+    "weather_descriptor": 252,
+    "date": 216,
+    "timeofday": 30,
+    "place_name": 104,
+    "time": 21,
+    "event_name": 2,
+    "general_frequency": 1
+   },
+   "required": []
+  },
+  "audio_volume_mute": {
+   "n_train": 92,
+   "slot_types": {
+    "time": 19,
+    "device_type": 3,
+    "timeofday": 1,
+    "change_amount": 1
+   },
+   "required": []
+  },
+  "lists_remove": {
+   "n_train": 130,
+   "slot_types": {
+    "list_name": 54,
+    "date": 6,
+    "person": 5,
+    "event_name": 2,
+    "song_name": 1,
+    "place_name": 1,
+    "meal_type": 1,
+    "relation": 1
+   },
+   "required": []
+  },
+  "alarm_set": {
+   "n_train": 144,
+   "slot_types": {
+    "time": 115,
+    "date": 45,
+    "event_name": 17,
+    "timeofday": 18,
+    "alarm_type": 1,
+    "general_frequency": 2,
+    "relation": 1,
+    "time_zone": 1
+   },
+   "required": []
+  },
+  "qa_stock": {
+   "n_train": 123,
+   "slot_types": {
+    "business_name": 90,
+    "date": 17,
+    "news_topic": 3,
+    "time": 1,
+    "currency_name": 3
+   },
+   "required": []
+  },
+  "recommendation_events": {
+   "n_train": 154,
+   "slot_types": {
+    "date": 41,
+    "timeofday": 9,
+    "place_name": 61,
+    "event_name": 25,
+    "time": 3,
+    "movie_type": 1,
+    "business_type": 4,
+    "personal_info": 1,
+    "meal_type": 1,
+    "business_name": 1
+   },
+   "required": []
+  },
+  "qa_definition": {
+   "n_train": 217,
+   "slot_types": {
+    "definition_word": 187
+   },
+   "required": []
+  },
+  "alarm_remove": {
+   "n_train": 67,
+   "slot_types": {
+    "date": 19,
+    "event_name": 1,
+    "time": 20,
+    "timeofday": 9,
+    "alarm_type": 5,
+    "relation": 1
+   },
+   "required": []
+  },
+  "play_podcasts": {
+   "n_train": 145,
+   "slot_types": {
+    "podcast_descriptor": 54,
+    "podcast_name": 43,
+    "player_setting": 12,
+    "time": 2,
+    "person": 3,
+    "timeofday": 1,
+    "transport_type": 1
+   },
+   "required": []
+  },
+  "social_query": {
+   "n_train": 85,
+   "slot_types": {
+    "media_type": 53,
+    "person": 7,
+    "date": 17,
+    "relation": 5,
+    "time": 3,
+    "event_name": 2,
+    "news_topic": 1
+   },
+   "required": []
+  },
+  "alarm_query": {
+   "n_train": 104,
+   "slot_types": {
+    "date": 24,
+    "event_name": 2,
+    "time": 11,
+    "timeofday": 13,
+    "house_place": 1,
+    "alarm_type": 2,
+    "device_type": 1
+   },
+   "required": []
+  },
+  "email_addcontact": {
+   "n_train": 45,
+   "slot_types": {
+    "email_address": 11,
+    "person": 9,
+    "personal_info": 4,
+    "list_name": 1,
+    "relation": 1
+   },
+   "required": []
+  },
+  "news_query": {
+   "n_train": 414,
+   "slot_types": {
+    "news_topic": 149,
+    "media_type": 104,
+    "place_name": 50,
+    "device_type": 1,
+    "transport_type": 1,
+    "date": 50,
+    "person": 21,
+    "timeofday": 3,
+    "time": 6,
+    "general_frequency": 2
+   },
+   "required": []
+  },
+  "calendar_query": {
+   "n_train": 446,
+   "slot_types": {
+    "event_name": 177,
+    "date": 231,
+    "time": 51,
+    "sport_type": 4,
+    "relation": 10,
+    "timeofday": 24,
+    "place_name": 7,
+    "person": 19,
+    "general_frequency": 1,
+    "meal_type": 2,
+    "business_name": 1,
+    "list_name": 1
+   },
+   "required": []
+  },
+  "music_likeness": {
+   "n_train": 95,
+   "slot_types": {
+    "music_descriptor": 3,
+    "music_genre": 9,
+    "app_name": 2,
+    "artist_name": 7,
+    "playlist_name": 1,
+    "player_setting": 2,
+    "date": 1,
+    "song_name": 1
+   },
+   "required": []
+  },
+  "general_quirky": {
+   "n_train": 453,
+   "slot_types": {
+    "person": 15,
+    "date": 72,
+    "drink_type": 1,
+    "time": 7,
+    "event_name": 7,
+    "artist_name": 3,
+    "relation": 7,
+    "movie_name": 1,
+    "meal_type": 7,
+    "news_topic": 1,
+    "timeofday": 2,
+    "place_name": 13,
+    "business_type": 3,
+    "media_type": 2,
+    "food_type": 3,
+    "device_type": 2
+   },
+   "required": []
+  },
+  "qa_factoid": {
+   "n_train": 432,
+   "slot_types": {
+    "place_name": 108,
+    "person": 160,
+    "artist_name": 13,
+    "event_name": 12,
+    "date": 4,
+    "time": 1,
+    "movie_name": 1
+   },
+   "required": []
+  },
+  "takeaway_order": {
+   "n_train": 108,
+   "slot_types": {
+    "food_type": 76,
+    "app_name": 3,
+    "business_name": 47,
+    "order_type": 33,
+    "business_type": 10,
+    "meal_type": 6,
+    "time": 4,
+    "drink_type": 1,
+    "date": 1
+   },
+   "required": []
+  },
+  "play_audiobook": {
+   "n_train": 119,
+   "slot_types": {
+    "audiobook_name": 55,
+    "player_setting": 62,
+    "media_type": 42,
+    "time": 4,
+    "app_name": 4,
+    "date": 2,
+    "artist_name": 3,
+    "audiobook_author": 4
+   },
+   "required": []
+  },
+  "iot_cleaning": {
+   "n_train": 71,
+   "slot_types": {
+    "device_type": 52,
+    "house_place": 16,
+    "time": 3,
+    "date": 1,
+    "place_name": 1
+   },
+   "required": []
+  },
+  "general_greet": {
+   "n_train": 21,
+   "slot_types": {
+    "date": 3
+   },
+   "required": []
+  },
+  "transport_query": {
+   "n_train": 191,
+   "slot_types": {
+    "place_name": 145,
+    "transport_name": 5,
+    "transport_type": 108,
+    "date": 24,
+    "business_type": 3,
+    "timeofday": 6,
+    "time": 9,
+    "relation": 1,
+    "business_name": 6,
+    "app_name": 1,
+    "transport_descriptor": 1,
+    "person": 1,
+    "food_type": 1
+   },
+   "required": []
+  },
+  "transport_taxi": {
+   "n_train": 70,
+   "slot_types": {
+    "transport_type": 49,
+    "time": 13,
+    "app_name": 1,
+    "person": 1,
+    "place_name": 20,
+    "transport_name": 1,
+    "date": 4,
+    "transport_agency": 23,
+    "business_name": 1,
+    "timeofday": 7,
+    "business_type": 2
+   },
+   "required": []
+  },
+  "email_sendemail": {
+   "n_train": 284,
+   "slot_types": {
+    "time": 13,
+    "relation": 74,
+    "date": 29,
+    "person": 135,
+    "event_name": 12,
+    "email_address": 13,
+    "place_name": 3,
+    "timeofday": 10,
+    "meal_type": 7,
+    "personal_info": 1,
+    "general_frequency": 2,
+    "email_folder": 1,
+    "artist_name": 1
+   },
+   "required": []
+  },
+  "general_joke": {
+   "n_train": 63,
+   "slot_types": {
+    "joke_type": 26,
+    "relation": 3,
+    "person": 1,
+    "date": 2,
+    "food_type": 1,
+    "business_type": 1
+   },
+   "required": []
+  },
+  "qa_maths": {
+   "n_train": 62,
+   "slot_types": {
+    "general_frequency": 1,
+    "date": 1
+   },
+   "required": []
+  },
+  "social_post": {
+   "n_train": 218,
+   "slot_types": {
+    "media_type": 157,
+    "business_name": 109,
+    "person": 4,
+    "place_name": 3,
+    "relation": 3,
+    "personal_info": 2,
+    "event_name": 3,
+    "business_type": 1,
+    "date": 4,
+    "device_type": 1
+   },
+   "required": []
+  },
+  "transport_ticket": {
+   "n_train": 104,
+   "slot_types": {
+    "transport_type": 91,
+    "timeofday": 5,
+    "place_name": 75,
+    "transport_descriptor": 5,
+    "time": 11,
+    "date": 32,
+    "transport_name": 3,
+    "app_name": 1,
+    "relation": 2,
+    "currency_name": 1
+   },
+   "required": []
+  },
+  "cooking_recipe": {
+   "n_train": 165,
+   "slot_types": {
+    "food_type": 118,
+    "ingredient": 17,
+    "date": 1,
+    "business_name": 2,
+    "cooking_type": 14,
+    "drink_type": 3,
+    "meal_type": 4,
+    "app_name": 1,
+    "event_name": 1
+   },
+   "required": []
+  },
+  "calendar_remove": {
+   "n_train": 247,
+   "slot_types": {
+    "event_name": 88,
+    "date": 88,
+    "time": 20,
+    "meal_type": 10,
+    "person": 7,
+    "relation": 2,
+    "transport_type": 1,
+    "place_name": 2,
+    "general_frequency": 1,
+    "app_name": 1
+   },
+   "required": []
+  },
+  "iot_wemo_on": {
+   "n_train": 38,
+   "slot_types": {
+    "house_place": 4,
+    "device_type": 26
+   },
+   "required": []
+  },
+  "iot_hue_lightchange": {
+   "n_train": 95,
+   "slot_types": {
+    "color_type": 72,
+    "house_place": 26,
+    "change_amount": 5,
+    "time": 1,
+    "player_setting": 1
+   },
+   "required": []
+  },
+  "play_radio": {
+   "n_train": 234,
+   "slot_types": {
+    "radio_name": 113,
+    "music_genre": 12,
+    "media_type": 3,
+    "app_name": 20,
+    "device_type": 6,
+    "house_place": 3,
+    "person": 8,
+    "time": 1,
+    "timeofday": 1,
+    "date": 2,
+    "relation": 1,
+    "music_descriptor": 1
+   },
+   "required": []
+  },
+  "transport_traffic": {
+   "n_train": 88,
+   "slot_types": {
+    "place_name": 43,
+    "timeofday": 3,
+    "date": 4,
+    "time": 1,
+    "event_name": 1
+   },
+   "required": []
+  },
+  "datetime_query": {
+   "n_train": 274,
+   "slot_types": {
+    "place_name": 91,
+    "date": 110,
+    "event_name": 11,
+    "time": 8,
+    "time_zone": 19,
+    "timeofday": 1
+   },
+   "required": []
+  },
+  "music_settings": {
+   "n_train": 43,
+   "slot_types": {
+    "player_setting": 34,
+    "media_type": 4,
+    "music_genre": 2,
+    "device_type": 4,
+    "song_name": 3,
+    "music_descriptor": 1,
+    "app_name": 1
+   },
+   "required": []
+  },
+  "iot_hue_lightoff": {
+   "n_train": 126,
+   "slot_types": {
+    "house_place": 75,
+    "device_type": 17,
+    "time": 3,
+    "color_type": 1
+   },
+   "required": []
+  },
+  "play_music": {
+   "n_train": 521,
+   "slot_types": {
+    "music_descriptor": 34,
+    "music_genre": 121,
+    "artist_name": 153,
+    "app_name": 6,
+    "song_name": 96,
+    "playlist_name": 47,
+    "date": 12,
+    "media_type": 8,
+    "player_setting": 15,
+    "timeofday": 2,
+    "time": 6,
+    "movie_name": 3,
+    "device_type": 1
+   },
+   "required": []
+  },
+  "takeaway_query": {
+   "n_train": 97,
+   "slot_types": {
+    "order_type": 58,
+    "business_type": 25,
+    "food_type": 15,
+    "place_name": 1,
+    "business_name": 31,
+    "timeofday": 1,
+    "event_name": 1
+   },
+   "required": []
+  },
+  "lists_createoradd": {
+   "n_train": 137,
+   "slot_types": {
+    "list_name": 57,
+    "relation": 1,
+    "event_name": 3,
+    "person": 2,
+    "date": 7,
+    "place_name": 1,
+    "drink_type": 2,
+    "music_descriptor": 2,
+    "time": 1
+   },
+   "required": []
+  },
+  "music_query": {
+   "n_train": 116,
+   "slot_types": {
+    "music_genre": 3,
+    "artist_name": 8,
+    "date": 3,
+    "timeofday": 2,
+    "player_setting": 1,
+    "music_album": 1,
+    "song_name": 2
+   },
+   "required": []
+  },
+  "recommendation_locations": {
+   "n_train": 143,
+   "slot_types": {
+    "place_name": 41,
+    "business_type": 104,
+    "food_type": 20,
+    "meal_type": 3,
+    "business_name": 3,
+    "time": 2,
+    "date": 1
+   },
+   "required": []
+  },
+  "lists_query": {
+   "n_train": 149,
+   "slot_types": {
+    "list_name": 34,
+    "date": 11,
+    "music_genre": 1,
+    "device_type": 1,
+    "business_name": 1,
+    "timeofday": 1,
+    "app_name": 1,
+    "person": 1
+   },
+   "required": []
+  },
+  "email_query": {
+   "n_train": 329,
+   "slot_types": {
+    "email_folder": 25,
+    "relation": 27,
+    "person": 101,
+    "date": 26,
+    "business_name": 1,
+    "personal_info": 2,
+    "event_name": 2,
+    "time": 21,
+    "timeofday": 1
+   },
+   "required": []
+  },
+  "iot_coffee": {
+   "n_train": 104,
+   "slot_types": {
+    "time": 11,
+    "coffee_type": 16,
+    "device_type": 15,
+    "timeofday": 1,
+    "date": 2,
+    "business_type": 3,
+    "business_name": 2
+   },
+   "required": []
+  },
+  "recommendation_movies": {
+   "n_train": 57,
+   "slot_types": {
+    "movie_type": 7,
+    "place_name": 10,
+    "movie_name": 7,
+    "business_type": 6,
+    "event_name": 4,
+    "timeofday": 5,
+    "date": 5,
+    "time": 2,
+    "business_name": 1
+   },
+   "required": []
+  },
+  "iot_hue_lighton": {
+   "n_train": 17,
+   "slot_types": {
+    "device_type": 1,
+    "house_place": 4
+   },
+   "required": []
+  },
+  "iot_wemo_off": {
+   "n_train": 41,
+   "slot_types": {
+    "device_type": 34,
+    "house_place": 2
+   },
+   "required": []
+  },
+  "email_querycontact": {
+   "n_train": 101,
+   "slot_types": {
+    "personal_info": 49,
+    "person": 70,
+    "relation": 12,
+    "event_name": 3,
+    "media_type": 1,
+    "place_name": 1,
+    "device_type": 1,
+    "list_name": 1
+   },
+   "required": []
+  },
+  "qa_currency": {
+   "n_train": 115,
+   "slot_types": {
+    "currency_name": 186,
+    "place_name": 2,
+    "date": 4
+   },
+   "required": []
+  },
+  "audio_volume_down": {
+   "n_train": 41,
+   "slot_types": {
+    "change_amount": 5
+   },
+   "required": []
+  },
+  "play_game": {
+   "n_train": 91,
+   "slot_types": {
+    "game_name": 68,
+    "device_type": 1,
+    "game_type": 1
+   },
+   "required": []
+  },
+  "datetime_convert": {
+   "n_train": 40,
+   "slot_types": {
+    "time_zone": 28,
+    "time": 13,
+    "place_name": 28,
+    "person": 1,
+    "timeofday": 1
+   },
+   "required": []
+  },
+  "iot_hue_lightdim": {
+   "n_train": 61,
+   "slot_types": {
+    "house_place": 18,
+    "change_amount": 7
+   },
+   "required": []
+  },
+  "audio_volume_other": {
+   "n_train": 16,
+   "slot_types": {
+    "change_amount": 1
+   },
+   "required": []
+  },
+  "music_dislikeness": {
+   "n_train": 8,
+   "slot_types": {
+    "music_descriptor": 1
+   },
+   "required": []
+  },
+  "cooking_query": {
+   "n_train": 2,
+   "slot_types": {
+    "meal_type": 1
+   },
+   "required": []
+  }
+ }
+}

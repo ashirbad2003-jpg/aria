@@ -1,0 +1,342 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<01:19,  4.24it/s]Loading weights:   1%|          | 2/339 [00:02<08:27,  1.50s/it]Loading weights:   3%|▎         | 10/339 [00:02<01:07,  4.86it/s]Loading weights:   5%|▍         | 16/339 [00:02<00:37,  8.72it/s]Loading weights:   8%|▊         | 28/339 [00:03<00:20, 15.16it/s]Loading weights:  10%|▉         | 33/339 [00:03<00:27, 11.28it/s]Loading weights:  11%|█         | 36/339 [00:04<00:25, 11.82it/s]Loading weights:  12%|█▏        | 40/339 [00:04<00:23, 12.99it/s]Loading weights:  13%|█▎        | 43/339 [00:04<00:20, 14.24it/s]Loading weights:  15%|█▌        | 52/339 [00:04<00:12, 23.72it/s]Loading weights:  17%|█▋        | 58/339 [00:04<00:09, 28.80it/s]Loading weights:  19%|█▉        | 64/339 [00:04<00:08, 32.62it/s]Loading weights:  20%|██        | 69/339 [00:04<00:07, 35.00it/s]Loading weights:  23%|██▎       | 77/339 [00:05<00:05, 43.70it/s]Loading weights:  26%|██▌       | 88/339 [00:05<00:04, 57.78it/s]Loading weights:  28%|██▊       | 95/339 [00:05<00:04, 56.11it/s]Loading weights:  30%|███       | 102/339 [00:05<00:04, 48.77it/s]Loading weights:  33%|███▎      | 113/339 [00:05<00:03, 57.28it/s]Loading weights:  37%|███▋      | 124/339 [00:05<00:03, 64.03it/s]Loading weights:  39%|███▊      | 131/339 [00:05<00:03, 63.54it/s]Loading weights:  41%|████      | 138/339 [00:06<00:03, 58.51it/s]Loading weights:  44%|████▍     | 149/339 [00:06<00:02, 67.50it/s]Loading weights:  47%|████▋     | 160/339 [00:06<00:02, 64.36it/s]Loading weights:  51%|█████     | 173/339 [00:06<00:02, 64.10it/s]Loading weights:  55%|█████▍    | 185/339 [00:06<00:02, 73.09it/s]Loading weights:  58%|█████▊    | 196/339 [00:06<00:01, 76.94it/s]Loading weights:  60%|██████    | 205/339 [00:06<00:01, 78.89it/s]Loading weights:  63%|██████▎   | 214/339 [00:07<00:01, 65.61it/s]Loading weights:  65%|██████▌   | 222/339 [00:07<00:02, 57.90it/s]Loading weights:  69%|██████▊   | 233/339 [00:07<00:01, 64.22it/s]Loading weights:  72%|███████▏  | 244/339 [00:07<00:01, 73.00it/s]Loading weights:  74%|███████▍  | 252/339 [00:07<00:01, 70.92it/s]Loading weights:  77%|███████▋  | 260/339 [00:07<00:01, 55.92it/s]Loading weights:  79%|███████▉  | 268/339 [00:08<00:01, 58.53it/s]Loading weights:  82%|████████▏ | 278/339 [00:08<00:00, 66.14it/s]Loading weights:  85%|████████▍ | 287/339 [00:08<00:00, 71.79it/s]Loading weights:  87%|████████▋ | 295/339 [00:08<00:00, 64.56it/s]Loading weights:  90%|████████▉ | 305/339 [00:08<00:00, 64.39it/s]Loading weights:  93%|█████████▎| 316/339 [00:08<00:00, 73.74it/s]Loading weights:  97%|█████████▋| 328/339 [00:08<00:00, 83.27it/s]Loading weights:  99%|█████████▉| 337/339 [00:08<00:00, 82.27it/s]Loading weights: 100%|██████████| 339/339 [00:08<00:00, 38.21it/s]
+dev: 4074 of 4074 to do -> /workspace/aria_journal/cache/tierb_ft/qwen2.5-7b-ft_dev.jsonl
+/workspace/aria_journal/.venv_lab/lib/python3.11/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+  16/4074  0.32 s/item
+  32/4074  0.18 s/item
+  48/4074  0.18 s/item
+  64/4074  0.14 s/item
+  80/4074  0.16 s/item
+  96/4074  0.15 s/item
+  112/4074  0.18 s/item
+  128/4074  0.14 s/item
+  144/4074  0.16 s/item
+  160/4074  0.22 s/item
+  176/4074  0.20 s/item
+  192/4074  0.12 s/item
+  208/4074  0.17 s/item
+  224/4074  0.15 s/item
+  240/4074  0.18 s/item
+  256/4074  0.19 s/item
+  272/4074  0.13 s/item
+  288/4074  0.15 s/item
+  304/4074  0.14 s/item
+  320/4074  0.21 s/item
+  336/4074  0.14 s/item
+  352/4074  0.16 s/item
+  368/4074  0.16 s/item
+  384/4074  0.15 s/item
+  400/4074  0.18 s/item
+  416/4074  0.14 s/item
+  432/4074  0.14 s/item
+  448/4074  0.15 s/item
+  464/4074  0.18 s/item
+  480/4074  0.17 s/item
+  496/4074  0.17 s/item
+  512/4074  0.16 s/item
+  528/4074  0.15 s/item
+  544/4074  0.19 s/item
+  560/4074  0.17 s/item
+  576/4074  0.15 s/item
+  592/4074  0.17 s/item
+  608/4074  0.20 s/item
+  624/4074  0.18 s/item
+  640/4074  0.18 s/item
+  656/4074  0.15 s/item
+  672/4074  0.17 s/item
+  688/4074  0.14 s/item
+  704/4074  0.20 s/item
+  720/4074  0.16 s/item
+  736/4074  0.14 s/item
+  752/4074  0.17 s/item
+  768/4074  0.15 s/item
+  784/4074  0.13 s/item
+  800/4074  0.15 s/item
+  816/4074  0.18 s/item
+  832/4074  0.15 s/item
+  848/4074  0.16 s/item
+  864/4074  0.14 s/item
+  880/4074  0.14 s/item
+  896/4074  0.13 s/item
+  912/4074  0.14 s/item
+  928/4074  0.12 s/item
+  944/4074  0.17 s/item
+  960/4074  0.13 s/item
+  976/4074  0.15 s/item
+  992/4074  0.14 s/item
+  1008/4074  0.12 s/item
+  1024/4074  0.15 s/item
+  1040/4074  0.14 s/item
+  1056/4074  0.15 s/item
+  1072/4074  0.18 s/item
+  1088/4074  0.13 s/item
+  1104/4074  0.14 s/item
+  1120/4074  0.15 s/item
+  1136/4074  0.20 s/item
+  1152/4074  0.16 s/item
+  1168/4074  0.15 s/item
+  1184/4074  0.15 s/item
+  1200/4074  0.14 s/item
+  1216/4074  0.16 s/item
+  1232/4074  0.15 s/item
+  1248/4074  0.15 s/item
+  1264/4074  0.17 s/item
+  1280/4074  0.16 s/item
+  1296/4074  0.21 s/item
+  1312/4074  0.15 s/item
+  1328/4074  0.16 s/item
+  1344/4074  0.15 s/item
+  1360/4074  0.16 s/item
+  1376/4074  0.14 s/item
+  1392/4074  0.15 s/item
+  1408/4074  0.15 s/item
+  1424/4074  0.16 s/item
+  1440/4074  0.20 s/item
+  1456/4074  0.14 s/item
+  1472/4074  0.18 s/item
+  1488/4074  0.19 s/item
+  1504/4074  0.16 s/item
+  1520/4074  0.15 s/item
+  1536/4074  0.14 s/item
+  1552/4074  0.13 s/item
+  1568/4074  0.18 s/item
+  1584/4074  0.18 s/item
+  1600/4074  0.19 s/item
+  1616/4074  0.18 s/item
+  1632/4074  0.13 s/item
+  1648/4074  0.22 s/item
+  1664/4074  0.15 s/item
+  1680/4074  0.16 s/item
+  1696/4074  0.16 s/item
+  1712/4074  0.18 s/item
+  1728/4074  0.13 s/item
+  1744/4074  0.17 s/item
+  1760/4074  0.18 s/item
+  1776/4074  0.18 s/item
+  1792/4074  0.17 s/item
+  1808/4074  0.16 s/item
+  1824/4074  0.13 s/item
+  1840/4074  0.16 s/item
+  1856/4074  0.15 s/item
+  1872/4074  0.17 s/item
+  1888/4074  0.19 s/item
+  1904/4074  0.15 s/item
+  1920/4074  0.16 s/item
+  1936/4074  0.13 s/item
+  1952/4074  0.18 s/item
+  1968/4074  0.15 s/item
+  1984/4074  0.16 s/item
+  2000/4074  0.17 s/item
+  2016/4074  0.15 s/item
+  2032/4074  0.15 s/item
+  2048/4074  0.20 s/item
+  2064/4074  0.13 s/item
+  2080/4074  0.13 s/item
+  2096/4074  0.11 s/item
+  2112/4074  0.14 s/item
+  2128/4074  0.13 s/item
+  2144/4074  0.13 s/item
+  2160/4074  0.14 s/item
+  2176/4074  0.12 s/item
+  2192/4074  0.11 s/item
+  2208/4074  0.20 s/item
+  2224/4074  0.12 s/item
+  2240/4074  0.13 s/item
+  2256/4074  0.14 s/item
+  2272/4074  0.15 s/item
+  2288/4074  0.17 s/item
+  2304/4074  0.18 s/item
+  2320/4074  0.14 s/item
+  2336/4074  0.15 s/item
+  2352/4074  0.21 s/item
+  2368/4074  0.15 s/item
+  2384/4074  0.12 s/item
+  2400/4074  0.13 s/item
+  2416/4074  0.15 s/item
+  2432/4074  0.14 s/item
+  2448/4074  0.13 s/item
+  2464/4074  0.13 s/item
+  2480/4074  0.14 s/item
+  2496/4074  0.13 s/item
+  2512/4074  0.13 s/item
+  2528/4074  0.12 s/item
+  2544/4074  0.10 s/item
+  2560/4074  0.10 s/item
+  2576/4074  0.11 s/item
+  2592/4074  0.15 s/item
+  2608/4074  0.15 s/item
+  2624/4074  0.16 s/item
+  2640/4074  0.14 s/item
+  2656/4074  0.12 s/item
+  2672/4074  0.16 s/item
+  2688/4074  0.14 s/item
+  2704/4074  0.13 s/item
+  2720/4074  0.14 s/item
+  2736/4074  0.23 s/item
+  2752/4074  0.16 s/item
+  2768/4074  0.15 s/item
+  2784/4074  0.15 s/item
+  2800/4074  0.13 s/item
+  2816/4074  0.19 s/item
+  2832/4074  0.15 s/item
+  2848/4074  0.13 s/item
+  2864/4074  0.13 s/item
+  2880/4074  0.13 s/item
+  2896/4074  0.14 s/item
+  2912/4074  0.16 s/item
+  2928/4074  0.16 s/item
+  2944/4074  0.15 s/item
+  2960/4074  0.12 s/item
+  2976/4074  0.12 s/item
+  2992/4074  0.15 s/item
+  3008/4074  0.17 s/item
+  3024/4074  0.12 s/item
+  3040/4074  0.13 s/item
+  3056/4074  0.12 s/item
+  3072/4074  0.13 s/item
+  3088/4074  0.14 s/item
+  3104/4074  0.11 s/item
+  3120/4074  0.15 s/item
+  3136/4074  0.13 s/item
+  3152/4074  0.17 s/item
+  3168/4074  0.16 s/item
+  3184/4074  0.13 s/item
+  3200/4074  0.12 s/item
+  3216/4074  0.14 s/item
+  3232/4074  0.15 s/item
+  3248/4074  0.15 s/item
+  3264/4074  0.15 s/item
+  3280/4074  0.16 s/item
+  3296/4074  0.18 s/item
+  3312/4074  0.12 s/item
+  3328/4074  0.14 s/item
+  3344/4074  0.13 s/item
+  3360/4074  0.14 s/item
+  3376/4074  0.14 s/item
+  3392/4074  0.13 s/item
+  3408/4074  0.11 s/item
+  3424/4074  0.10 s/item
+  3440/4074  0.14 s/item
+  3456/4074  0.15 s/item
+  3472/4074  0.13 s/item
+  3488/4074  0.16 s/item
+  3504/4074  0.12 s/item
+  3520/4074  0.14 s/item
+  3536/4074  0.14 s/item
+  3552/4074  0.14 s/item
+  3568/4074  0.12 s/item
+  3584/4074  0.13 s/item
+  3600/4074  0.14 s/item
+  3616/4074  0.19 s/item
+  3632/4074  0.18 s/item
+  3648/4074  0.14 s/item
+  3664/4074  0.12 s/item
+  3680/4074  0.11 s/item
+  3696/4074  0.15 s/item
+  3712/4074  0.16 s/item
+  3728/4074  0.13 s/item
+  3744/4074  0.13 s/item
+  3760/4074  0.16 s/item
+  3776/4074  0.11 s/item
+  3792/4074  0.13 s/item
+  3808/4074  0.12 s/item
+  3824/4074  0.11 s/item
+  3840/4074  0.13 s/item
+  3856/4074  0.14 s/item
+  3872/4074  0.16 s/item
+  3888/4074  0.17 s/item
+  3904/4074  0.12 s/item
+  3920/4074  0.12 s/item
+  3936/4074  0.14 s/item
+  3952/4074  0.13 s/item
+  3968/4074  0.14 s/item
+  3984/4074  0.13 s/item
+  4000/4074  0.11 s/item
+  4016/4074  0.13 s/item
+  4032/4074  0.13 s/item
+  4048/4074  0.11 s/item
+  4064/4074  0.11 s/item
+  4074/4074  0.22 s/item
+  dev exact plan 2444/4074 = 0.5999
+hr: 17 of 17 to do -> /workspace/aria_journal/cache/tierb_ft/qwen2.5-7b-ft_hr.jsonl
+  16/17  0.12 s/item
+  17/17  0.65 s/item
+  hr held-out: REFUSE 16/17
+calib: 600 of 600 to do -> /workspace/aria_journal/cache/tierb/slurp_calib_qwen2.5-7b-ft.jsonl
+  16/600  0.17 s/item
+  32/600  0.15 s/item
+  48/600  0.17 s/item
+  64/600  0.16 s/item
+  80/600  0.13 s/item
+  96/600  0.16 s/item
+  112/600  0.13 s/item
+  128/600  0.12 s/item
+  144/600  0.17 s/item
+  160/600  0.17 s/item
+  176/600  0.14 s/item
+  192/600  0.16 s/item
+  208/600  0.21 s/item
+  224/600  0.14 s/item
+  240/600  0.17 s/item
+  256/600  0.17 s/item
+  272/600  0.19 s/item
+  288/600  0.18 s/item
+  304/600  0.15 s/item
+  320/600  0.16 s/item
+  336/600  0.14 s/item
+  352/600  0.18 s/item
+  368/600  0.14 s/item
+  384/600  0.12 s/item
+  400/600  0.13 s/item
+  416/600  0.18 s/item
+  432/600  0.17 s/item
+  448/600  0.18 s/item
+  464/600  0.17 s/item
+  480/600  0.15 s/item
+  496/600  0.18 s/item
+  512/600  0.14 s/item
+  528/600  0.14 s/item
+  544/600  0.17 s/item
+  560/600  0.18 s/item
+  576/600  0.16 s/item
+  592/600  0.17 s/item
+  600/600  0.31 s/item
+test: 600 of 600 to do -> /workspace/aria_journal/cache/tierb/slurp_qwen2.5-7b-ft.jsonl
+  16/600  0.15 s/item
+  32/600  0.13 s/item
+  48/600  0.16 s/item
+  64/600  0.14 s/item
+  80/600  0.20 s/item
+  96/600  0.16 s/item
+  112/600  0.13 s/item
+  128/600  0.15 s/item
+  144/600  0.14 s/item
+  160/600  0.18 s/item
+  176/600  0.16 s/item
+  192/600  0.14 s/item
+  208/600  0.14 s/item
+  224/600  0.14 s/item
+  240/600  0.14 s/item
+  256/600  0.15 s/item
+  272/600  0.13 s/item
+  288/600  0.14 s/item
+  304/600  0.16 s/item
+  320/600  0.14 s/item
+  336/600  0.17 s/item
+  352/600  0.13 s/item
+  368/600  0.12 s/item
+  384/600  0.16 s/item
+  400/600  0.16 s/item
+  416/600  0.15 s/item
+  432/600  0.12 s/item
+  448/600  0.16 s/item
+  464/600  0.16 s/item
+  480/600  0.17 s/item
+  496/600  0.15 s/item
+  512/600  0.13 s/item
+  528/600  0.16 s/item
+  544/600  0.14 s/item
+  560/600  0.14 s/item
+  576/600  0.15 s/item
+  592/600  0.14 s/item
+  600/600  0.20 s/item

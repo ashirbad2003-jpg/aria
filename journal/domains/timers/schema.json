@@ -1,0 +1,102 @@
+{
+ "corpus": "timers",
+ "lexicon_version": "77ec3710c0a5",
+ "required_frac": 0.9,
+ "intents": {
+  "SetTimer": {
+   "n_train": 432,
+   "slot_types": {
+    "hours": 432,
+    "minutes": 432,
+    "seconds": 432
+   },
+   "required": [
+    "hours",
+    "minutes",
+    "seconds"
+   ]
+  },
+  "SetAlarm": {
+   "n_train": 215,
+   "slot_types": {
+    "am_or_pm": 215,
+    "alarm_hour": 215,
+    "alarm_minute": 215
+   },
+   "required": [
+    "alarm_hour",
+    "alarm_minute",
+    "am_or_pm"
+   ]
+  },
+  "UnitConversion": {
+   "n_train": 433,
+   "slot_types": {
+    "unit1": 433,
+    "unit2": 433,
+    "amount": 433
+   },
+   "required": [
+    "amount",
+    "unit1",
+    "unit2"
+   ]
+  },
+  "SimpleMath": {
+   "n_train": 215,
+   "slot_types": {
+    "number1": 215,
+    "number2": 215,
+    "op": 215
+   },
+   "required": [
+    "number1",
+    "number2",
+    "op"
+   ]
+  }
+ },
+ "filler": "timers",
+ "timers": {
+  "vocab": {
+   "units": [
+    "celsius",
+    "centimeter",
+    "cup",
+    "fahrenheit",
+    "fluid ounce",
+    "foot",
+    "gallon",
+    "inch",
+    "kelvin",
+    "kilometer",
+    "liter",
+    "meter",
+    "mile",
+    "milliliter",
+    "millimeter",
+    "pint",
+    "quart",
+    "tablespoon",
+    "teaspoon",
+    "yard"
+   ],
+   "ops": [
+    "divided by",
+    "minus",
+    "plus",
+    "times"
+   ]
+  },
+  "defaults": {
+   "SetTimer": {
+    "hours": "0",
+    "minutes": "0",
+    "seconds": "0"
+   },
+   "SetAlarm": {},
+   "UnitConversion": {},
+   "SimpleMath": {}
+  }
+ }
+}

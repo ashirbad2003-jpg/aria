@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARIA Live Demo</title>
+<style>
+  :root {
+    --bg: #F2F5F6; --surface: #FFFFFF; --band: #EEF3F5; --ink: #13212B; --muted: #55666F; --faint: #85959E;
+    --rule: #D3DDE2; --blue: #0072B2; --blue-t: #E3EFF7; --amber: #CF8800; --amber-ink: #875800; --amber-t: #FCF0D8;
+    --green: #009E73; --green-ink: #006F4E; --green-t: #DCF2E9; --verm: #D55E00; --verm-ink: #A14500; --verm-t: #FBE4D6;
+    --slate: #4A6572;
+    --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #0F171D; --surface: #17222A; --band: #1C2A33; --ink: #E4ECF0; --muted: #9DB0BA; --faint: #6F8590;
+      --rule: #2B3B45; --blue: #56B4E9; --blue-t: #15324A; --amber: #E8A93A; --amber-ink: #F2C36B; --amber-t: #3A2C10;
+      --green: #2CC497; --green-ink: #6FDCB7; --green-t: #10362A; --verm: #F07A2E; --verm-ink: #F5A06A; --verm-t: #3D2212;
+      --slate: #9DB0BA;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); }
+  .mono, code { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  header.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; padding: 14px 20px;
+    background: var(--surface); border-bottom: 1px solid var(--rule); }
+  header.top h1 { margin: 0; font-size: 1.25rem; letter-spacing: 0.01em; }
+  header.top h1 span { color: var(--muted); font-weight: 400; }
+  .status { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.82rem; margin-left: auto; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+    background: var(--band); color: var(--muted); font-size: 0.82rem; white-space: nowrap; }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); }
+  .chip.ok .dot { background: var(--green); } .chip.wait .dot { background: var(--amber); } .chip.bad .dot { background: var(--verm); }
+  .layout { display: grid; grid-template-columns: 340px 1fr; min-height: calc(100% - 60px); }
+  aside { border-right: 1px solid var(--rule); background: var(--surface); display: flex; flex-direction: column; min-height: 0; }
+  aside h2, main h2 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0; }
+  .mic { padding: 16px; border-bottom: 1px solid var(--rule); display: grid; gap: 10px; }
+  .btn { font: inherit; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 8px;
+    padding: 8px 14px; cursor: pointer; }
+  .btn:hover { border-color: var(--slate); }
+  .btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600; }
+  .btn.rec { background: var(--verm); border-color: var(--verm); color: #fff; }
+  .btn:disabled { opacity: 0.5; cursor: default; }
+  .note { color: var(--muted); font-size: 0.8rem; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+  .seg button { font: inherit; font-size: 0.85rem; border: 0; background: var(--surface); color: var(--muted); padding: 7px 8px; cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--rule); }
+  .seg button.on { background: var(--blue); color: #fff; font-weight: 600; }
+  .seg button:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+  .clips { overflow-y: auto; flex: 1; padding: 8px; display: grid; gap: 4px; align-content: start; }
+  .clip { text-align: left; font: inherit; border: 1px solid transparent; background: none; color: var(--ink);
+    border-radius: 8px; padding: 9px 10px; cursor: pointer; display: grid; gap: 3px; }
+  .clip:hover { background: var(--band); }
+  .clip.sel { border-color: var(--blue); background: var(--blue-t); }
+  .clip:focus-visible { outline: 2px solid var(--blue); }
+  .clip .t { font-weight: 500; }
+  .clip .m { display: flex; gap: 6px; flex-wrap: wrap; font-size: 0.75rem; color: var(--muted); }
+  .tag { padding: 0 6px; border-radius: 4px; background: var(--band); }
+  .tag.paper { background: var(--amber-t); color: var(--amber-ink); }
+  main { padding: 20px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+  .runbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .runbar audio { height: 34px; max-width: 100%; }
+  .empty { color: var(--muted); padding: 40px 0; text-align: center; }
+  .layer { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px;
+    display: grid; gap: 10px; }
+  .layer > .hd { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .layer > .hd .id { font: 600 0.75rem var(--mono); color: var(--blue); }
+  .layer > .hd h3 { margin: 0; font-size: 1rem; }
+  .layer > .hd .time { margin-left: auto; font: 0.8rem var(--mono); color: var(--muted); }
+  .transcript { font-size: 1.3rem; }
+  .words { display: flex; flex-wrap: wrap; gap: 6px; }
+  .word { display: grid; justify-items: center; padding: 4px 8px 3px; border-radius: 6px; background: var(--band); min-width: 40px; }
+  .word.lo { background: var(--verm-t); } .word.mid { background: var(--amber-t); }
+  .word .p { font: 0.7rem var(--mono); color: var(--muted); }
+  .word.lo .p { color: var(--verm-ink); } .word.mid .p { color: var(--amber-ink); }
+  .stats { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; color: var(--muted); }
+  .stats b { color: var(--ink); font-family: var(--mono); font-weight: 500; }
+  .tokens { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tok { padding: 2px 8px; border-radius: 6px; border: 1.5px solid var(--rule); }
+  .tok.TRIG { border-color: var(--blue); background: var(--blue-t); }
+  .tok.ARG { border-color: var(--green); background: var(--green-t); }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted); }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; border: 1.5px solid var(--rule); }
+  .legend i.TRIG { border-color: var(--blue); background: var(--blue-t); } .legend i.ARG { border-color: var(--green); background: var(--green-t); }
+  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 0.92rem; }
+  .kv dt { color: var(--muted); } .kv dd { margin: 0; font-family: var(--mono); }
+  .contrib { display: grid; grid-template-columns: 70px 1fr 64px; gap: 3px 10px; align-items: center; font-size: 0.8rem; }
+  .contrib .name { font-family: var(--mono); color: var(--muted); }
+  .contrib .val { font-family: var(--mono); text-align: right; color: var(--muted); }
+  .bar { position: relative; height: 12px; background: var(--band); border-radius: 3px; }
+  .bar .zero { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--faint); }
+  .bar .fill { position: absolute; top: 1px; bottom: 1px; border-radius: 2px; }
+  .bar .fill.pos { background: var(--green); } .bar .fill.neg { background: var(--verm); }
+  details.more summary { cursor: pointer; color: var(--muted); font-size: 0.85rem; }
+  .gauge { position: relative; height: 34px; margin: 8px 0 18px; }
+  .gauge .track { position: absolute; left: 0; right: 0; top: 13px; height: 8px; border-radius: 4px;
+    background: linear-gradient(90deg, var(--amber-t), var(--green-t)); border: 1px solid var(--rule); }
+  .gauge .tau { position: absolute; top: 4px; bottom: 4px; width: 2px; background: var(--ink); }
+  .gauge .tau span, .gauge .s span { position: absolute; top: 28px; transform: translateX(-50%); font: 0.75rem var(--mono); white-space: nowrap; color: var(--muted); }
+  .gauge .s { position: absolute; top: 8px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--blue); border: 2px solid var(--surface); }
+  .gauge .s span { color: var(--blue); top: -18px; font-weight: 600; }
+  .gauge .ends { position: absolute; top: 28px; font: 0.7rem var(--mono); color: var(--faint); }
+  .decision { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .big { font-weight: 700; font-size: 1.05rem; padding: 6px 14px; border-radius: 8px; }
+  .big.A { background: var(--green-t); color: var(--green-ink); } .big.B { background: var(--amber-t); color: var(--amber-ink); }
+  .big.ask { background: var(--verm-t); color: var(--verm-ink); }
+  .plan { border-radius: 8px; padding: 10px 12px; background: var(--band); display: grid; gap: 6px; }
+  .plan.ghost { opacity: 0.75; }
+  .plan .ty { font: 600 0.75rem var(--mono); letter-spacing: 0.05em; }
+  .reply { font-size: 1.15rem; padding: 12px 16px; border-radius: 10px; background: var(--blue-t); border-left: 4px solid var(--blue); }
+  .verdict { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .ok { color: var(--green-ink); font-weight: 600; } .bad { color: var(--verm-ink); font-weight: 600; } .neutral { color: var(--amber-ink); font-weight: 600; }
+  .timeline { display: flex; height: 22px; border-radius: 5px; overflow: hidden; border: 1px solid var(--rule); }
+  .timeline div { display: grid; place-items: center; font: 0.7rem var(--mono); color: #fff; min-width: 2px; overflow: hidden; white-space: nowrap; }
+  .timeline .asr { background: var(--blue); } .timeline .parse { background: var(--slate); } .timeline .llm { background: var(--amber); }
+  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--rule); border-top-color: var(--blue); border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: -2px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
+  .err { color: var(--verm-ink); background: var(--verm-t); padding: 10px 14px; border-radius: 8px; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } aside { border-right: 0; border-bottom: 1px solid var(--rule); } .clips { max-height: 300px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>ARIA <span>· spoken command routing, live</span></h1>
+  <div class="status" id="status"><span class="chip wait"><span class="dot"></span>connecting…</span></div>
+</header>
+<div class="layout">
+  <aside>
+    <div class="mic">
+      <h2>Your voice</h2>
+      <div class="runbar">
+        <button class="btn" id="micBtn" type="button">● Record</button>
+        <span class="note mono" id="micTime"></span>
+      </div>
+      <div class="note">Say one command, then stop. The audio stays in memory on this laptop and is never saved.</div>
+    </div>
+    <div class="mic">
+      <h2>Router threshold</h2>
+      <div class="seg" role="radiogroup" aria-label="Threshold rule">
+        <button type="button" role="radio" aria-checked="true" class="on" data-m="system">System τ (E4b)</button>
+        <button type="button" role="radio" aria-checked="false" data-m="brief">Brief τ (E4)</button>
+      </div>
+      <div class="note" id="tauNote"></div>
+    </div>
+    <div style="padding:14px 16px 4px"><h2>SLURP test recordings</h2></div>
+    <div class="clips" id="clips"></div>
+  </aside>
+  <main id="main">
+    <div class="empty" id="empty">Pick a recording on the left (or record your own), then press <b>Run</b>.<br>
+      Each command goes through the recogniser, Tier A, the router and, if needed, the LLM.</div>
+  </main>
+</div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+let clips = [], selected = null, busy = false, cfg = null, tauMode = "system";
+const TAU_NOTES = {
+  system: "Chosen on calibration clips with the LLM's real answers (E4b). Escalates only commands Tier A is very likely to get wrong (~13% on test).",
+  brief: "The original rule (E4): chosen from Tier A's outcomes only, one threshold per risk class. Escalates ~96% of commands."};
+function tauText() {
+  if (!cfg) return "";
+  const m = cfg.tau_modes[tauMode], t = m.taus;
+  return m.policy === "global" ? `τ = ${t.global}` : `τ read ${t.read} / write ${t.write}`;
+}
+function setMode(m) {
+  tauMode = m;
+  document.querySelectorAll(".seg button").forEach(b => { const on = b.dataset.m === m; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
+  $("#tauNote").textContent = TAU_NOTES[m] + (cfg ? " " + tauText() + "." : "");
+  const c = $("#tauChip"); if (c) c.textContent = `router ${cfg.router} active · ${tauText()}`;
+}
+document.querySelector(".seg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setMode(b.dataset.m); });
+
+async function poll() {
+  try {
+    const st = await (await fetch("/api/status")).json();
+    cfg = st.config;
+    const asrOk = st.loading === "ready", llmOk = st.llm === "ready";
+    const chip = (cls, txt) => `<span class="chip ${cls}"><span class="dot"></span>${esc(txt)}</span>`;
+    let h = chip(asrOk ? "ok" : (st.loading === "failed" ? "bad" : "wait"), asrOk ? "Whisper + Tier A + router ready" : st.loading);
+    h += chip(llmOk ? "ok" : (String(st.llm).startsWith("not") ? "bad" : "wait"), llmOk ? "LLM 7B ready" : "LLM: " + st.llm);
+    if (cfg) h += `<span class="chip ${asrOk ? "ok" : "wait"}"><span class="dot"></span><span id="tauChip"></span></span>`;
+    $("#status").innerHTML = h;
+    if (cfg) setMode(tauMode);
+    if (st.error) $("#main").innerHTML = `<div class="err">${esc(st.error)}</div>`;
+    if (!(asrOk && llmOk) && st.loading !== "failed") setTimeout(poll, 2000);
+  } catch (e) { setTimeout(poll, 2000); }
+}
+
+async function loadClips() {
+  clips = await (await fetch("/api/clips")).json();
+  $("#clips").innerHTML = clips.map((c, i) => `
+    <button class="clip" type="button" data-i="${i}">
+      <span class="t">“${esc(c.gold_text)}”</span>
+      <span class="m"><span class="tag">${esc(c.device.replace("_", "-"))}</span><span class="tag">${esc(c.scenario)}</span>
+      ${c.note ? `<span class="tag paper">${esc(c.note)}</span>` : ""}</span>
+    </button>`).join("");
+  $("#clips").addEventListener("click", e => {
+    const b = e.target.closest(".clip"); if (!b) return;
+    document.querySelectorAll(".clip").forEach(x => x.classList.toggle("sel", x === b));
+    selectClip(clips[+b.dataset.i]);
+  });
+}
+
+function selectClip(c) {
+  selected = c;
+  $("#main").innerHTML = `
+    <div class="runbar">
+      <button class="btn primary" id="runBtn" type="button">Run</button>
+      <audio controls src="/api/audio?id=${encodeURIComponent(c.id)}"></audio>
+      <span class="note">gold: <b>${esc(c.gold_intent)}</b> ${c.gold_entities.length ? esc(c.gold_entities.map(e => e[0] + " = " + e[1]).join(", ")) : "(no slots)"}</span>
+    </div><div id="result"></div>`;
+  $("#runBtn").onclick = () => run("/api/run_clip", JSON.stringify({id: c.id, tau: tauMode}), "application/json");
+}
+
+async function run(url, body, ctype) {
+  if (busy) return; busy = true;
+  document.querySelectorAll("#runBtn, #micBtn").forEach(b => b.disabled = true);
+  const res = $("#result") || (() => { $("#main").innerHTML = `<div id="result"></div>`; return $("#result"); })();
+  const t0 = performance.now();
+  res.innerHTML = `<div class="layer"><div class="hd"><span class="spinner"></span><h3 id="prog">Transcribing and routing…</h3></div>
+    <div class="note">Whisper takes ~2 s on this CPU; an escalated command adds ~7 s for the 7B LLM.</div></div>`;
+  const tick = setInterval(() => { const p = $("#prog"); if (p) p.textContent = `Working… ${((performance.now() - t0) / 1000).toFixed(1)} s`; }, 200);
+  try {
+    const r = await fetch(url, {method: "POST", headers: {"Content-Type": ctype}, body});
+    const out = await r.json();
+    res.innerHTML = r.ok ? render(out) : `<div class="err">${esc(out.error)}</div>`;
+    const ask = $("#askB");
+    if (ask) ask.onclick = () => askTierB(out.L1.text);
+  } catch (e) { res.innerHTML = `<div class="err">${esc(e)}</div>`; }
+  clearInterval(tick); busy = false;
+  document.querySelectorAll("#runBtn, #micBtn").forEach(b => b.disabled = false);
+}
+
+async function askTierB(text) {
+  const box = $("#askBox"); box.innerHTML = `<span class="spinner"></span> asking the LLM…`;
+  const r = await (await fetch("/api/tierb", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({text})})).json();
+  box.innerHTML = planBox(r.plan, `Tier B would answer (LLM, ${r.secs.toFixed(1)} s)`, false);
+}
+
+const fmt = (x, d = 2) => (x === null || x === undefined) ? "–" : Number(x).toFixed(d);
+function slotsText(slots) {
+  if (!slots) return "(none)";
+  const items = Array.isArray(slots) ? slots : Object.entries(slots);
+  return items.length ? items.map(([k, v]) => `${esc(k)} = ${esc(v)}`).join("<br>") : "(none)";
+}
+function planBox(plan, title, ghost) {
+  if (!plan) return `<div class="plan ghost"><span class="ty">NO PLAN</span><span class="note">${esc(title)}</span></div>`;
+  const body = plan.type === "PLAN" ? `<dl class="kv"><dt>intent</dt><dd>${esc(plan.intent)}</dd><dt>slots</dt><dd>${slotsText(plan.slots)}</dd></dl>`
+    : plan.type === "CLARIFY" ? `<div>“${esc(plan.question)}”</div>` : "";
+  return `<div class="plan ${ghost ? "ghost" : ""}"><span class="note">${esc(title)}</span><span class="ty">${esc(plan.type)}</span>${body}</div>`;
+}
+
+function render(o) {
+  const L1 = o.L1, L2 = o.L2, L3 = o.L3, L4 = o.L4;
+  let h = "";
+  const words = (L1.words || []).map(w => `<span class="word ${w.p < 0.5 ? "lo" : w.p < 0.8 ? "mid" : ""}"><span>${esc(w.w)}</span><span class="p">${w.p.toFixed(2)}</span></span>`).join("");
+  h += `<section class="layer"><div class="hd"><span class="id">L1</span><h3>Recogniser (Whisper small.en)</h3><span class="time">${fmt(L1.secs)} s</span></div>
+    <div class="transcript">${esc(L1.text) || "<span class='note'>(nothing heard)</span>"}</div>
+    <div class="words">${words}</div>
+    <div class="stats"><span>avg log-p <b>${fmt(L1.avg_lp)}</b></span><span>least confident word log-p <b>${fmt(L1.min_lp)}</b></span>
+      <span>no-speech p <b>${fmt(L1.p_ns, 3)}</b></span><span>audio <b>${fmt(L1.dur_s, 1)} s</b></span>
+      <span>speech gate <b>${o.gate.pass ? "pass" : "ask again"}</b></span></div>
+    <div class="legend"><span><i style="background:var(--verm-t);border-color:var(--verm-t)"></i>word p &lt; 0.5</span><span><i style="background:var(--amber-t);border-color:var(--amber-t)"></i>0.5–0.8</span></div></section>`;
+  if (!o.gate.pass) {
+    h += `<section class="layer"><div class="decision"><span class="big ask">Ask again</span><span>${esc(o.gate.reason)}</span></div></section>`;
+    return h + replyBlock(o);
+  }
+  const toks = L2.tokens.map((t, i) => `<span class="tok ${L2.roles[i]}">${esc(t)}</span>`).join("");
+  const maxC = Math.max(0.5, ...Object.values(L2.contributions).map(Math.abs));
+  const bars = Object.entries(L2.contributions).map(([k, v]) => {
+    const w = Math.abs(v) / maxC * 50;
+    return `<span class="name">${esc(k)}</span><span class="bar"><span class="zero"></span><span class="fill ${v >= 0 ? "pos" : "neg"}" style="${v >= 0 ? `left:50%;width:${w}%` : `left:${50 - w}%;width:${w}%`}"></span></span><span class="val">${v >= 0 ? "+" : ""}${v.toFixed(2)}</span>`;
+  }).join("");
+  h += `<section class="layer"><div class="hd"><span class="id">L2</span><h3>Tier A parser + routing features</h3><span class="time">${(L2.secs * 1000).toFixed(1)} ms</span></div>
+    <div class="tokens">${toks}</div>
+    <div class="legend"><span><i class="TRIG"></i>trigger word</span><span><i class="ARG"></i>argument (slot value)</span><span><i></i>function word</span></div>
+    ${L2.no_parse ? `<div class="neutral">Tier A found no intent (NO_PARSE).</div>` :
+      `<dl class="kv"><dt>Tier A intent</dt><dd>${esc(L2.intent)}</dd><dt>slots</dt><dd>${slotsText(L2.slots)}</dd>${L2.missing.length ? `<dt>missing</dt><dd>${esc(L2.missing.join(", "))}</dd>` : ""}</dl>`}
+    <details class="more"><summary>Why the router scored it this way: each feature's push on the R2 score (logit)</summary>
+      <div class="contrib" style="margin-top:8px">${bars}</div>
+      <div class="note" style="margin-top:6px">Green pushes toward “trust Tier A”, vermilion toward “escalate”. a_TRIG / a_ARG / a_FUNC = least confident trigger / argument / function word.</div></details></section>`;
+  const tierLbl = L3.tier === "A" ? "Tier A (rules, ms)" : "Tier B (LLM)";
+  const gauge = L3.s === null ? "" : `<div class="gauge"><div class="track"></div>
+      <div class="tau" style="left:${L3.tau * 100}%"><span>τ = ${fmt(L3.tau)}</span></div>
+      <div class="s" style="left:${L3.s * 100}%"><span>s = ${fmt(L3.s)}</span></div>
+      <span class="ends" style="left:0">0</span><span class="ends" style="right:0">1</span></div>`;
+  h += `<section class="layer"><div class="hd"><span class="id">L3</span><h3>Router (${esc(L3.router)}, calibrated probability that Tier A's plan executes correctly)</h3><span class="time">${(L3.secs * 1000).toFixed(2)} ms</span></div>
+    <div class="note">Threshold rule: ${esc(o.tau_label)}${L3.risk_class ? ` · risk class of “${esc(L2.intent)}”: ${esc(L3.risk_class)}` : ""}</div>
+    ${gauge}<div class="decision"><span class="big ${L3.tier}">→ ${tierLbl}</span><span>${esc(L3.reason)}</span></div></section>`;
+  let plans = planBox(L4.plan, L4.tier === "A" ? "Plan from Tier A" : `Plan from Tier B (${esc(L4.llm)})`, false);
+  if (L4.tier === "B" && o.tier_a_plan) plans += planBox(o.tier_a_plan, "What Tier A would have done (not used)", true);
+  if (L4.tier === "A") plans += `<div id="askBox"><button class="btn" id="askB" type="button">Ask Tier B anyway (for comparison)</button></div>`;
+  h += `<section class="layer"><div class="hd"><span class="id">L4</span><h3>Plan</h3><span class="time">${fmt(L4.secs)} s</span></div>${plans}</section>`;
+  return h + replyBlock(o);
+}
+
+function replyBlock(o) {
+  let h = `<section class="layer"><div class="hd"><span class="id">→</span><h3>Reply</h3><span class="time">total ${fmt(o.total_secs)} s</span></div>
+    <div class="reply">${esc(o.reply)}</div>`;
+  const a = o.L1.secs, b = o.L2 ? o.L2.secs + (o.L3 ? o.L3.secs : 0) : 0, c = o.L4 ? o.L4.secs : 0, tot = Math.max(a + b + c, 0.001);
+  h += `<div class="timeline"><div class="asr" style="width:${a / tot * 100}%">ASR ${fmt(a, 1)} s</div><div class="parse" style="width:${b / tot * 100}%"></div>${c > 0 ? `<div class="llm" style="width:${c / tot * 100}%">LLM ${fmt(c, 1)} s</div>` : ""}</div>`;
+  if (o.outcome) {
+    const oc = o.outcome, plan = o.L4 ? o.L4.plan : null;
+    const sys = !plan ? `<span class="neutral">asked again (not executed)</span>` : plan.type !== "PLAN" ? `<span class="neutral">${esc(plan.type)}: not executed</span>`
+      : oc.system.y_exec ? `<span class="ok">✓ executes correctly</span>`
+      : oc.system.y_intent ? `<span class="neutral">◐ right intent, slots differ from gold: would not execute correctly</span>` : `<span class="bad">✗ wrong intent</span>`;
+    const ta = oc.tier_a ? (oc.tier_a.y_exec ? `<span class="ok">✓</span>` : oc.tier_a.y_intent ? `<span class="neutral">◐ (right intent, wrong slots)</span>` : `<span class="bad">✗</span>`) : "–";
+    h += `<div class="verdict"><span>Against gold (<b>${esc(oc.gold_intent)}</b>${oc.gold_slots.length ? ": " + esc(oc.gold_slots.map(e => e[0] + " = " + e[1]).join(", ")) : ""}):</span>${sys}
+      <span class="note">Tier A alone would have been ${ta}</span></div>`;
+  }
+  return h + `</section>`;
+}
+
+// ---------------- microphone: 16 kHz mono WAV built in the browser, sent once, never stored ----------------
+let rec = null;
+$("#micBtn").onclick = async () => {
+  if (rec) return stopRec();
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio: {channelCount: 1, echoCancellation: true, noiseSuppression: false}});
+    const ctx = new AudioContext(), src = ctx.createMediaStreamSource(stream), proc = ctx.createScriptProcessor(4096, 1, 1);
+    const chunks = [];
+    proc.onaudioprocess = e => chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+    src.connect(proc); proc.connect(ctx.destination);
+    const t0 = performance.now();
+    rec = {stream, ctx, proc, src, chunks, timer: setInterval(() => { $("#micTime").textContent = ((performance.now() - t0) / 1000).toFixed(1) + " s"; }, 100)};
+    $("#micBtn").textContent = "■ Stop"; $("#micBtn").classList.add("rec");
+    document.querySelectorAll(".clip").forEach(x => x.classList.remove("sel"));
+    $("#main").innerHTML = `<div class="runbar"><span class="note">Recording… press Stop when you have finished the command.</span></div><div id="result"></div>`;
+  } catch (e) {
+    $("#main").innerHTML = `<div class="err">Microphone not available: ${esc(e.message || e)}. Open this page in Chrome or Edge at http://127.0.0.1:8765 and allow the microphone.</div>`;
+  }
+};
+function stopRec() {
+  const r = rec; rec = null; clearInterval(r.timer);
+  r.proc.disconnect(); r.src.disconnect(); r.stream.getTracks().forEach(t => t.stop());
+  $("#micBtn").textContent = "● Record"; $("#micBtn").classList.remove("rec");
+  const n = r.chunks.reduce((a, c) => a + c.length, 0), all = new Float32Array(n);
+  let off = 0; for (const c of r.chunks) { all.set(c, off); off += c.length; }
+  const wav = toWav16k(all, r.ctx.sampleRate); r.ctx.close();
+  run("/api/run_audio?tau=" + tauMode, wav, "audio/wav");
+}
+function toWav16k(x, sr) {
+  const ratio = sr / 16000, n = Math.floor(x.length / ratio), y = new Int16Array(n);
+  for (let i = 0; i < n; i++) {           // average over each source window (simple anti-aliasing), then 16-bit PCM
+    const a = Math.floor(i * ratio), b = Math.min(Math.floor((i + 1) * ratio), x.length);
+    let s = 0; for (let j = a; j < b; j++) s += x[j];
+    const v = Math.max(-1, Math.min(1, s / Math.max(b - a, 1)));
+    y[i] = v < 0 ? v * 0x8000 : v * 0x7fff;
+  }
+  const buf = new ArrayBuffer(44 + y.length * 2), dv = new DataView(buf);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, "RIFF"); dv.setUint32(4, 36 + y.length * 2, true); w(8, "WAVE"); w(12, "fmt "); dv.setUint32(16, 16, true);
+  dv.setUint16(20, 1, true); dv.setUint16(22, 1, true); dv.setUint32(24, 16000, true); dv.setUint32(28, 32000, true);
+  dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); w(36, "data"); dv.setUint32(40, y.length * 2, true);
+  new Int16Array(buf, 44).set(y);
+  return buf;
+}
+
+poll(); loadClips();
+</script>
+</body>
+</html>

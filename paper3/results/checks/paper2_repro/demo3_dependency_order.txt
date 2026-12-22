@@ -1,0 +1,58 @@
+==============================================================================
+DEMO 3 — spoken order vs dependency order
+==============================================================================
+
+Command: "generate a report for the marketing team after you filter them"
+  (report mentioned first, but it must be built AFTER the filter)
+
+  spoken order    : generate_report -> filter_employees
+      filter_employees.rows              5
+      generate_report.rows_covered       60
+      reply: "Done — I generate report, then filter employees."
+
+  dependency order: filter_employees -> generate_report
+      filter_employees.rows              5
+      generate_report.rows_covered       5
+      reply: "Done — I filter employees, then generate report."
+
+  >>> DIFFERENT RESULTS. Both said 'Done'. Mismatch on: generate_report.rows_covered
+
+------------------------------------------------------------------------------
+
+Command: "export it and filter sales"
+  (export mentioned first — running it first exports all 60 records)
+
+  spoken order    : export_data -> filter_employees
+      export_data.rows_exported          60
+      filter_employees.rows              11
+      reply: "Done — I export data, then filter employees."
+
+  dependency order: filter_employees -> export_data
+      export_data.rows_exported          11
+      filter_employees.rows              11
+      reply: "Done — I filter employees, then export data."
+
+  >>> DIFFERENT RESULTS. Both said 'Done'. Mismatch on: export_data.rows_exported
+
+------------------------------------------------------------------------------
+
+Command: "filter finance and generate report"
+  (already in a workable order; both modes should agree)
+
+  spoken order    : filter_employees -> generate_report
+      filter_employees.rows              12
+      generate_report.rows_covered       12
+      reply: "Done — I filter employees, then generate report."
+
+  dependency order: filter_employees -> generate_report
+      filter_employees.rows              12
+      generate_report.rows_covered       12
+      reply: "Done — I filter employees, then generate report."
+
+  (no difference for this one)
+
+------------------------------------------------------------------------------
+
+Where the two columns differ, the spoken-order run packaged data that
+had not been narrowed yet — a report describing the whole company, or
+an export of all 60 records. No error was raised in either case.

@@ -1,0 +1,10 @@
+group,feature,n,share_clips_correct,auc_predicting_correct
+svarah,avg_lp,6656,0.5563,0.5516
+svarah,min_lp,6656,0.5563,0.7454
+svarah,p_ns,6656,0.5563,0.5133
+slurp_test_headset,avg_lp,6281,0.5486,0.6297
+slurp_test_headset,min_lp,6281,0.5486,0.7556
+slurp_test_headset,p_ns,6281,0.5486,0.5335
+slurp_test_far_field,avg_lp,6797,0.3705,0.7136
+slurp_test_far_field,min_lp,6797,0.3705,0.7799
+slurp_test_far_field,p_ns,6797,0.3705,0.6108

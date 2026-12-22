@@ -1,0 +1,43 @@
+{
+  "n_trials_per_run": 69,
+  "repeats": 5,
+  "warmup": true,
+  "runs": [
+    {
+      "mean_ms": 4.021,
+      "p50_ms": 3.664,
+      "p95_ms": 6.06
+    },
+    {
+      "mean_ms": 3.722,
+      "p50_ms": 3.794,
+      "p95_ms": 5.591
+    },
+    {
+      "mean_ms": 3.68,
+      "p50_ms": 3.534,
+      "p95_ms": 5.534
+    },
+    {
+      "mean_ms": 3.719,
+      "p50_ms": 3.628,
+      "p95_ms": 5.752
+    },
+    {
+      "mean_ms": 3.704,
+      "p50_ms": 3.464,
+      "p95_ms": 5.603
+    }
+  ],
+  "mean_of_means_ms": 3.769,
+  "mean_of_p95_ms": 5.708,
+  "paper2_reported": {
+    "mean_ms": 7.5,
+    "p95_ms": 10.6
+  },
+  "power": {
+    "on_ac": true,
+    "ac_power_mode": "best_performance"
+  },
+  "written": "2026-09-25T22:50:02"
+}

@@ -1,0 +1,26 @@
+source,unit,metric,small_en,large_v3,delta
+"HR case study (Paper 2 pool, typed)",command,n_total,8.0,,
+"HR case study (Paper 2 pool, typed)",command,n_nested,8.0,,
+"HR case study (Paper 2 pool, typed)",command,share_spoken_ne_dependency,0.25,,
+"HR case study (Paper 2 pool, typed)",command,exec_correct_spoken,0.75,,
+"HR case study (Paper 2 pool, typed)",command,exec_correct_dependency,1.0,,
+STOP ASR text: Tier A + nested detector,clip,n_total,5003.0,5003.0,0.0
+STOP ASR text: Tier A + nested detector,clip,n_nested,806.0,806.0,0.0
+STOP ASR text: Tier A + nested detector,clip,share_spoken_ne_dependency,0.9757,0.9739,-0.0018000000000000238
+STOP ASR text: Tier A + nested detector,clip,exec_correct_spoken,0.0,0.0,0.0
+STOP ASR text: Tier A + nested detector,clip,exec_correct_dependency,0.201,0.1998,-0.0012000000000000066
+STOP gold text (same clips): Tier A + nested detector,clip,n_total,5003.0,5003.0,0.0
+STOP gold text (same clips): Tier A + nested detector,clip,n_nested,806.0,806.0,0.0
+STOP gold text (same clips): Tier A + nested detector,clip,share_spoken_ne_dependency,0.9785,0.9785,0.0
+STOP gold text (same clips): Tier A + nested detector,clip,exec_correct_spoken,0.0,0.0,0.0
+STOP gold text (same clips): Tier A + nested detector,clip,exec_correct_dependency,0.1985,0.1985,0.0
+STOP test gold parses,clip,n_total,75640.0,,
+STOP test gold parses,clip,n_nested,11990.0,,
+STOP test gold parses,clip,share_spoken_ne_dependency,0.9921601334445372,,
+STOP test gold parses,clip,exec_correct_spoken,0.0078398665554628,,
+STOP test gold parses,clip,exec_correct_dependency,1.0,,
+STOP test gold parses,utterance,n_total,33183.0,,
+STOP test gold parses,utterance,n_nested,5822.0,,
+STOP test gold parses,utterance,share_spoken_ne_dependency,0.9919271727928548,,
+STOP test gold parses,utterance,exec_correct_spoken,0.0080728272071453,,
+STOP test gold parses,utterance,exec_correct_dependency,1.0,,
