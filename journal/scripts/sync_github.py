@@ -29,7 +29,11 @@ SKIP_PREFIX = {
     "paper3": ["lab_kit", "cache"],
     "journal": ["cache", "cache_kaggle", "runs", "models_ft", "data/ft"],
 }
-SKIP_NAMES = {"CLAUDE.md", "kaggle.json", "aria_p3_results.zip", "_durations.json"}  # manifests: only the small id lists (*.jsonl skipped by extension)
+SKIP_NAMES = {"CLAUDE.md", "kaggle.json", "aria_p3_results.zip", "_durations.json"}
+# STOP Dataset License Agreement (datasets/stop/extracted/LICENSE.txt) s6.1-6.2: no derivative works, no distribution of
+# the data or its annotations. The STOP lexicon (gazetteer of annotated slot values), schema and nesting table are
+# derived from the annotations, so they stay local. STOP routers (trained models) are allowed under s2.
+SKIP_STOP_DERIVED = {"domains/stop/lexicon.json", "domains/stop/schema.json", "domains/stop/nested.json"}  # manifests: only the small id lists (*.jsonl skipped by extension)
 ALLOW_EXT = {".py", ".md", ".txt", ".json", ".csv", ".html", ".js", ".css", ".bat",
              ".sh", ".ps1", ".png", ".svg", ".ipynb", ".log", ".yml", ".yaml", ".toml"}
 PAPER_EXT = {".docx", ".pdf"}
@@ -60,6 +64,8 @@ def wanted(src_key, rel, with_paper):
             return False, "excluded folder"
     if src_key == "journal" and parts[0] == "paper" and not with_paper:
         return False, "manuscript (needs --with-paper)"
+    if posix in SKIP_STOP_DERIVED:
+        return False, "STOP-derived data (licence)"
     name = rel.name
     if name in SKIP_NAMES or name.startswith(".env") or ".bak" in name:
         return False, "excluded name"

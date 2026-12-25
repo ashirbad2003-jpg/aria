@@ -909,3 +909,107 @@ a copy of its code, data manifests, domains and caches (asr, features, seq, tier
   pages. Copy: paper/ARIA_journal_draft_S1-S5_2026-12-25.docx.
 - sync_github.py now also copies the small id lists in data/manifests (sample ids, STOP router split, ASR and noise
   plans), which Table 4 says are released; *.jsonl manifests and _durations.json stay out.
+- 2026-12-25: Ashirbad ran the force push for the other 9 repos (from Git Bash). GitHub check: 0 "Co-Authored-By:
+  Claude" lines left in all 9 (site 5 commits, profile 2, geomind 1, desk-pets-demo 1, stepwise-dsa-demo 1,
+  attention-placement 1, weather-dqi-audit 3, desk-pets 3, stepwise-dsa 98). Pages rebuilt; the live site says
+  "Automation and Computation" and the live CV PDF has the same SHA-256 as the rebuilt local copy.
+
+## 2026-12-25: review of journal Sections 1-5 and fixes
+- Review workflow (6 reviewers: EmergIN coverage, accuracy against code/results, consistency, language, references,
+  layout; each checked by a second, adversarial agent): 165 findings, 32 major; 1 refuted. Review data:
+  scratchpad review.json (not kept in the repo). Note: D:\voice rag\cmt1-3.pdf are ICACDS emails; the EmergIN reviews
+  are in "Conference Management Toolkit - View review.pdf".
+- Accuracy fixes (all checked in code/results before editing):
+  - Headline system numbers come from the run with the out-of-domain check OFF (results/EA); now stated in S1 and S4.
+  - The out-of-domain rule was chosen on SLURP dev + the 40 HR refusal texts + half of Svarah (3,472, small.en,
+    results/J5/choice.json) and tested on the other half (3,142) + 17 held-out HR texts; now in S4, S5, Table 3, Fig. 2.
+  - The validator checks answer type, intent and slot names only (aria/tier_b_local.py _validate_plan), not values.
+  - The parser is the conference paper's (identical lexicon/schema hashes); "rebuilds every stage" removed.
+  - The fallback is scored on SLURP only; Timers/STOP/Svarah/noise get recogniser + parser + routers.
+  - The rules do not estimate P_B per score band; S3 now says they search the threshold on calibration outcomes.
+  - Fine-tuning: lowest dev loss at step 600 (0.0804); early stopping ended at step 900; step-600 adapters kept.
+  - No CLARIFY targets in training; clarify = 0 on all fine-tuned runs; no longer claimed as a working output.
+  - Recogniser features described as in aria/asr_whisper.py (duration-weighted segment avg_logprob, lowest word
+    log-prob, max no-speech over segments); parser intent = argmax summed trigger weight, ties by training prior.
+  - "Best router setting" named (R3, system rule, per risk class) with its paired difference vs Tier B only
+    (+0.04 points, CI -0.21 to 0.31, p 0.768, results/EA/comparisons.csv); 4-bit vs 16-bit stated as -1.00 points
+    (CI -2.63 to 0.50); 54.67% at the conference rule is the fallback alone (J escalates 600/600, J4E4/summary.csv).
+  - Cost notation unified (c_w, c_n; c_e for the parser-only rule); rationale for 5:1 given; sweep wording neutral.
+  - The escalation cap was introduced after the sample results were seen; disclosed in S5.2.
+  - STOP label for nested commands defined (outermost intent, nested words inside slot values: build_manifests.py).
+- Licence finding: the STOP Dataset License Agreement (datasets/stop/extracted/LICENSE.txt, s6.1-6.2, 6.9) forbids
+  derivative works and distributing the data or annotations. The public repo holds paper3/ and journal/
+  domains/stop/{lexicon,schema,nested}.json (gazetteer of annotated slot values). sync_github.py now excludes them;
+  removing them from GitHub (and from history) is waiting for Ashirbad's decision. Timers and Such is CC0, Svarah CC BY 4.0.
+- References: 2 web-fetch workflows (each record re-checked by a second agent). Converted to published versions:
+  QLoRA, Timers and Such, Shin et al., Geifman, FrugalGPT (TMLR 2024), RouteLLM (ICLR 2025, published title
+  "...from Preference Data"), Hybrid LLM, token-level cascades, ToolEmu (ICLR 2024), AutoMix (NeurIPS 2024),
+  Varshney, Geng (EMNLP), ESPnet-SLU, Li et al. (ICASSP), He and Garner (Interspeech); pages filled for Zadrozny
+  and DolphinAttack. Added: Hazen et al. 2002, Bohus and Rudnicky 2005, Jitkrittum et al. 2023, Kamath et al. 2020,
+  Larson et al. 2019, Diwan et al. 2021 (MUCS), Bisani and Ney 2004, Brier 1950, Fawcett 2006, Efron and Tibshirani
+  1993, scikit-learn, PyTorch, Transformers, PEFT, spaCy, faster-whisper, CTranslate2, llama.cpp, Ollama,
+  whisper-large-v3 model card, bitsandbytes. Not confirmed (left as they were): LoRA ICLR version, RED-ACE, Wornow
+  PVLDB, Minkova, Prucha, VoiceAgentBench, Edu et al. issue/year.
+- Builder: equations set with upright words/subscripts/tier labels; figure width capped at the text block; numeric
+  table columns right-aligned; tables up to 20 rows kept on one page; line numbers in review builds; --final warns
+  about pending references and empty sections; book and online (software) reference types.
+- Figures: Fig. 1 adds the L4 -> L6 path (question or refusal), the out-of-domain check in L2, darker labels;
+  Fig. 2 adds the Svarah halves and HR texts, the 120 refusals, a solid box for fallback answers.
+- Checks after the fixes: 153 ledger rows, 0 unsourced; 0 shared 8-word runs; build 0 warnings; 29 pages;
+  main text 8,053 words (over the plan's 6,100 for S1-S5: trim after S6). Copy:
+  paper/ARIA_journal_draft_S1-S5_reviewed_2026-12-25.docx.
+- New analysis scripts/ed_leakage_sensitivity.py -> results/ED/leakage_sensitivity.csv (reviewer 1 point 1; nothing
+  refitted; paired cluster bootstrap 1,000, seed 42, reduced - all on the same resample):
+  - SLURP whole test without the 74 train-text overlaps: Tier A 0.4035 -> 0.4012 (-0.0023 [-0.0057, -0.0002], p 0.022);
+    Tier B only 0.58 -> 0.5789 (-0.0011 [-0.0034, 0.0005]); R3 system risk 0.5804 -> 0.5793; R3 cap 0.75
+    0.5734 -> 0.5723 (-0.0012 [-0.0035, 0.0004]); oracle 0.6281 -> 0.627.
+  - Without the 175 recordings whose text is among the fine-tuning inputs: Tier B only 0.58 -> 0.5768
+    (-0.0032 [-0.0068, -0.0004], p 0.03).
+  - SLURP router population (12,873; 73 removed): R2 AUC 0.7569 -> 0.7552; R3 (5 seeds) 0.8225 -> 0.8214
+    (-0.0012 [-0.0028, -0.0001]).
+  - STOP router test (999; 206 removed): Tier A 0.2492 -> 0.2194 (-0.0298 [-0.0617, 0.0004], p 0.056); R2 AUC
+    0.7944 -> 0.8025, R3 0.8637 -> 0.8743 (both n.s.).
+  - Timers test (240; 36 removed): Tier A 0.90 -> 0.8873 (-0.0127 [-0.0241, -0.0017]); R2 AUC 0.9041 -> 0.9116 (n.s.);
+    R3 0.9372 -> 0.9293 (-0.0079 [-0.0199, -0.0008]).
+- New scripts/ea_sbins_ci.py -> results/EA/s_bins_ci.csv: bootstrap CIs (1,000 utterance resamples, seed 42) for the
+  router-score decile table; the rebuilt deciles match results/EA/s_bins.csv exactly (asserted). R3 top decile:
+  Tier A 0.9013 vs Tier B 0.8982, A - B +0.0031 [-0.0210, 0.0287], p 0.88; decile 9: -0.0241 [-0.0602, 0.0088], p 0.15;
+  deciles 1-8: Tier B ahead, every CI below 0. R2 top decile +0.0008 [-0.0286, 0.0256], p 0.996.
+- New scripts/j_rq1_paired.py -> results/J3/rq1_paired.csv: parser on small.en vs large-v3 transcripts, all 13,078
+  SLURP test recordings (runs/p3check and runs/lv3_full features), paired utterance bootstrap: intent 0.5989 -> 0.6404
+  (+0.0415 [0.0358, 0.0475]); plan 0.3652 -> 0.4033 (+0.0381 [0.0322, 0.0439]); no parse +0.0009 (p 0.286); gap
+  0.2337 -> 0.2371 (+0.0034 [-0.0012, 0.0084], p 0.146); far-field plan +0.0511 [0.0429, 0.0599], headset +0.0240
+  [0.0180, 0.0301].
+- Section 6 facts: workflow (8 gatherers + 8 verifiers) -> scratchpad s6facts.json; 1,299 facts, 17 verification
+  failures, all display/format or population-wording issues (handled when writing the ledger rows).
+- Figures 3 (decile chart from results/EA/s_bins_ci.csv) and 4 (accuracy against time from results/EA/curve.csv and
+  summary.csv): paper/figures/fig3_deciles.py, fig4_accuracy_time.py; palettes checked with the dataviz validator
+  (slots blue/orange and violet/aqua: CVD dE 26.6 and 27.0; contrast warnings handled by direct labels and markers).
+- Section 6 drafted (RQ1-RQ5, nested commands, deployment, overlap sensitivity; Tables 5-11, Figs. 3-4). Ledger:
+  677 rows, 0 unsourced; every S6 number has its own row where a verified fact or new result file holds it.
+  Similarity: 0 shared 8-word runs. Approximate wording ("about four points", "about half") replaced by exact values.
+  S5 statistics paragraph now describes the three added analyses. Main text (S1-S6) 10,901 words: over budget.
+- 2026-12-25 (later, after the usage reset): Sections 7 (discussion), 8 (threats to validity), 9 (conclusion),
+  declarations (10_declarations.md; funding, competing interests, CRediT and the AI-use statement left as notes for the
+  authors) and Appendix A-B (11_appendix.md: fallback system prompt verbatim from data/ft/ft_meta.json, two training
+  targets, released identifier files) drafted; abstract 247 words. Licence notes: Timers and Such CC0 1.0 (LICENSE file),
+  Svarah CC BY 4.0 (hf/README.md); MUSAN and RIRS_NOISES carry no clear licence statement in their folders, so the
+  data statement names only OpenSLR 17/28. The code-availability statement is not yet true while the STOP-derived files
+  are on GitHub (review note added). Checks: 678 ledger rows, 0 unsourced; 0 shared 8-word runs; main text 12,913 words.
+- Section 6 review (3 reviewers + 3 checkers, run wf_07254e3b-ce8 resumed after the usage reset): 92 findings, nearly all
+  confirmed. Fixed: "most wrong plans come from slot filling" (false: wrong intents and no-parse are the larger share;
+  now only says the gap does not narrow); write-class rate 21.87% is the per-risk-class R3 system row (labelled);
+  "806 failures" removed; decile-9 CI orientation; non-significant 35.50 -> 32.33 now with CI/p (-3.17 [-7.56, 1.00],
+  p 0.144); 30/125 vs 30/109 (fallback-only change) both given; signed differences throughout; RQ3 lead and Table 8
+  put the whole-test result first; terms unified (wrong action, write-class wrong-action rate); Svarah OOD shares
+  labelled small.en; 0.005 limit given as 0.50 points; memory unit GiB everywhere; S1 Svarah claims narrowed to
+  recognition and confidence; S5 now defines the error classes, the transcript-level WER share, the Svarah AUC, the
+  sign convention, the interaction, the pooled Timers CV, and the timing/memory/demo sources; S4 defines structure
+  recovery and the mock handler; precise cross-references.
+- New scripts/ea_all_pairs.py -> results/EA/comparisons_all.csv: paired difference vs Tier B only for every
+  whole-test operating point and R3 vs R2 at every cap (same bootstrap; the 21 rows shared with
+  results/EA/comparisons.csv reproduce it exactly). R3 - R2: cap 10% +0.0035 [-0.0007, 0.0087] p 0.106; 25% +0.0183;
+  50% +0.0184; 75% +0.0135 (all p < 0.002). Oracle - Tier B +0.0480 [0.0409, 0.0552].
+- Builder: tables longer than 12 rows break across pages with a repeated header; "< 0.002" kept on one line.
+- Checks: 762 ledger rows, 0 unsourced; 0 shared 8-word runs; build 0 warnings. Prose 13,973 words (over the plan):
+  trimming workflow running.
