@@ -26,10 +26,10 @@ SOURCES = {"paper3": VR / "aria_p3", "journal": VR / "aria_journal"}
 SKIP_DIR_NAMES = {".venv", "__pycache__", ".claude", "node_modules", ".git",
                   ".ipynb_checkpoints", ".pytest_cache"}
 SKIP_PREFIX = {
-    "paper3": ["lab_kit", "cache", "data/manifests"],
-    "journal": ["cache", "cache_kaggle", "runs", "models_ft", "data/manifests", "data/ft"],
+    "paper3": ["lab_kit", "cache"],
+    "journal": ["cache", "cache_kaggle", "runs", "models_ft", "data/ft"],
 }
-SKIP_NAMES = {"CLAUDE.md", "kaggle.json", "aria_p3_results.zip"}
+SKIP_NAMES = {"CLAUDE.md", "kaggle.json", "aria_p3_results.zip", "_durations.json"}  # manifests: only the small id lists (*.jsonl skipped by extension)
 ALLOW_EXT = {".py", ".md", ".txt", ".json", ".csv", ".html", ".js", ".css", ".bat",
              ".sh", ".ps1", ".png", ".svg", ".ipynb", ".log", ".yml", ".yaml", ".toml"}
 PAPER_EXT = {".docx", ".pdf"}

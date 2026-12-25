@@ -127,3 +127,5 @@ Resume with:
 3. J5 Tier A out-of-domain check.
 4. Later: the journal demo (see "Demo requirement").
 Nothing is running: no background jobs, no Kaggle session, the RunPod pod is terminated.
+- 2026-12-22 evening: code pushed to the public repo github.com/ashirbad2003-jpg/aria (paper3/ + journal/, commit 9fd4dee; see RUN_LOG). Manuscript drafts (paper/) not pushed yet: Ashirbad to decide. After new work: scripts/sync_github.py, then commit + push in D:\voice rag\aria_github. NEXT is still Section 5.
+- 2026-12-25: Section 5 drafted (Table 3 corpora/splits from results/ED/corpus_table.csv, Figure 2 protocol, fallback evaluation sets, metrics, statistics, compute, Table 4 settings) -> paper/ARIA_journal_draft_S1-S5_2026-12-25.docx. NEXT: Section 6 results (RQ1-RQ5, nested commands, deployment), then 7-9, abstract, appendix A (prompt + schema), B, C.

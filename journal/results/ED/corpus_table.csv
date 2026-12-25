@@ -1,0 +1,15 @@
+corpus,part,recordings,utterances,speakers,hours,headset,far_field,used_for,note
+slurp,train,40493,9209,160,32.16,19367,21126,"parser induction, router training, fallback fine-tuning",
+slurp,calib,10133,2303,144,8.07,4841,5292,"isotonic calibration, thresholds, fallback calibration answers",
+slurp,dev,8690,2033,137,6.9,4173,4517,"parser settings, out-of-domain rule, fine-tuning early stop",
+slurp,test,13078,2974,142,10.25,6281,6797,final scores (once per configuration),
+stop,official train (text only),120929,100085,,,,,parser induction and nesting detector,no audio
+stop,official dev (text only),33387,15153,,,,,"parser settings (lexicon size, ranking statistic)",no audio
+stop,"official test audio, router train",3003,1311,,2.73,,,router training,"5,003 test clips sampled by utterance (seed 42), split 60/20/20 by utterance"
+stop,"official test audio, router calib",1001,449,,0.95,,,"isotonic calibration, thresholds","5,003 test clips sampled by utterance (seed 42), split 60/20/20 by utterance"
+stop,"official test audio, router test",999,442,,0.92,,,final scores,"5,003 test clips sampled by utterance (seed 42), split 60/20/20 by utterance"
+timers,train,1295,1295,59,1.52,,,"parser induction, router training",
+timers,calib,345,345,15,0.4,,,"calibration, thresholds",
+timers,dev,271,271,11,0.29,,,parser settings,
+timers,test,240,240,10,0.28,,,final scores,
+svarah,all,6656,6656,,9.61,,,"accent robustness, out-of-domain check",no intents; 19 primary languages; no speaker ids in the release

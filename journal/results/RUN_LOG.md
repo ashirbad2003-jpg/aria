@@ -851,3 +851,61 @@ a copy of its code, data manifests, domains and caches (asr, features, seq, tier
     the JSON plan cannot repeat a slot type.
   - Checks: 57 ledger rows, 0 unsourced; 0 shared 8-word runs (9 overlaps found and reworded); build 0 warnings;
     Word 19 pages; main text 5,337 words. Copy: paper/ARIA_journal_draft_S1-S4_2026-12-22.docx.
+
+## 2026-12-22 evening: code published to the public GitHub repo ashirbad2003-jpg/aria
+
+- Ashirbad asked for everything to go in the public `aria` repo (not a separate private one). Before this the repo held
+  only a README and 5 images (one commit, 29 Nov), and no project folder was under version control.
+- Clone: `D:\voice rag\aria_github` (new folder; nothing written into aria_p3). Copy script:
+  `scripts/sync_github.py` (`--dry-run` to list and scan; `--with-paper` adds paper/). It copies aria_p3 -> `paper3/`
+  and aria_journal -> `journal/`, skipping .venv, lab_kit (Ollama blobs 6.6 GB), models_ft, runs, cache*,
+  data/manifests, data/ft, CLAUDE.md, .env*, *.jsonl/.parquet/.npz/.zip, files over 20 MB; R3 router .pt files in
+  domains/ are kept (about 7.5 kB each).
+- Scan of the selected files: 0 secret-pattern hits; the email-like matches were file names containing "@" and one
+  example.com test address. 17 files mention Claude (lab runbooks and kit messages); left as they are.
+- Commit 9fd4dee pushed to main: 557 copied files + .gitignore + README (ICACDS paper added, "Automation and
+  Computing" corrected to "Automation and Computation", folder guide, data licence note). GitHub shows 564 files.
+  Repo description updated (no longer says "Code private").
+- Not published: journal/paper (manuscript drafts), waiting for Ashirbad's decision.
+- To update later: run `scripts/sync_github.py`, then in `D:\voice rag\aria_github`: git add -A, commit, push
+  (git rm any file the script lists as no longer selected).
+- Later the same evening: Ashirbad asked to remove Claude from the repo's contributors. Local history rewritten with
+  git filter-branch (msg-filter drops the "Co-Authored-By: Claude" line): b5acfa7 -> 534fbb4, 9fd4dee -> 8410b7a; file
+  tree unchanged (8c96dbe). Publishing it needs a force push, which auto mode does not allow me to run, so Ashirbad
+  runs it. 9 more of his repos have the same trailer (site 4 commits, profile 2, geomind 1, desk-pets-demo 1,
+  stepwise-dsa-demo 1, attention-placement 1, weather-dqi-audit 1 of 3, desk-pets 2 of 3, stepwise-dsa 98 of 98);
+  not touched yet.
+- Ashirbad ran the aria force push (GitHub main = 8410b7a, no Claude trailer). He then asked for "Computation"
+  everywhere and the same rewrite in all repos.
+  - Site (Desktop/portfolio): index.html fixed; CV rebuilt from Desktop/cv/cv.html (fixed there too) with Edge
+    headless, phone number left out of the site copy as before; text diff vs the old PDFs = only the conference name;
+    2 pages. Commit e933887 (before the rewrite).
+  - Claude co-author line removed by filter-branch in 9 repos (site and desk-pets in their Desktop clones, the other 7
+    cloned to C:\Users\ASHIRBAD SAI\github_rewrite): 0 trailers left, file trees unchanged. Force push left to Ashirbad.
+  - Not changed (submitted or plagiarism-checked): the Paper 3 versions and ICACDS camera-ready (reference 7 says
+    "Automation and Computing"; fix at Springer proof stage), the Dissertation-I thesis and report, old CV PDFs
+    without a source (Desktop/Ashirbad_Sai_CV_from_Drive.pdf, Downloads/Ashirbad_Sai_CV_PhD.pdf).
+
+## 2026-12-25: journal Section 5 (experimental setup) drafted
+- New script scripts/ed_corpus_table.py -> results/ED/corpus_table.csv (Table 3): recordings, utterances, speakers,
+  hours (sum of manifest dur_s) per corpus x part. Check: SLURP train has 9,209 utterances, the number the parser and
+  the fine-tuning data use. STOP utterances = distinct utt_key (train text 100,085 of 120,929 rows; dev text 15,153).
+  Svarah: 19 primary languages, no speaker ids.
+- Facts checked in code while writing: SLURP calibration = 20% of train slurp_ids (build_manifests.py), Timers
+  calibration = 20% of train speakers; STOP router split 60/20/20 by utterance (stop_split.py); STOP 5,003 clips sampled
+  by utterance within domain (make_asr_plan.py); the 600 sample is drawn from the parsed + gated Paper 3 test population,
+  equal numbers per R2 raw-score decile (tierb.py); router population = gate pass and parsed (train_router.py);
+  bootstrap clusters slurp_id / utt_key / Timers normalised sentence (router_stats.py); p = 2 x min tail share, so
+  with 1,000 resamples the smallest non-zero p is 0.002 and "no resample crossed zero" is written as p < 0.002.
+- Correction found: the parser lexicon files are identical to Paper 3's (same version hashes) and their k and ranking
+  statistic were tuned on dev text in Paper 3 (aria_p3/results/tierA/*_k_tuning.csv): k = 100 SLURP, 200 STOP,
+  3 Timers. Section 4 said "top 100 lemmas" for all corpora; now says "for SLURP" and points to Section 5.
+- Figure 2 (paper/figures/fig2_protocol.py): which part is fitted on which split; label-overflow check passes.
+- References added after checking at source: Snyder et al. 2015 MUSAN (arXiv 1510.08484) and Ko et al. 2017
+  (ICASSP, pp. 5220-5224, DOI 10.1109/ICASSP.2017.7953152, via Crossref).
+- Checks: 137 ledger rows, 0 unsourced (78 new rows for S5; checker now ignores the name "SHA-256"); 0 shared 8-word
+  runs after rewording 11 overlaps with the ICACDS camera-ready and the thesis; build 0 warnings, 4 tables, 2 figures,
+  main text 6,697 words; Word 24 pages. Builder change: captions get keepLines so a long caption is not split across
+  pages. Copy: paper/ARIA_journal_draft_S1-S5_2026-12-25.docx.
+- sync_github.py now also copies the small id lists in data/manifests (sample ids, STOP router split, ASR and noise
+  plans), which Table 4 says are released; *.jsonl manifests and _durations.json stay out.
